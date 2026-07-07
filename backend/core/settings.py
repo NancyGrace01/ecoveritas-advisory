@@ -169,6 +169,8 @@ if CORS_ALLOWED_ORIGINS_ENV:
     CORS_ALLOWED_ORIGINS = [o.strip() for o in CORS_ALLOWED_ORIGINS_ENV.split(',') if o.strip()]
 CORS_ALLOW_CREDENTIALS = True
 
+CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(',') if o.strip()]
+
 # Static files via WhiteNoise
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 if 'whitenoise.middleware.WhiteNoiseMiddleware' not in MIDDLEWARE:
