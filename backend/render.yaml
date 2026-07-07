@@ -1,0 +1,42 @@
+services:
+  # ── Django Backend ──────────────────────────────────────────────────────────
+  - type: web
+    name: ecoveritas-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn core.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120"
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: core.settings
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "ecoveritas-backend.onrender.com"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: eco-gap-db        # ← your existing Render Postgres instance
+          property: connectionString
+      - key: CORS_ALLOWED_ORIGINS
+        value: "https://ecoveritas-frontend.onrender.com"
+      - key: SECURE_SSL_REDIRECT
+        value: "False"            # Render handles SSL termination
+    plan: free
+
+  # ── Vite / React Frontend ───────────────────────────────────────────────────
+  - type: web
+    name: ecoveritas-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: "npm install && npm run build"
+    staticPublishPath: "./dist"
+    envVars:
+      - key: VITE_API_URL
+        value: "https://ecoveritas-backend.onrender.com/api"
+    routes:
+      - type: rewrite
+        source: "/*"
+        destination: "/index.html"
+    plan: free

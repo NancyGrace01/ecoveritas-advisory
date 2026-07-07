@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0D1B2A;
+  --green: #2ECC71;
+  --teal: #1ABC9C;
+  --dark: #2C3E50;
+  --muted: #7F8C8D;
+  --light: #ECF0F1;
+  --border: #BDC3C7;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  color: var(--dark);
+  background-color: #F8FAFB;
+}
+
+.btn-primary {
+  @apply bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-6 py-2.5 rounded-lg transition-all duration-200 shadow-sm;
+}
+.btn-secondary {
+  @apply bg-white hover:bg-gray-50 text-slate-800 font-semibold px-6 py-2.5 rounded-lg border border-gray-200 transition-all duration-200;
+}
+.btn-navy {
+  @apply bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-2.5 rounded-lg transition-all duration-200;
+}
+.card {
+  @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6;
+}
+.input-field {
+  @apply w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent;
+}
+.section-title {
+  @apply text-3xl font-bold text-slate-900;
+}
+.section-subtitle {
+  @apply text-gray-500 mt-2;
+}
+
+
+/* ── Mobile Responsive Utilities ───────────────────────── */
+@media (max-width: 768px) {
+  .section-title { font-size: 1.75rem; }
+  .hide-mobile { display: none !important; }
+}
+
+/* ── Smooth transitions ─────────────────────────────────── */
+* { -webkit-tap-highlight-color: transparent; }
+a, button { transition-property: color, background-color, border-color, opacity, transform;
+            transition-duration: 150ms; }
+
+/* ── Custom scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ── Focus ring ──────────────────────────────────────────── */
+:focus-visible { outline: 2px solid #2ECC71; outline-offset: 2px; }
+
+/* ── Animations ──────────────────────────────────────────── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.animate-in { animation: fadeIn 0.2s ease-out; }
+
+/* ── Table responsive wrapper ────────────────────────────── */
+.table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ── Line clamp ──────────────────────────────────────────── */
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ── Prevent content flash on auth check ─────────────────── */
+#root { min-height: 100vh; display: flex; flex-direction: column; }
