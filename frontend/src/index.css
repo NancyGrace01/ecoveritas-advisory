@@ -1,3 +1,92 @@
+/* ── Global dark theme — paste into your index.css or App.css ── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0A0A0F;
+  color: #FFFFFF;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0A0A0F; }
+::-webkit-scrollbar-thumb { background: #1E1E2E; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2ECC71; }
+
+/* Input overrides for dark theme */
+input, textarea, select {
+  background-color: #111118 !important;
+  color: #FFFFFF !important;
+  border-color: #1E1E2E !important;
+}
+input::placeholder, textarea::placeholder { color: #4B5563 !important; }
+input:focus, textarea:focus, select:focus {
+  border-color: #2ECC71 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(46,204,113,0.15) !important;
+}
+
+/* Override any white backgrounds from components */
+.bg-white { background-color: #111118 !important; }
+.bg-gray-50 { background-color: #0F0F17 !important; }
+.bg-gray-100 { background-color: #1A1A24 !important; }
+.border-gray-100 { border-color: #1E1E2E !important; }
+.border-gray-200 { border-color: #1E1E2E !important; }
+.text-slate-900 { color: #FFFFFF !important; }
+.text-slate-800 { color: #F1F5F9 !important; }
+.text-slate-700 { color: #CBD5E1 !important; }
+.text-gray-600 { color: #94A3B8 !important; }
+.text-gray-500 { color: #64748B !important; }
+.text-gray-400 { color: #475569 !important; }
+
+/* Card surfaces */
+.rounded-2xl, .rounded-xl {
+  background-color: inherit;
+}
+
+/* Shadow adjustments for dark */
+.shadow-sm { box-shadow: 0 1px 3px rgba(0,0,0,0.4) !important; }
+.shadow-md { box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important; }
+.shadow-lg { box-shadow: 0 8px 24px rgba(0,0,0,0.6) !important; }
+
+/* Emerald overrides to keep consistent */
+.bg-emerald-500 { background-color: #2ECC71 !important; }
+.bg-emerald-600 { background-color: #27AE60 !important; }
+.text-emerald-500 { color: #2ECC71 !important; }
+.text-emerald-600 { color: #2ECC71 !important; }
+.text-emerald-400 { color: #4ADE80 !important; }
+.bg-emerald-100 { background-color: rgba(46,204,113,0.12) !important; }
+.text-emerald-700 { color: #2ECC71 !important; }
+.border-emerald-200 { border-color: rgba(46,204,113,0.2) !important; }
+
+/* Teal for EcoStart-up */
+.bg-teal-600 { background-color: #0FA3B1 !important; }
+.bg-teal-700 { background-color: #0B8A96 !important; }
+.text-teal-600 { color: #0FA3B1 !important; }
+.text-teal-700 { color: #0FA3B1 !important; }
+.bg-teal-50 { background-color: rgba(15,163,177,0.08) !important; }
+.bg-teal-100 { background-color: rgba(15,163,177,0.12) !important; }
+.border-teal-500 { border-color: #0FA3B1 !important; }
+
+/* Slate/navy backgrounds */
+.bg-slate-900 { background-color: #0D0D15 !important; }
+.bg-slate-800 { background-color: #111118 !important; }
+
+/* Table dark styling */
+table { border-color: #1E1E2E !important; }
+th { background-color: #111118 !important; color: #F1F5F9 !important; }
+td { border-color: #1E1E2E !important; }
+tr:nth-child(even) td { background-color: #0F0F17 !important; }
+
+/* Form elements */
+.rounded-xl input, .rounded-xl select { color: #FFFFFF !important; }
+
 @import "tailwindcss";
 
 :root {
