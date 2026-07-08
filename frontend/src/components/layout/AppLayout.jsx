@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate, Outlet } from 'react-router-dom'
-import { useAuth } from './context/AuthContext'
+import { useAuth } from '../../context/AuthContext'
 import {
   LayoutDashboard, BarChart2, FileText, Target, Shield, TrendingUp,
   BookOpen, Library, ChevronDown, ChevronRight, Menu, X, LogOut,
