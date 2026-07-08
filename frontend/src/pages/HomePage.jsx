@@ -1,121 +1,112 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { useSEO } from '../hooks/useSEO'
 import {
-  ArrowRight, BarChart2, Shield, FileText, Target, TrendingUp,
-  CheckCircle, ChevronRight, Globe, Zap, Award, Users, Star,
-  Play, Leaf
+  ArrowRight, BarChart2, FileSearch, Leaf, CheckCircle, ExternalLink,
+  Target, FileText, TrendingUp, Shield, Play, Award, Layers
 } from 'lucide-react'
 
-// Animated circular ESG score ring — the signature element
-function ScoreRing({ score = 72, size = 180, label = 'ESG Score' }) {
+// ── Animated ESG score ring ─────────────────────────────────────────────────
+function ScoreRing({ score = 72, size = 160 }) {
   const [current, setCurrent] = useState(0)
-  const radius = (size - 20) / 2
+  const radius = (size - 16) / 2
   const circumference = 2 * Math.PI * radius
   const offset = circumference - (current / 100) * circumference
+  const color = current >= 70 ? '#2ECC71' : current >= 40 ? '#F59E0B' : '#EF4444'
 
   useEffect(() => {
     let start = null
     const duration = 1800
-    const step = (timestamp) => {
-      if (!start) start = timestamp
-      const progress = Math.min((timestamp - start) / duration, 1)
+    const step = (ts) => {
+      if (!start) start = ts
+      const progress = Math.min((ts - start) / duration, 1)
       const ease = 1 - Math.pow(1 - progress, 3)
       setCurrent(Math.round(ease * score))
       if (progress < 1) requestAnimationFrame(step)
     }
-    const timer = setTimeout(() => requestAnimationFrame(step), 400)
+    const timer = setTimeout(() => requestAnimationFrame(step), 500)
     return () => clearTimeout(timer)
   }, [score])
-
-  const color = current >= 70 ? '#2ECC71' : current >= 40 ? '#F59E0B' : '#EF4444'
 
   return (
     <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size/2} cy={size/2} r={radius} fill="none" stroke="#1A1A2E" strokeWidth="8" />
+        <circle cx={size/2} cy={size/2} r={radius} fill="none" stroke="#1A1A2E" strokeWidth="7" />
         <circle cx={size/2} cy={size/2} r={radius} fill="none" stroke={color}
-          strokeWidth="8" strokeLinecap="round"
+          strokeWidth="7" strokeLinecap="round"
           strokeDasharray={circumference} strokeDashoffset={offset}
-          style={{ transition: 'stroke-dashoffset 0.1s ease, stroke 0.3s ease' }} />
+          style={{ transition: 'stroke-dashoffset 0.05s ease' }} />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-4xl font-black" style={{ color }}>{current}</span>
-        <span className="text-xs text-gray-400 font-medium mt-0.5">{label}</span>
+        <span className="text-3xl font-black" style={{ color }}>{current}</span>
+        <span className="text-xs font-medium" style={{ color: '#8892A4' }}>ESG Score</span>
       </div>
     </div>
   )
 }
 
 function DomainBar({ label, value, color, delay = 0 }) {
-  const [width, setWidth] = useState(0)
-  useEffect(() => {
-    const t = setTimeout(() => setWidth(value), delay + 600)
-    return () => clearTimeout(t)
-  }, [value, delay])
+  const [w, setW] = useState(0)
+  useEffect(() => { const t = setTimeout(() => setW(value), delay + 700); return () => clearTimeout(t) }, [])
   return (
-    <div className="mb-3">
+    <div className="mb-2.5">
       <div className="flex justify-between text-xs mb-1">
-        <span className="text-gray-400">{label}</span>
+        <span style={{ color: '#8892A4' }}>{label}</span>
         <span className="font-bold" style={{ color }}>{value}%</span>
       </div>
       <div className="h-1.5 rounded-full" style={{ backgroundColor: '#1A1A2E' }}>
-        <div className="h-1.5 rounded-full transition-all duration-1000" style={{ width: `${width}%`, backgroundColor: color }} />
+        <div className="h-1.5 rounded-full transition-all duration-1000" style={{ width: `${w}%`, backgroundColor: color }} />
       </div>
     </div>
   )
 }
 
-// Hero dashboard mockup
 function HeroDashboard() {
   return (
     <div className="relative">
-      {/* Glow */}
-      <div className="absolute inset-0 rounded-2xl blur-3xl opacity-20" style={{ background: 'radial-gradient(circle at 50% 50%, #2ECC71, transparent 70%)' }} />
-
+      <div className="absolute inset-0 rounded-2xl blur-3xl opacity-15" style={{ background: 'radial-gradient(circle, #2ECC71, transparent 70%)' }} />
       <div className="relative rounded-2xl border overflow-hidden" style={{ backgroundColor: '#0F0F17', borderColor: '#1E1E2E' }}>
-        {/* Top bar */}
-        <div className="flex items-center gap-2 px-4 py-3 border-b" style={{ backgroundColor: '#0A0A12', borderColor: '#1E1E2E' }}>
-          <div className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
-          <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
-          <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
-          <span className="text-xs text-gray-500 ml-2">Ecoveritas Advisory — ESG Dashboard</span>
+        {/* Window bar */}
+        <div className="flex items-center gap-2 px-4 py-2.5 border-b" style={{ backgroundColor: '#0A0A12', borderColor: '#1E1E2E' }}>
+          <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#FF5F57' }} />
+          <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#FFBD2E' }} />
+          <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#28C840' }} />
+          <span className="text-xs ml-2" style={{ color: '#4B5563' }}>Ecoveritas Advisory — ESG Dashboard</span>
         </div>
-
         <div className="flex">
           {/* Mini sidebar */}
-          <div className="w-14 flex flex-col items-center py-4 gap-4 border-r" style={{ backgroundColor: '#0A0A12', borderColor: '#1E1E2E' }}>
+          <div className="w-12 flex flex-col items-center py-4 gap-3 border-r" style={{ backgroundColor: '#0A0A12', borderColor: '#1E1E2E' }}>
             {[BarChart2, FileText, Target, Shield, TrendingUp].map((Icon, i) => (
-              <div key={i} className={`w-8 h-8 rounded-lg flex items-center justify-center ${i === 0 ? 'bg-emerald-500/20' : ''}`}>
-                <Icon className={`w-4 h-4 ${i === 0 ? 'text-emerald-400' : 'text-gray-600'}`} />
+              <div key={i} className={`w-7 h-7 rounded-lg flex items-center justify-center`}
+                style={{ backgroundColor: i === 0 ? 'rgba(46,204,113,0.15)' : 'transparent' }}>
+                <Icon style={{ width: 14, height: 14, color: i === 0 ? '#2ECC71' : '#374151' }} />
               </div>
             ))}
           </div>
-
           {/* Content */}
-          <div className="flex-1 p-5">
-            <div className="grid grid-cols-3 gap-3 mb-4">
+          <div className="flex-1 p-4">
+            <div className="grid grid-cols-3 gap-2 mb-3">
               {[
                 { label: 'ESG Score', value: '72', delta: '+8', color: '#2ECC71' },
-                { label: 'CO₂ Tracked', value: '1.2M', delta: '-12%', color: '#3B82F6' },
+                { label: 'CO₂ (kg)', value: '1.2M', delta: '-12%', color: '#3B82F6' },
                 { label: 'Compliance', value: '94%', delta: '+3%', color: '#8B5CF6' },
-              ].map((stat, i) => (
-                <div key={i} className="rounded-xl p-3" style={{ backgroundColor: '#1A1A24' }}>
-                  <p className="text-xs text-gray-500 mb-1">{stat.label}</p>
-                  <div className="flex items-end gap-1.5">
-                    <span className="text-xl font-black text-white">{stat.value}</span>
-                    <span className="text-xs font-semibold mb-0.5" style={{ color: stat.color }}>{stat.delta}</span>
+              ].map((s, i) => (
+                <div key={i} className="rounded-lg p-2.5" style={{ backgroundColor: '#1A1A24' }}>
+                  <p className="text-xs mb-1" style={{ color: '#4B5563', fontSize: 10 }}>{s.label}</p>
+                  <div className="flex items-end gap-1">
+                    <span className="font-black text-white" style={{ fontSize: 16 }}>{s.value}</span>
+                    <span className="font-semibold mb-0.5" style={{ fontSize: 10, color: s.color }}>{s.delta}</span>
                   </div>
                 </div>
               ))}
             </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl p-4 flex flex-col items-center" style={{ backgroundColor: '#1A1A24' }}>
-                <p className="text-xs text-gray-500 mb-3">Overall Rating</p>
-                <ScoreRing score={72} size={100} label="Score" />
+            <div className="grid grid-cols-2 gap-2">
+              <div className="rounded-lg p-3 flex flex-col items-center" style={{ backgroundColor: '#1A1A24' }}>
+                <p className="text-xs mb-2" style={{ color: '#4B5563', fontSize: 10 }}>Overall Rating</p>
+                <ScoreRing score={72} size={90} />
               </div>
-              <div className="rounded-xl p-4" style={{ backgroundColor: '#1A1A24' }}>
-                <p className="text-xs text-gray-500 mb-3">By Domain</p>
+              <div className="rounded-lg p-3" style={{ backgroundColor: '#1A1A24' }}>
+                <p className="text-xs mb-2" style={{ color: '#4B5563', fontSize: 10 }}>By Domain</p>
                 <DomainBar label="Environmental" value={68} color="#2ECC71" delay={0} />
                 <DomainBar label="Social" value={78} color="#3B82F6" delay={100} />
                 <DomainBar label="Governance" value={71} color="#8B5CF6" delay={200} />
@@ -128,26 +119,35 @@ function HeroDashboard() {
   )
 }
 
-const FEATURES = [
-  { icon: BarChart2,  title: 'ESG Readiness Score',         desc: 'Assess your ESG maturity across Environmental, Social, and Governance dimensions with weighted scoring and domain breakdown.' },
-  { icon: Leaf,       title: 'Carbon Footprint Calculator', desc: 'Calculate Scope 1, 2, and 3 greenhouse gas emissions using DEFRA 2024 emission factors with full breakdown by source.' },
-  { icon: FileText,   title: 'IFRS S1 & S2 Readiness',      desc: 'Evaluate your readiness for IFRS Sustainability Disclosure Standards with domain-level maturity assessment.' },
-  { icon: Target,     title: 'QNV2030 Alignment',            desc: "Measure your organisation's alignment with Qatar National Vision 2030 across four development pillars." },
-  { icon: Shield,     title: 'Environmental Impact Score',   desc: 'Score your EIA readiness across eight domains from executive summary to stakeholder consultation.' },
-  { icon: TrendingUp, title: 'Strategic Canvases',           desc: '25+ fillable strategic planning canvases including Business Model Canvas, SWOT, PESTEL, and ESG-specific frameworks.' },
+const FREE_TOOLS = [
+  { key:'esg-readiness',    name:'ESG Readiness Score',                 desc:'Assess ESG maturity across Environmental, Social & Governance with weighted scoring.',      icon: Target,      color:'#2ECC71', badge:'Assessment'  },
+  { key:'ifrs-readiness',   name:'IFRS S1 & S2 Readiness',              desc:'Evaluate readiness for IFRS S1 General Sustainability and S2 Climate Disclosures.',         icon: FileText,    color:'#0FA3B1', badge:'Assessment'  },
+  { key:'qnv2030',          name:'QNV2030 Alignment Score',             desc:'Measure alignment with Qatar National Vision 2030 across four development pillars.',         icon: TrendingUp,  color:'#3B82F6', badge:'Alignment'   },
+  { key:'carbon-footprint', name:'Carbon Footprint Calculator',         desc:'Calculate Scope 1, 2 & 3 emissions using DEFRA 2024 factors for the Qatar market.',         icon: Leaf,        color:'#10B981', badge:'Calculator'  },
+  { key:'eia',              name:'Environmental Impact Score',          desc:'Score the quality of your Environmental & Social Impact Assessment against best practice.',   icon: Shield,      color:'#F59E0B', badge:'Assessment'  },
 ]
 
-const FRAMEWORKS = ['GRI', 'IFRS S1', 'IFRS S2', 'QNV 2030', 'QSE ESG', 'QDB SME', 'SBTi', 'TCFD']
+const PRODUCTS = [
+  { name:'Ecoreporting',   url:'https://ecoreporting.org', desc:'IFRS S1 & S2 reporting, QSE ESG compliance, and ESG scoring for listed companies.',                      icon: FileSearch, color:'#2ECC71' },
+  { name:'EcoGap Analyzer',url:'#',                       desc:'AI-powered gap analysis for GRI & IFRS sustainability reports, XBRL parsing, document comparison.',       icon: BarChart2,  color:'#0FA3B1' },
+  { name:'EcoStart-up',    url:'#',                       desc:'Business planning, QDB financials, pitch decks, strategic canvases, and project management for startups.', icon: Leaf,       color:'#3B82F6' },
+]
 
 const STATS = [
-  { value: '25+', label: 'ESG Tools & Canvases' },
-  { value: '8',   label: 'Reporting Frameworks' },
-  { value: '100%', label: 'Qatar & GCC Focused' },
-  { value: 'Free', label: 'Core Assessment Tools' },
+  { value:'10+',  label:'Free ESG Tools'       },
+  { value:'25+',  label:'Strategic Canvases'   },
+  { value:'8',    label:'Reporting Frameworks'  },
+  { value:'100%', label:'Qatar & GCC Focused'  },
 ]
 
-export default function LandingPage() {
+export default function HomePage() {
   const [scrolled, setScrolled] = useState(false)
+
+  useSEO({
+    title: 'Ecoveritas Advisory — Free ESG Tools & Sustainability Hub for Qatar & GCC',
+    description: 'Free ESG readiness score, IFRS S1 & S2 assessment, QNV2030 alignment, carbon footprint calculator, and 25+ strategic canvases for Qatar businesses.',
+    canonical: 'https://ecoveritasadvisory.com/'
+  })
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20)
@@ -156,236 +156,266 @@ export default function LandingPage() {
   }, [])
 
   return (
-    <div style={{ backgroundColor: '#0A0A0F', color: '#FFFFFF', fontFamily: 'Inter, system-ui, sans-serif' }}>
+    <div style={{ backgroundColor: '#0A0A0F', color: '#FFFFFF', fontFamily: 'Inter, system-ui, sans-serif', minHeight: '100vh' }}>
 
-      {/* Nav */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'border-b' : ''}`}
-        style={{ backgroundColor: scrolled ? 'rgba(10,10,15,0.95)' : 'transparent', backdropFilter: scrolled ? 'blur(12px)' : 'none', borderColor: '#1E1E2E' }}>
+      {/* ── Nav ── */}
+      <nav className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+        style={{ backgroundColor: scrolled ? 'rgba(10,10,15,0.96)' : 'transparent', backdropFilter: scrolled ? 'blur(12px)' : 'none', borderBottom: scrolled ? '1px solid #1E1E2E' : 'none' }}>
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: '#2ECC71' }}>
-              <Leaf className="w-4 h-4 text-black" />
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#2ECC71' }}>
+              <Leaf style={{ width: 16, height: 16, color: '#000' }} />
             </div>
             <span className="font-black text-lg tracking-tight">ECOVERITAS</span>
-            <span className="text-xs px-2 py-0.5 rounded-full border font-medium" style={{ borderColor: '#2ECC71', color: '#2ECC71' }}>Advisory</span>
+            <span className="text-xs px-2 py-0.5 rounded-full border font-semibold" style={{ borderColor: '#2ECC71', color: '#2ECC71' }}>Advisory</span>
           </div>
-          <div className="hidden md:flex items-center gap-8">
-            {['Features', 'Frameworks', 'Tools', 'Guides'].map(item => (
-              <a key={item} href={`#${item.toLowerCase()}`} className="text-sm font-medium transition-colors" style={{ color: '#8892A4' }}
-                onMouseEnter={e => e.target.style.color = '#FFFFFF'} onMouseLeave={e => e.target.style.color = '#8892A4'}>
-                {item}
-              </a>
+          <div className="hidden md:flex items-center gap-7">
+            {[['#features','Features'],['#tools','Tools'],['#ecosystem','Ecosystem'],['#guides','Guides']].map(([href, label]) => (
+              <a key={label} href={href} className="text-sm font-medium transition-colors" style={{ color: '#8892A4' }}
+                onMouseEnter={e => e.target.style.color='#FFF'} onMouseLeave={e => e.target.style.color='#8892A4'}>{label}</a>
             ))}
           </div>
           <div className="flex items-center gap-3">
             <Link to="/login" className="text-sm font-semibold px-4 py-2 rounded-lg transition-colors" style={{ color: '#8892A4' }}
-              onMouseEnter={e => e.target.style.color = '#FFFFFF'} onMouseLeave={e => e.target.style.color = '#8892A4'}>
-              Sign In
-            </Link>
-            <Link to="/register" className="text-sm font-bold px-5 py-2.5 rounded-xl transition-all" style={{ backgroundColor: '#2ECC71', color: '#000000' }}>
+              onMouseEnter={e => e.target.style.color='#FFF'} onMouseLeave={e => e.target.style.color='#8892A4'}>Sign In</Link>
+            <Link to="/register" className="text-sm font-bold px-5 py-2.5 rounded-xl" style={{ backgroundColor: '#2ECC71', color: '#000' }}>
               Get Started Free
             </Link>
           </div>
         </div>
       </nav>
 
-      {/* Hero */}
+      {/* ── Hero ── */}
       <section className="min-h-screen flex items-center pt-16 relative overflow-hidden">
-        {/* Background grid */}
-        <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(#2ECC71 1px, transparent 1px), linear-gradient(90deg, #2ECC71 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
-        {/* Radial glow */}
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full blur-3xl opacity-10" style={{ backgroundColor: '#2ECC71' }} />
-
-        <div className="max-w-7xl mx-auto px-6 py-24 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(#2ECC71 1px,transparent 1px),linear-gradient(90deg,#2ECC71 1px,transparent 1px)', backgroundSize: '60px 60px' }} />
+        <div className="absolute top-1/3 right-1/4 w-80 h-80 rounded-full blur-3xl opacity-8" style={{ backgroundColor: '#2ECC71' }} />
+        <div className="max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center w-full">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-semibold mb-6"
               style={{ borderColor: '#2ECC71', color: '#2ECC71', backgroundColor: 'rgba(46,204,113,0.08)' }}>
-              <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: '#2ECC71' }} />
               Qatar & GCC ESG Intelligence Platform
             </div>
-
             <h1 className="text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight mb-6">
               ESG Clarity for{' '}
               <span style={{ color: '#2ECC71' }}>Qatar's</span>{' '}
               Most Ambitious Enterprises
             </h1>
-
             <p className="text-lg mb-8 leading-relaxed" style={{ color: '#8892A4' }}>
-              Assess, report, and improve your ESG performance with tools built specifically for the Qatar and GCC market.
+              Assess, report, and improve your ESG performance with tools built for the Qatar and GCC market.
               IFRS S1 & S2, QNV 2030, QSE ESG, and QDB SME frameworks — all in one platform.
             </p>
-
             <div className="flex flex-col sm:flex-row gap-3 mb-10">
-              <Link to="/register" className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl font-bold text-base transition-all"
-                style={{ backgroundColor: '#2ECC71', color: '#000000' }}>
-                Start Free Assessment <ArrowRight className="w-4 h-4" />
+              <Link to="/tools/esg-readiness" className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl font-bold"
+                style={{ backgroundColor: '#2ECC71', color: '#000' }}>
+                Take Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />
               </Link>
-              <a href="#features" className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl font-bold text-base border transition-all"
+              <Link to="/register" className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl font-bold border"
                 style={{ borderColor: '#1E1E2E', color: '#8892A4', backgroundColor: '#111118' }}>
-                <Play className="w-4 h-4" /> See How It Works
-              </a>
+                Create Free Account
+              </Link>
             </div>
-
             <div className="flex items-center gap-6">
               {['No credit card', 'Free core tools', 'Qatar-focused'].map((item, i) => (
                 <div key={i} className="flex items-center gap-1.5 text-sm" style={{ color: '#8892A4' }}>
-                  <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
-                  {item}
+                  <CheckCircle style={{ width: 14, height: 14, color: '#2ECC71' }} /> {item}
                 </div>
               ))}
             </div>
           </div>
-
-          <div className="relative">
-            <HeroDashboard />
-          </div>
+          <HeroDashboard />
         </div>
       </section>
 
-      {/* Stats bar */}
-      <section className="border-y" style={{ borderColor: '#1E1E2E', backgroundColor: '#0F0F17' }}>
+      {/* ── Stats ── */}
+      <section style={{ borderTop: '1px solid #1E1E2E', borderBottom: '1px solid #1E1E2E', backgroundColor: '#0F0F17' }}>
         <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8">
-          {STATS.map((stat, i) => (
+          {STATS.map((s, i) => (
             <div key={i} className="text-center">
-              <div className="text-3xl font-black mb-1" style={{ color: '#2ECC71' }}>{stat.value}</div>
-              <div className="text-sm" style={{ color: '#8892A4' }}>{stat.label}</div>
+              <div className="text-3xl font-black mb-1" style={{ color: '#2ECC71' }}>{s.value}</div>
+              <div className="text-sm" style={{ color: '#8892A4' }}>{s.label}</div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Features */}
-      <section id="features" className="py-24">
+      {/* ── Free Tools ── */}
+      <section id="tools" className="py-24">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
+          <div className="text-center mb-14">
             <div className="inline-block text-xs font-bold tracking-widest uppercase mb-4 px-3 py-1 rounded-full" style={{ color: '#2ECC71', backgroundColor: 'rgba(46,204,113,0.08)' }}>
-              Platform Features
+              Free Tools
             </div>
-            <h2 className="text-4xl font-black tracking-tight mb-4">Everything You Need for<br />ESG Excellence in Qatar</h2>
+            <h2 className="text-4xl font-black tracking-tight mb-4">ESG Assessments Built for Qatar</h2>
             <p className="text-lg max-w-2xl mx-auto" style={{ color: '#8892A4' }}>
-              From regulatory compliance to strategic planning — purpose-built for the Qatar and GCC regulatory environment.
+              Complete any assessment for free. Create a free account to unlock full results, improvement tips, and professional PDF exports.
             </p>
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {FEATURES.map((f, i) => {
-              const Icon = f.icon
+            {FREE_TOOLS.map(tool => {
+              const Icon = tool.icon
               return (
-                <div key={i} className="group rounded-2xl p-6 border transition-all duration-300 cursor-pointer"
+                <Link key={tool.key} to={`/tools/${tool.key}`}
+                  className="group rounded-2xl p-6 border transition-all duration-200"
                   style={{ backgroundColor: '#0F0F17', borderColor: '#1E1E2E' }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = '#2ECC71'; e.currentTarget.style.backgroundColor = '#111118' }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = tool.color; e.currentTarget.style.backgroundColor = '#111118' }}
                   onMouseLeave={e => { e.currentTarget.style.borderColor = '#1E1E2E'; e.currentTarget.style.backgroundColor = '#0F0F17' }}>
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style={{ backgroundColor: 'rgba(46,204,113,0.1)' }}>
-                    <Icon className="w-5 h-5" style={{ color: '#2ECC71' }} />
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${tool.color}15` }}>
+                      <Icon style={{ width: 20, height: 20, color: tool.color }} />
+                    </div>
+                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full border" style={{ borderColor: `${tool.color}30`, color: tool.color, backgroundColor: `${tool.color}10` }}>
+                      {tool.badge}
+                    </span>
                   </div>
-                  <h3 className="font-bold text-base mb-2">{f.title}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: '#8892A4' }}>{f.desc}</p>
+                  <h3 className="font-bold text-base mb-2 text-white">{tool.name}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: '#8892A4' }}>{tool.desc}</p>
+                  <div className="flex items-center gap-1.5 mt-4 text-sm font-semibold" style={{ color: tool.color }}>
+                    Start free <ArrowRight style={{ width: 14, height: 14 }} />
+                  </div>
+                </Link>
+              )
+            })}
+            {/* More tools card */}
+            <Link to="/tools" className="group rounded-2xl p-6 border flex flex-col items-center justify-center text-center transition-all"
+              style={{ backgroundColor: '#111118', borderColor: '#1E1E2E' }}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = '#2ECC71' }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = '#1E1E2E' }}>
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-3" style={{ backgroundColor: 'rgba(46,204,113,0.1)' }}>
+                <Layers style={{ width: 22, height: 22, color: '#2ECC71' }} />
+              </div>
+              <span className="text-3xl font-black mb-1" style={{ color: '#2ECC71' }}>30+</span>
+              <span className="font-bold text-white mb-2">More Tools Available</span>
+              <span className="text-sm mb-4" style={{ color: '#8892A4' }}>Strategic canvases, governance tools, QSE alignment & more</span>
+              <span className="text-sm font-semibold" style={{ color: '#2ECC71' }}>View all tools →</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Features ── */}
+      <section id="features" className="py-24" style={{ borderTop: '1px solid #1E1E2E', backgroundColor: '#0F0F17' }}>
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+            <div>
+              <div className="inline-block text-xs font-bold tracking-widest uppercase mb-4 px-3 py-1 rounded-full" style={{ color: '#2ECC71', backgroundColor: 'rgba(46,204,113,0.08)' }}>
+                Built for Qatar
+              </div>
+              <h2 className="text-4xl font-black tracking-tight mb-6">Purpose-Built for Qatar & the GCC</h2>
+              <p className="text-lg mb-8 leading-relaxed" style={{ color: '#8892A4' }}>
+                Ecoveritas covers the full spectrum of ESG frameworks relevant to businesses operating in Qatar — from QSE listing requirements to QDB financing applications.
+              </p>
+              <ul className="space-y-4">
+                {[
+                  'Scoring tools aligned to QSE, QDB, and QFCRA requirements',
+                  'IFRS S1 & S2 readiness assessments with clause-level references',
+                  'QNV2030 alignment scoring across all four development pillars',
+                  'Carbon Footprint Calculator using Qatar grid emission factors',
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#CBD5E1' }}>
+                    <CheckCircle style={{ width: 18, height: 18, color: '#2ECC71', flexShrink: 0, marginTop: 1 }} />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { v:'IFRS S1 & S2', d:'Sustainability Disclosures' },
+                { v:'QNV 2030',     d:'National Vision Alignment'  },
+                { v:'QSE ESG',      d:'Stock Exchange Guidelines'  },
+                { v:'QDB SME',      d:'Development Bank ESG'       },
+                { v:'GRI',          d:'Global Reporting Initiative' },
+                { v:'SBTi',         d:'Science-Based Targets'      },
+              ].map((fw, i) => (
+                <div key={i} className="rounded-xl p-4 border" style={{ backgroundColor: '#111118', borderColor: '#1E1E2E' }}>
+                  <div className="w-2 h-2 rounded-full mb-2" style={{ backgroundColor: '#2ECC71' }} />
+                  <div className="font-black text-sm text-white">{fw.v}</div>
+                  <div className="text-xs mt-0.5" style={{ color: '#8892A4' }}>{fw.d}</div>
                 </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Eco Ecosystem ── */}
+      <section id="ecosystem" className="py-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-14">
+            <div className="inline-block text-xs font-bold tracking-widest uppercase mb-4 px-3 py-1 rounded-full" style={{ color: '#2ECC71', backgroundColor: 'rgba(46,204,113,0.08)' }}>
+              The Eco Ecosystem
+            </div>
+            <h2 className="text-4xl font-black tracking-tight mb-4">Three Platforms, One Connected Hub</h2>
+            <p className="text-lg max-w-2xl mx-auto" style={{ color: '#8892A4' }}>
+              Ecoveritas Advisory is one part of a broader ecosystem of ESG and sustainability intelligence platforms.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {PRODUCTS.map((p, i) => {
+              const Icon = p.icon
+              return (
+                <a key={i} href={p.url} target="_blank" rel="noreferrer"
+                  className="group rounded-2xl p-6 border transition-all duration-200"
+                  style={{ backgroundColor: '#0F0F17', borderColor: '#1E1E2E' }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = p.color; e.currentTarget.style.backgroundColor = '#111118' }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = '#1E1E2E'; e.currentTarget.style.backgroundColor = '#0F0F17' }}>
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${p.color}15` }}>
+                      <Icon style={{ width: 20, height: 20, color: p.color }} />
+                    </div>
+                    <ExternalLink style={{ width: 16, height: 16, color: '#374151' }} className="group-hover:text-white transition-colors" />
+                  </div>
+                  <h3 className="font-bold text-base mb-2 text-white">{p.name}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: '#8892A4' }}>{p.desc}</p>
+                </a>
               )
             })}
           </div>
         </div>
       </section>
 
-      {/* Frameworks */}
-      <section id="frameworks" className="py-24 border-y" style={{ borderColor: '#1E1E2E', backgroundColor: '#0F0F17' }}>
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <div className="inline-block text-xs font-bold tracking-widest uppercase mb-4 px-3 py-1 rounded-full" style={{ color: '#2ECC71', backgroundColor: 'rgba(46,204,113,0.08)' }}>
-                Regulatory Frameworks
-              </div>
-              <h2 className="text-4xl font-black tracking-tight mb-6">Every Qatar & GCC Framework, One Platform</h2>
-              <p className="text-lg mb-8 leading-relaxed" style={{ color: '#8892A4' }}>
-                From QSE listing requirements to QDB financing applications — Ecoveritas covers the full spectrum of
-                ESG frameworks relevant to businesses operating in Qatar and the Gulf.
-              </p>
-              <Link to="/register" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold transition-all" style={{ backgroundColor: '#2ECC71', color: '#000000' }}>
-                Start Your Assessment <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              {FRAMEWORKS.map((fw, i) => (
-                <div key={i} className="flex items-center gap-3 rounded-xl p-4 border" style={{ backgroundColor: '#111118', borderColor: '#1E1E2E' }}>
-                  <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: '#2ECC71' }} />
-                  <span className="font-bold text-sm">{fw}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <div className="inline-block text-xs font-bold tracking-widest uppercase mb-4 px-3 py-1 rounded-full" style={{ color: '#2ECC71', backgroundColor: 'rgba(46,204,113,0.08)' }}>
-              How It Works
-            </div>
-            <h2 className="text-4xl font-black tracking-tight mb-4">From Assessment to Action in Minutes</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              { step: '01', title: 'Take a Free Assessment', desc: 'Complete any of our ESG scoring tools — no account needed. Get your score, domain breakdown, and improvement tips instantly.' },
-              { step: '02', title: 'Review Your Results', desc: 'See your maturity level, domain breakdown charts, and personalised recommendations. Compare against Qatar and GCC benchmarks.' },
-              { step: '03', title: 'Export & Report', desc: 'Download professional PDF reports and Excel exports. Share results with your board, investors, or QDB relationship manager.' },
-            ].map((item, i) => (
-              <div key={i} className="relative">
-                <div className="text-6xl font-black mb-4 leading-none" style={{ color: 'rgba(46,204,113,0.15)' }}>{item.step}</div>
-                <h3 className="text-xl font-bold mb-3">{item.title}</h3>
-                <p className="leading-relaxed" style={{ color: '#8892A4' }}>{item.desc}</p>
-                {i < 2 && <div className="hidden md:block absolute top-8 -right-4 w-8 h-px" style={{ backgroundColor: '#1E1E2E' }} />}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-24">
+      {/* ── CTA ── */}
+      <section className="py-24" style={{ borderTop: '1px solid #1E1E2E' }}>
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <div className="rounded-2xl p-12 border" style={{ backgroundColor: '#0F0F17', borderColor: '#2ECC71', boxShadow: '0 0 60px rgba(46,204,113,0.08)' }}>
+          <div className="rounded-2xl p-12 border" style={{ backgroundColor: '#0F0F17', borderColor: '#2ECC71', boxShadow: '0 0 60px rgba(46,204,113,0.07)' }}>
             <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-6" style={{ backgroundColor: 'rgba(46,204,113,0.1)' }}>
-              <Award className="w-7 h-7" style={{ color: '#2ECC71' }} />
+              <Award style={{ width: 28, height: 28, color: '#2ECC71' }} />
             </div>
             <h2 className="text-4xl font-black tracking-tight mb-4">Ready to Lead on ESG?</h2>
             <p className="text-lg mb-8 max-w-xl mx-auto" style={{ color: '#8892A4' }}>
-              Join organisations across Qatar using Ecoveritas to assess, improve, and report on their ESG performance.
+              Join organisations across Qatar using Ecoveritas to assess, improve, and report their ESG performance.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/register" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold text-base"
-                style={{ backgroundColor: '#2ECC71', color: '#000000' }}>
-                Start Free <ArrowRight className="w-4 h-4" />
+              <Link to="/register" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold"
+                style={{ backgroundColor: '#2ECC71', color: '#000' }}>
+                Create Free Account <ArrowRight style={{ width: 16, height: 16 }} />
               </Link>
-              <Link to="/login" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold text-base border"
+              <Link to="/tools/esg-readiness" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold border"
                 style={{ borderColor: '#1E1E2E', color: '#8892A4' }}>
-                Sign In
+                Take Free Assessment
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t py-12" style={{ borderColor: '#1E1E2E', backgroundColor: '#0A0A0F' }}>
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: '#2ECC71' }}>
-                <Leaf className="w-3.5 h-3.5 text-black" />
-              </div>
-              <span className="font-black tracking-tight">ECOVERITAS</span>
-              <span className="text-xs" style={{ color: '#8892A4' }}>Advisory</span>
+      {/* ── Footer ── */}
+      <footer style={{ borderTop: '1px solid #1E1E2E', backgroundColor: '#0A0A0F' }}>
+        <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-5">
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: '#2ECC71' }}>
+              <Leaf style={{ width: 14, height: 14, color: '#000' }} />
             </div>
-            <p className="text-sm" style={{ color: '#8892A4' }}>
-              © 2026 Ecoveritas Advisory · Eco Ecosystem · Built for Qatar & GCC
-            </p>
-            <div className="flex items-center gap-6">
-              {['Privacy', 'Terms', 'Contact'].map(item => (
-                <a key={item} href="#" className="text-sm transition-colors" style={{ color: '#8892A4' }}>{item}</a>
-              ))}
-            </div>
+            <span className="font-black tracking-tight">ECOVERITAS</span>
+            <span className="text-xs" style={{ color: '#8892A4' }}>Advisory</span>
+          </div>
+          <p className="text-sm" style={{ color: '#8892A4' }}>© 2026 Ecoveritas Advisory · Eco Ecosystem · Built for Qatar & GCC</p>
+          <div className="flex items-center gap-5">
+            {['Privacy', 'Terms', 'Contact'].map(item => (
+              <a key={item} href="#" className="text-sm transition-colors" style={{ color: '#8892A4' }}
+                onMouseEnter={e => e.target.style.color='#FFF'} onMouseLeave={e => e.target.style.color='#8892A4'}>{item}</a>
+            ))}
           </div>
         </div>
       </footer>
