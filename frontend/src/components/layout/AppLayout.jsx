@@ -29,7 +29,7 @@ const NAV = [
     label: 'Strategic Canvases',
     icon: Layers,
     children: [
-      { label: 'Browse All Canvases', path: '/canvases', icon: Layers },
+      { label: 'Browse All Canvases', path: '/tools', icon: Layers },
     ]
   },
   {
