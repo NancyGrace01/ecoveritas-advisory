@@ -1,109 +1,122 @@
 import { useState } from 'react'
-import { useLocation } from 'react-router-dom'
-import ScoreDashboard from '../../components/tools/ScoreDashboard'
-import ResultsGate from '../../components/ui/ResultsGate'
-import api from '../../utils/api'
-import { useAuth } from '../../context/AuthContext'
-import { Zap, Car, Plane, Building } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 
-const SECTIONS = [
-  {
-    key: 'scope1', label: 'Scope 1 — Direct Emissions', icon: Building, color: 'red',
-    fields: [
-      { key: 'natural_gas', label: 'Natural Gas', unit: 'kWh/year', placeholder: 'e.g. 50000' },
-      { key: 'diesel', label: 'Diesel (company vehicles)', unit: 'litres/year', placeholder: 'e.g. 2000' },
-      { key: 'petrol', label: 'Petrol (company vehicles)', unit: 'litres/year', placeholder: 'e.g. 1500' },
-      { key: 'lpg', label: 'LPG', unit: 'litres/year', placeholder: 'e.g. 500' },
-    ]
-  },
-  {
-    key: 'scope2', label: 'Scope 2 — Purchased Energy', icon: Zap, color: 'orange',
-    fields: [
-      { key: 'electricity_qatar', label: 'Electricity (Qatar grid)', unit: 'kWh/year', placeholder: 'e.g. 120000' },
-    ]
-  },
-  {
-    key: 'scope3', label: 'Scope 3 — Value Chain', icon: Car, color: 'blue',
-    fields: [
-      { key: 'car_commute', label: 'Employee car commuting', unit: 'km/year (total all staff)', placeholder: 'e.g. 200000' },
-      { key: 'taxi', label: 'Business taxi / rideshare', unit: 'km/year', placeholder: 'e.g. 5000' },
-      { key: 'bus', label: 'Bus travel', unit: 'km/year', placeholder: 'e.g. 10000' },
-      { key: 'flight_domestic', label: 'Domestic flights', unit: 'km/year', placeholder: 'e.g. 15000' },
-      { key: 'flight_short_haul', label: 'Short-haul flights (<3700km)', unit: 'km/year', placeholder: 'e.g. 30000' },
-      { key: 'flight_long_haul', label: 'Long-haul flights (>3700km)', unit: 'km/year', placeholder: 'e.g. 50000' },
-      { key: 'homeworking', label: 'Homeworking', unit: 'hours/year (total all staff)', placeholder: 'e.g. 10000' },
-      { key: 'water', label: 'Water consumption', unit: 'litres/year', placeholder: 'e.g. 500000' },
-    ]
-  }
+const EMERALD = '#2ECC71'
+const CARD = '#111118'
+const BORDER = '#1E1E2E'
+const MUTED = '#8892A4'
+
+const SCOPE1_ITEMS = [
+  { id:'natural_gas',      label:'Natural Gas (m³/year)',             factor: 2.02  },
+  { id:'diesel',           label:'Diesel fuel (litres/year)',          factor: 2.68  },
+  { id:'petrol',           label:'Petrol/Gasoline (litres/year)',      factor: 2.31  },
+  { id:'lpg',              label:'LPG (litres/year)',                  factor: 1.56  },
+  { id:'company_vehicles', label:'Company vehicle fuel (litres/year)', factor: 2.50  },
+]
+const SCOPE2_ITEMS = [
+  { id:'electricity',      label:'Electricity consumed (kWh/year)',    factor: 0.58  },
+  { id:'district_cooling', label:'District cooling (kWh/year)',        factor: 0.35  },
+]
+const SCOPE3_ITEMS = [
+  { id:'air_travel',       label:'Air travel (km/year)',               factor: 0.115 },
+  { id:'business_travel',  label:'Ground business travel (km/year)',   factor: 0.17  },
+  { id:'waste',            label:'Waste generated (tonnes/year)',      factor: 467   },
+  { id:'water',            label:'Water consumption (m³/year)',        factor: 0.34  },
 ]
 
-const colorMap = { red: 'bg-red-50 border-red-200 text-red-700', orange: 'bg-orange-50 border-orange-200 text-orange-700', blue: 'bg-blue-50 border-blue-200 text-blue-700' }
-
-export default function CarbonFootprint() {
-  const { isAuthenticated } = useAuth()
-  const [inputs, setInputs] = useState({})
-  const [loading, setLoading] = useState(false)
-  const location = useLocation()
-  const [submitted, setSubmitted] = useState(!!location.state?.preloadedResult)
-  const [result, setResult] = useState(location.state?.preloadedResult || null)
-
-  const handleInput = (key, value) => setInputs(prev => ({ ...prev, [key]: parseFloat(value) || 0 }))
-
-  const submit = async () => {
-    setLoading(true)
-    try {
-      const res = await api.post('/tools/submit/carbon_footprint/', { answers: inputs })
-      if (res.data.requires_auth) { setSubmitted(true); setResult(null) }
-      else { setResult(res.data); setSubmitted(true) }
-    } catch { setSubmitted(true) }
-    finally { setLoading(false) }
-  }
-
-  if (submitted && !result) return <ResultsGate toolName="Business Carbon Footprint Calculator" />
-  if (submitted && result) return (
-    <div className="max-w-4xl mx-auto px-4 py-10">
-      <h2 className="text-2xl font-bold text-slate-900 mb-6">Your Carbon Footprint Results</h2>
-      <ScoreDashboard result={result} toolName="Business Carbon Footprint Calculator" />
+function InputRow({ item, value, onChange }) {
+  return (
+    <div className="flex items-center gap-4 py-2.5 border-b last:border-0" style={{ borderColor: BORDER }}>
+      <label className="text-sm flex-1" style={{ color: MUTED }}>{item.label}</label>
+      <input type="number" min="0" value={value || ''}
+        onChange={e => onChange(item.id, parseFloat(e.target.value) || 0)}
+        className="w-32 border rounded-lg px-3 py-1.5 text-sm text-right outline-none"
+        style={{ backgroundColor: '#0A0A0F', borderColor: BORDER, color: '#FFF' }}
+        placeholder="0" />
     </div>
   )
+}
+
+export default function CarbonFootprint() {
+  const [inputs, setInputs] = useState({})
+  const [submitted, setSubmitted] = useState(false)
+  const set = (id, val) => setInputs(prev => ({ ...prev, [id]: val }))
+
+  const scope1 = SCOPE1_ITEMS.reduce((s, i) => s + (inputs[i.id] || 0) * i.factor, 0)
+  const scope2 = SCOPE2_ITEMS.reduce((s, i) => s + (inputs[i.id] || 0) * i.factor, 0)
+  const scope3 = SCOPE3_ITEMS.reduce((s, i) => s + (inputs[i.id] || 0) * i.factor, 0)
+  const total = scope1 + scope2 + scope3
+  const fmt = n => n.toLocaleString(undefined, { maximumFractionDigits: 0 })
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-10">
-      <div className="text-center mb-10">
-        <span className="inline-block bg-emerald-100 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">FREE TOOL</span>
-        <h1 className="text-4xl font-bold text-slate-900 mb-3">Business Carbon Footprint Calculator</h1>
-        <p className="text-gray-500">Calculate your organisation's Scope 1, 2, and 3 greenhouse gas emissions using DEFRA 2024 emission factors.</p>
+    <div className="max-w-3xl mx-auto px-4 py-8">
+      <div className="mb-8">
+        <h1 className="text-2xl font-black text-white mb-2">Business Carbon Footprint Calculator</h1>
+        <p className="text-sm" style={{ color: MUTED }}>
+          Calculate your organisation's Scope 1, 2, and 3 greenhouse gas emissions using DEFRA 2024 emission factors adapted for the Qatar and GCC market.
+        </p>
       </div>
-      <div className="space-y-6">
-        {SECTIONS.map(section => {
-          const Icon = section.icon
-          return (
-            <div key={section.key} className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-              <div className={`flex items-center gap-3 px-6 py-4 border-b ${colorMap[section.color]}`}>
-                <Icon className="w-5 h-5" />
-                <span className="font-semibold">{section.label}</span>
+
+      {!submitted ? (
+        <div className="space-y-4">
+          {[
+            { title:'Scope 1 — Direct Emissions',          items: SCOPE1_ITEMS, color:'#EF4444' },
+            { title:'Scope 2 — Indirect Energy Emissions', items: SCOPE2_ITEMS, color:'#F59E0B' },
+            { title:'Scope 3 — Value Chain Emissions',     items: SCOPE3_ITEMS, color:'#3B82F6' },
+          ].map(scope => (
+            <div key={scope.title} className="rounded-2xl border overflow-hidden" style={{ backgroundColor: CARD, borderColor: BORDER }}>
+              <div className="px-5 py-3 border-b flex items-center gap-3" style={{ borderColor: BORDER, backgroundColor: 'rgba(0,0,0,0.2)' }}>
+                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: scope.color }} />
+                <h3 className="font-bold text-white text-sm">{scope.title}</h3>
               </div>
-              <div className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {section.fields.map(f => (
-                  <div key={f.key}>
-                    <label className="block text-sm font-medium text-slate-700 mb-1">{f.label}</label>
-                    <div className="flex rounded-lg border border-gray-200 overflow-hidden focus-within:ring-2 focus-within:ring-emerald-400">
-                      <input type="number" min="0" placeholder={f.placeholder}
-                        onChange={e => handleInput(f.key, e.target.value)}
-                        className="flex-1 px-3 py-2 text-sm outline-none" />
-                      <span className="bg-gray-50 text-gray-500 text-xs px-3 py-2 border-l border-gray-200 flex items-center">{f.unit}</span>
-                    </div>
-                  </div>
-                ))}
+              <div className="px-5 py-2">
+                {scope.items.map(item => <InputRow key={item.id} item={item} value={inputs[item.id]} onChange={set} />)}
               </div>
             </div>
-          )
-        })}
-      </div>
-      <button onClick={submit} disabled={loading}
-        className="w-full mt-8 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-white font-bold py-4 rounded-xl text-lg transition-colors">
-        {loading ? 'Calculating...' : 'Calculate My Carbon Footprint'}
-      </button>
+          ))}
+
+          <div className="rounded-2xl border p-5 flex items-center justify-between" style={{ backgroundColor: '#0D0D15', borderColor: EMERALD + '40' }}>
+            <div>
+              <p className="text-xs font-semibold mb-0.5" style={{ color: MUTED }}>Estimated Total Footprint</p>
+              <p className="text-3xl font-black" style={{ color: EMERALD }}>{fmt(total)} <span className="text-lg">kg CO₂e</span></p>
+            </div>
+            <button onClick={() => setSubmitted(true)}
+              className="px-6 py-3 rounded-xl font-black text-sm"
+              style={{ backgroundColor: EMERALD, color: '#000' }}>
+              Get Full Report
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-6">
+          <button onClick={() => setSubmitted(false)} className="text-sm font-semibold" style={{ color: MUTED }}>
+            ← Recalculate
+          </button>
+          <div className="rounded-2xl border p-8 text-center" style={{ backgroundColor: '#0D0D15', borderColor: EMERALD + '40' }}>
+            <p className="text-sm mb-2" style={{ color: MUTED }}>Your Total Carbon Footprint</p>
+            <p className="text-5xl font-black mb-1" style={{ color: EMERALD }}>{fmt(total)}</p>
+            <p className="text-lg font-bold mb-6" style={{ color: MUTED }}>kg CO₂e per year</p>
+            <div className="grid grid-cols-3 gap-4">
+              {[['Scope 1', scope1, '#EF4444'],['Scope 2', scope2, '#F59E0B'],['Scope 3', scope3, '#3B82F6']].map(([l,v,c]) => (
+                <div key={l} className="rounded-xl p-4" style={{ backgroundColor: c + '15' }}>
+                  <p className="text-xs font-bold mb-1" style={{ color: c }}>{l}</p>
+                  <p className="text-xl font-black text-white">{fmt(v)}</p>
+                  <p className="text-xs" style={{ color: MUTED }}>kg CO₂e</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-2xl border p-8 text-center" style={{ backgroundColor: '#0D1B12', borderColor: EMERALD + '40' }}>
+            <h3 className="text-xl font-black text-white mb-2">Ready to Reduce Your Footprint?</h3>
+            <p className="text-sm mb-6" style={{ color: MUTED }}>Get detailed emissions analysis, reduction pathways, and IFRS S2 disclosure support on Ecoreporting.</p>
+            <a href="https://ecoreporting.org" target="_blank" rel="noreferrer"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-black text-base"
+              style={{ backgroundColor: EMERALD, color: '#000' }}>
+              Start Free Trial on Ecoreporting <ExternalLink style={{ width: 16, height: 16 }} />
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

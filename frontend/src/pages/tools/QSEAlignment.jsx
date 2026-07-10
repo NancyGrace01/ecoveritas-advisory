@@ -1,152 +1,58 @@
-import { useState } from 'react'
-import { useLocation } from 'react-router-dom'
-import { ChevronRight, ChevronLeft } from 'lucide-react'
-import ScoreDashboard from '../../components/tools/ScoreDashboard'
-import AuthGate from '../../components/ui/AuthGate'
-import api from '../../utils/api'
-import { useAuth } from '../../context/AuthContext'
+import AssessmentTool from '../../components/ui/AssessmentTool'
 
-const TOOL_KEY = 'qse'
-const TOOL_NAME = 'Qatar Stock Exchange ESG Alignment Score'
-const TOOL_DESC = "Measure your organisation's alignment with the Qatar Stock Exchange ESG framework across Environmental (35%), Social (35%), and Governance (30%) pillars."
-const DOMAINS = ["environmental_policy", "climate_emissions", "energy_water_waste", "workforce_practices", "health_safety_community", "human_rights_qatarization", "board_governance", "ethics_anticorruption", "transparency_reporting"]
-
-const SCALE = [
-  { value:0, label:'Not in place' },
-  { value:1, label:'Planned' },
-  { value:2, label:'In development' },
-  { value:3, label:'Partially implemented' },
-  { value:4, label:'Fully implemented' },
-  { value:5, label:'Industry leading' },
+const SECTIONS = [
+  {
+    label: 'QSE ESG Disclosure Requirements',
+    questions: [
+      { id:'qd1', text:'Does your organisation publish an annual ESG report meeting QSE disclosure requirements?' },
+      { id:'qd2', text:'Do you disclose quantitative ESG metrics with prior year comparatives?' },
+      { id:'qd3', text:'Is your ESG data verified or assured by an independent third party?' },
+      { id:'qd4', text:'Do you disclose ESG risks and opportunities in your annual report?' },
+      { id:'qd5', text:'Are your ESG disclosures aligned with at least one recognised international framework (GRI, SASB, TCFD)?' },
+    ]
+  },
+  {
+    label: 'Environmental Performance',
+    questions: [
+      { id:'ep1', text:'Do you disclose total GHG emissions (Scope 1 and 2) as required by QSE ESG guidelines?' },
+      { id:'ep2', text:'Do you track and disclose energy consumption and energy intensity metrics?' },
+      { id:'ep3', text:'Are water consumption and water recycling rates tracked and disclosed?' },
+      { id:'ep4', text:'Do you have a formal target to reduce your environmental footprint over time?' },
+      { id:'ep5', text:'Are waste generation, disposal, and recycling rates disclosed?' },
+    ]
+  },
+  {
+    label: 'Social Performance',
+    questions: [
+      { id:'sp1', text:'Do you disclose workforce composition data including gender and nationality breakdown?' },
+      { id:'sp2', text:'Is your Qatarisation (nationalisation) ratio tracked and disclosed?' },
+      { id:'sp3', text:'Are employee training hours and investment per employee disclosed?' },
+      { id:'sp4', text:'Do you disclose health and safety performance including LTIFR and fatalities?' },
+      { id:'sp5', text:'Is employee turnover rate tracked and disclosed annually?' },
+    ]
+  },
+  {
+    label: 'Governance for QSE Compliance',
+    questions: [
+      { id:'gq1', text:'Does your board have a sustainability or ESG committee as recommended by QSE?' },
+      { id:'gq2', text:'Is ESG performance linked to executive remuneration?' },
+      { id:'gq3', text:'Do you have a documented ESG strategy approved by the board?' },
+      { id:'gq4', text:'Are ESG KPIs formally tracked and reported to the board on a regular basis?' },
+      { id:'gq5', text:'Is there a formal process for ESG stakeholder engagement and materiality assessment?' },
+    ]
+  },
 ]
 
-function toTitle(str) {
-  return str.replace(/_/g,' ').replace(/\b\w/g, l => l.toUpperCase())
-}
-
 export default function QSEAlignment() {
-  const { isAuthenticated } = useAuth()
-  const [domainScores, setDomainScores] = useState({})
-  const [loading, setLoading] = useState(false)
-  const location = useLocation()
-  const [step, setStep] = useState(location.state?.preloadedResult ? 2 : 0)
-  const [result, setResult] = useState(location.state?.preloadedResult || null)
-
-  // Gate — must be logged in to access
-  if (!isAuthenticated) {
-    return (
-      <div className="max-w-4xl mx-auto px-4 py-10">
-        <AuthGate toolName={TOOL_NAME} />
-      </div>
-    )
-  }
-
-  const answered = Object.keys(domainScores).length
-  const currentDomain = DOMAINS[answered] || DOMAINS[DOMAINS.length - 1]
-  const allAnswered = answered >= DOMAINS.length
-  const progress = Math.round((answered / DOMAINS.length) * 100)
-
-  const handleSelect = (value) => {
-    setDomainScores(prev => ({ ...prev, [currentDomain]: value }))
-  }
-
-  const goBack = () => {
-    const keys = Object.keys(domainScores)
-    if (keys.length > 0) {
-      const last = keys[keys.length - 1]
-      setDomainScores(prev => { const n = {...prev}; delete n[last]; return n })
-    }
-  }
-
-  const submit = async () => {
-    setLoading(true)
-    try {
-      const res = await api.post('/tools/submit/' + TOOL_KEY + '/', {
-        answers: domainScores,
-        domain_scores: domainScores
-      })
-      setResult(res.data)
-      setStep(2)
-    } catch (e) {
-      console.error(e)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  if (step === 0) return (
-    <div className="max-w-3xl mx-auto px-4 py-16 text-center">
-      <span className="inline-block bg-slate-100 text-slate-600 text-xs font-semibold px-3 py-1 rounded-full mb-4">PREMIUM TOOL</span>
-      <h1 className="text-4xl font-bold text-slate-900 mb-4">{TOOL_NAME}</h1>
-      <p className="text-gray-500 mb-10">{TOOL_DESC}</p>
-      <div className="grid grid-cols-3 gap-4 mb-10">
-        {[['domains.length',DOMAINS.length+' Domains'],['~8','Minutes'],['PDF','Export']].map(([_,l]) => (
-          <div key={l} className="bg-white rounded-xl border border-gray-100 p-4 text-center">
-            <div className="text-2xl font-bold text-emerald-500">{l.split(' ')[0]}</div>
-            <div className="text-sm text-gray-500">{l.split(' ').slice(1).join(' ')}</div>
-          </div>
-        ))}
-      </div>
-      <button onClick={() => setStep(1)}
-        className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 rounded-xl text-lg transition-colors">
-        Start Assessment <ChevronRight className="inline w-5 h-5 ml-1" />
-      </button>
-    </div>
-  )
-
-  if (step === 1) return (
-    <div className="max-w-2xl mx-auto px-4 py-10">
-      <div className="mb-8">
-        <div className="flex justify-between text-sm text-gray-500 mb-2">
-          <span>Domain {answered + 1} of {DOMAINS.length}</span>
-          <span>{progress}% complete</span>
-        </div>
-        <div className="w-full bg-gray-100 rounded-full h-2">
-          <div className="bg-emerald-500 h-2 rounded-full transition-all duration-300"
-            style={{ width: progress + '%' }} />
-        </div>
-      </div>
-
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 mb-6">
-        <h3 className="text-lg font-semibold text-slate-800 mb-2">{toTitle(currentDomain)}</h3>
-        <p className="text-gray-500 text-sm mb-6">Rate your organisation's current maturity in this domain (0 = not in place, 5 = industry leading)</p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          {SCALE.map(opt => (
-            <button key={opt.value} onClick={() => handleSelect(opt.value)}
-              className={[
-                'p-3 rounded-xl border-2 text-sm font-medium transition-all text-left',
-                domainScores[currentDomain] === opt.value
-                  ? 'bg-emerald-100 text-emerald-700 border-emerald-400 scale-[1.02]'
-                  : 'bg-gray-50 text-gray-600 border-gray-200 hover:border-emerald-300'
-              ].join(' ')}>
-              <span className="block text-lg font-bold mb-0.5">{opt.value}</span>
-              {opt.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="flex justify-between">
-        <button onClick={goBack} disabled={answered === 0}
-          className="flex items-center gap-2 text-gray-500 hover:text-slate-800 disabled:opacity-30 font-medium">
-          <ChevronLeft className="w-4 h-4" /> Previous
-        </button>
-        {allAnswered ? (
-          <button onClick={submit} disabled={loading}
-            className="bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white font-semibold px-6 py-2.5 rounded-xl transition-colors">
-            {loading ? 'Calculating...' : 'View Results'}
-          </button>
-        ) : (
-          <span className="text-sm text-gray-400 italic self-center">Select a rating to continue</span>
-        )}
-      </div>
-    </div>
-  )
-
-  if (step === 2 && result) return (
-    <div className="max-w-4xl mx-auto px-4 py-10">
-      <h2 className="text-2xl font-bold text-slate-900 mb-6">Your {TOOL_NAME} Results</h2>
-      <ScoreDashboard result={result} toolName={TOOL_NAME} />
-    </div>
+  return (
+    <AssessmentTool
+      toolName="Qatar Stock Exchange ESG Alignment & Readiness"
+      description="Evaluate your organisation's alignment with Qatar Stock Exchange ESG Disclosure Guidelines across environmental performance, social metrics, governance, and disclosure quality."
+      sections={SECTIONS}
+      ctaUrl="https://ecogap.ecoveritas.com"
+      ctaLabel="Explore on EcoGap Analyzer"
+      platform="EcoGap Analyzer"
+      accentColor="#0FA3B1"
+    />
   )
 }

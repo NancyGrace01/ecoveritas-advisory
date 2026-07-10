@@ -1,36 +1,41 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Link, useLocation, useNavigate, Outlet } from 'react-router-dom'
-import { useAuth } from '../../context/AuthContext'
 import {
   LayoutDashboard, BarChart2, FileText, Target, Shield, TrendingUp,
-  BookOpen, Library, ChevronDown, ChevronRight, Menu, X, LogOut,
-  Leaf, Bell, Search, Settings, User, Layers
+  BookOpen, Library, ChevronDown, ChevronRight, Menu, LogOut,
+  Leaf, Bell, Search, Settings, Layers, ExternalLink
 } from 'lucide-react'
 
 const NAV = [
   {
-    label: 'Dashboard',
-    icon: LayoutDashboard,
-    path: '/dashboard',
-    single: true,
-  },
-  {
     label: 'ESG Tools',
     icon: BarChart2,
     children: [
-      { label: 'ESG Readiness Score',         path: '/tools/esg-readiness',   icon: Target },
-      { label: 'IFRS S1 & S2 Readiness',      path: '/tools/ifrs-readiness',  icon: FileText },
-      { label: 'QNV2030 Alignment',            path: '/tools/qnv2030',         icon: TrendingUp },
-      { label: 'Carbon Footprint',             path: '/tools/carbon-footprint',icon: Leaf },
-      { label: 'Environmental Impact Score',   path: '/tools/eia',             icon: Shield },
+      {
+        groupLabel: 'via Ecoreporting',
+        items: [
+          { label: 'ESG Readiness Score',    path: '/tools/esg-readiness',   icon: Target    },
+          { label: 'IFRS S1 & S2 Readiness', path: '/tools/ifrs-readiness',  icon: FileText  },
+          { label: 'Carbon Footprint',        path: '/tools/carbon-footprint',icon: Leaf      },
+        ]
+      },
+      {
+        groupLabel: 'via EcoGap',
+        items: [
+          { label: 'QNV2030 Alignment',       path: '/tools/qnv2030',            icon: TrendingUp },
+          { label: 'Environmental Impact',     path: '/tools/eia',                icon: Shield     },
+          { label: 'Corporate Governance',     path: '/tools/corporate-governance',icon: BarChart2  },
+          { label: 'QSE ESG Alignment',        path: '/tools/qse-esg',            icon: Target     },
+          { label: 'ESMS Self Assessment',     path: '/tools/esms',               icon: FileText   },
+        ]
+      },
     ]
   },
   {
     label: 'Strategic Canvases',
     icon: Layers,
-    children: [
-      { label: 'Browse All Canvases', path: '/tools', icon: Layers },
-    ]
+    single: true,
+    path: '/canvases',
   },
   {
     label: 'Guides & Learning',
@@ -46,146 +51,155 @@ const NAV = [
   },
 ]
 
-function NavItem({ item, collapsed, level = 0 }) {
+const EMERALD = '#2ECC71'
+const BG_SIDEBAR = '#0D0D15'
+const BORDER = '#1A1A24'
+const MUTED = '#8892A4'
+
+function NavItem({ item, collapsed }) {
   const location = useLocation()
   const [open, setOpen] = useState(false)
 
-  const isActive = item.path
-    ? location.pathname === item.path || location.pathname.startsWith(item.path + '/')
-    : item.children?.some(c => location.pathname.startsWith(c.path))
-
-  useEffect(() => {
-    if (isActive && item.children) setOpen(true)
-  }, [])
-
-  const Icon = item.icon
-
-  if (item.single || !item.children) {
+  // Handle grouped children (ESG Tools)
+  if (item.children && item.children[0]?.groupLabel) {
+    const isActive = item.children.some(g => g.items?.some(i => location.pathname === i.path))
+    const Icon = item.icon
     return (
-      <Link to={item.path}
-        title={collapsed ? item.label : ''}
-        className="flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all group relative"
-        style={{
-          backgroundColor: isActive ? 'rgba(46,204,113,0.12)' : 'transparent',
-          color: isActive ? '#2ECC71' : '#8892A4',
-        }}
-        onMouseEnter={e => { if (!isActive) e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.04)'; e.currentTarget.style.color = '#FFFFFF' }}
-        onMouseLeave={e => { if (!isActive) e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = isActive ? '#2ECC71' : '#8892A4' }}>
-        <Icon className="w-4.5 h-4.5 flex-shrink-0" style={{ width: 18, height: 18 }} />
+      <div>
+        <button onClick={() => setOpen(v => !v)}
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all"
+          style={{ color: isActive ? '#FFF' : MUTED, backgroundColor: isActive ? 'rgba(255,255,255,0.04)' : 'transparent' }}
+          onMouseEnter={e => { e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.04)'; e.currentTarget.style.color = '#FFF' }}
+          onMouseLeave={e => { if (!isActive) { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = MUTED } }}>
+          <Icon style={{ width: 17, height: 17, flexShrink: 0 }} />
+          {!collapsed && (
+            <>
+              <span className="text-sm font-medium flex-1 text-left">{item.label}</span>
+              {open ? <ChevronDown style={{ width: 13, height: 13 }} /> : <ChevronRight style={{ width: 13, height: 13 }} />}
+            </>
+          )}
+        </button>
+        {open && !collapsed && (
+          <div className="ml-4 mt-1 border-l pl-3" style={{ borderColor: BORDER }}>
+            {item.children.map(group => (
+              <div key={group.groupLabel} className="mb-2">
+                <p className="text-xs font-bold uppercase tracking-wider px-2 py-1" style={{ color: EMERALD + '99' }}>
+                  {group.groupLabel}
+                </p>
+                {group.items.map(child => {
+                  const isChildActive = location.pathname === child.path
+                  const ChildIcon = child.icon
+                  return (
+                    <Link key={child.path} to={child.path}
+                      className="flex items-center gap-2.5 px-2 py-2 rounded-lg text-xs font-medium transition-all"
+                      style={{ color: isChildActive ? EMERALD : MUTED, backgroundColor: isChildActive ? 'rgba(46,204,113,0.08)' : 'transparent' }}
+                      onMouseEnter={e => { if (!isChildActive) { e.currentTarget.style.color = '#FFF'; e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.04)' } }}
+                      onMouseLeave={e => { if (!isChildActive) { e.currentTarget.style.color = MUTED; e.currentTarget.style.backgroundColor = 'transparent' } }}>
+                      <ChildIcon style={{ width: 13, height: 13, flexShrink: 0 }} />
+                      {child.label}
+                    </Link>
+                  )
+                })}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  // Single link
+  if (item.single || !item.children) {
+    const isActive = location.pathname === item.path || location.pathname.startsWith(item.path + '/')
+    const Icon = item.icon
+    return (
+      <Link to={item.path} title={collapsed ? item.label : ''}
+        className="flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all relative"
+        style={{ backgroundColor: isActive ? 'rgba(46,204,113,0.1)' : 'transparent', color: isActive ? EMERALD : MUTED }}
+        onMouseEnter={e => { if (!isActive) { e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.04)'; e.currentTarget.style.color = '#FFF' } }}
+        onMouseLeave={e => { if (!isActive) { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = MUTED } }}>
+        {isActive && !collapsed && <div className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-full" style={{ backgroundColor: EMERALD }} />}
+        <Icon style={{ width: 17, height: 17, flexShrink: 0 }} />
         {!collapsed && <span className="text-sm font-medium truncate">{item.label}</span>}
-        {isActive && !collapsed && <div className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-full" style={{ backgroundColor: '#2ECC71' }} />}
       </Link>
     )
   }
 
-  return (
-    <div>
-      <button onClick={() => setOpen(v => !v)}
-        className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all"
-        style={{ color: isActive ? '#FFFFFF' : '#8892A4', backgroundColor: isActive ? 'rgba(255,255,255,0.04)' : 'transparent' }}
-        onMouseEnter={e => { e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.04)'; e.currentTarget.style.color = '#FFFFFF' }}
-        onMouseLeave={e => { if (!isActive) { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#8892A4' } }}>
-        <Icon style={{ width: 18, height: 18, flexShrink: 0 }} />
-        {!collapsed && (
-          <>
-            <span className="text-sm font-medium flex-1 text-left truncate">{item.label}</span>
-            {open ? <ChevronDown style={{ width: 14, height: 14 }} /> : <ChevronRight style={{ width: 14, height: 14 }} />}
-          </>
-        )}
-      </button>
-      {open && !collapsed && (
-        <div className="ml-4 mt-0.5 space-y-0.5 border-l pl-3" style={{ borderColor: '#1E1E2E' }}>
-          {item.children.map(child => (
-            <NavItem key={child.path} item={{ ...child, single: true }} collapsed={false} level={1} />
-          ))}
-        </div>
-      )}
-    </div>
-  )
+  return null
 }
 
-export default function AppShell() {
-  const { user, logout } = useAuth()
-  const navigate = useNavigate()
+export default function AppLayout() {
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-
-  const initials = user
-    ? ((user.first_name?.[0] || '') + (user.last_name?.[0] || '')).toUpperCase() || user.email?.[0]?.toUpperCase()
-    : '?'
-
-  const handleLogout = () => { logout(); navigate('/') }
-
-  const sidebarW = collapsed ? '72px' : '240px'
+  const sidebarW = collapsed ? '72px' : '256px'
 
   return (
     <div className="flex h-screen overflow-hidden" style={{ backgroundColor: '#0A0A0F' }}>
-
-      {/* Mobile overlay */}
       {mobileOpen && (
         <div className="fixed inset-0 z-40 bg-black/60 lg:hidden" onClick={() => setMobileOpen(false)} />
       )}
 
       {/* Sidebar */}
       <aside className={`fixed lg:relative z-50 flex flex-col h-full transition-all duration-300 border-r flex-shrink-0 ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
-        style={{ width: sidebarW, backgroundColor: '#0D0D15', borderColor: '#1A1A24' }}>
+        style={{ width: sidebarW, backgroundColor: BG_SIDEBAR, borderColor: BORDER }}>
 
-        {/* Logo */}
-        <div className="flex items-center h-16 px-4 border-b flex-shrink-0" style={{ borderColor: '#1A1A24' }}>
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#2ECC71' }}>
-              <Leaf className="w-4 h-4 text-black" />
+        {/* Logo — clickable, links to homepage */}
+        <div className="flex items-center h-16 px-4 border-b flex-shrink-0" style={{ borderColor: BORDER }}>
+          <Link to="/" className="flex items-center gap-2.5 min-w-0 flex-1 group">
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105"
+              style={{ backgroundColor: EMERALD }}>
+              <Leaf style={{ width: 16, height: 16, color: '#000' }} />
             </div>
             {!collapsed && (
               <div className="min-w-0">
-                <div className="font-black text-sm tracking-tight text-white truncate">ECOVERITAS</div>
-                <div className="text-xs font-medium truncate" style={{ color: '#2ECC71' }}>Advisory</div>
+                <div className="font-black text-sm tracking-tight text-white truncate group-hover:text-emerald-400 transition-colors">ECOVERITAS</div>
+                <div className="text-xs font-medium truncate" style={{ color: EMERALD }}>Advisory</div>
               </div>
             )}
-          </div>
+          </Link>
           <button onClick={() => setCollapsed(v => !v)}
-            className="ml-auto p-1.5 rounded-lg transition-colors hidden lg:flex items-center justify-center flex-shrink-0"
-            style={{ color: '#8892A4' }}
-            onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#1A1A24'; e.currentTarget.style.color = '#FFFFFF' }}
-            onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#8892A4' }}>
-            <Menu style={{ width: 16, height: 16 }} />
+            className="p-1.5 rounded-lg hidden lg:flex items-center justify-center flex-shrink-0 transition-colors"
+            style={{ color: MUTED }}
+            onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#1A1A24'; e.currentTarget.style.color = '#FFF' }}
+            onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = MUTED }}>
+            <Menu style={{ width: 15, height: 15 }} />
           </button>
         </div>
 
         {/* Nav */}
         <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-0.5">
-          {NAV.map((item, i) => (
-            <NavItem key={i} item={item} collapsed={collapsed} />
-          ))}
+          {NAV.map((item, i) => <NavItem key={i} item={item} collapsed={collapsed} />)}
+
+          {/* Eco Ecosystem quick links */}
+          {!collapsed && (
+            <div className="mt-4 pt-4 border-t" style={{ borderColor: BORDER }}>
+              <p className="text-xs font-bold uppercase tracking-wider px-3 mb-2" style={{ color: MUTED }}>Eco Ecosystem</p>
+              {[
+                { label: 'Ecoreporting', url: 'https://ecoreporting.org', color: EMERALD },
+                { label: 'EcoGap Analyzer', url: '#', color: '#0FA3B1' },
+                { label: 'EcoStart-up', url: 'https://ecostart-up.vercel.app', color: '#3B82F6' },
+              ].map(p => (
+                <a key={p.label} href={p.url} target="_blank" rel="noreferrer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition-all"
+                  style={{ color: MUTED }}
+                  onMouseEnter={e => { e.currentTarget.style.color = p.color; e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.04)' }}
+                  onMouseLeave={e => { e.currentTarget.style.color = MUTED; e.currentTarget.style.backgroundColor = 'transparent' }}>
+                  <div className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: p.color }} />
+                  {p.label}
+                  <ExternalLink style={{ width: 10, height: 10, marginLeft: 'auto' }} />
+                </a>
+              ))}
+            </div>
+          )}
         </nav>
 
-        {/* User */}
-        <div className="border-t p-3 flex-shrink-0" style={{ borderColor: '#1A1A24' }}>
-          <div className={`flex items-center gap-3 rounded-xl p-2.5 cursor-pointer transition-colors ${collapsed ? 'justify-center' : ''}`}
-            style={{ color: '#8892A4' }}
-            onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#1A1A24'; e.currentTarget.style.color = '#FFFFFF' }}
-            onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#8892A4' }}>
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-xs font-black"
-              style={{ backgroundColor: 'rgba(46,204,113,0.2)', color: '#2ECC71' }}>
-              {initials}
+        {/* Footer */}
+        <div className="border-t p-3 flex-shrink-0" style={{ borderColor: BORDER }}>
+          {!collapsed && (
+            <div className="text-xs px-2 py-1.5" style={{ color: MUTED }}>
+              © 2026 Ecoveritas Advisory
             </div>
-            {!collapsed && (
-              <div className="flex-1 min-w-0">
-                <div className="text-sm font-semibold text-white truncate">
-                  {user?.first_name ? `${user.first_name} ${user.last_name || ''}`.trim() : user?.email}
-                </div>
-                <div className="text-xs truncate">{user?.organisation || 'Your Organisation'}</div>
-              </div>
-            )}
-            {!collapsed && (
-              <button onClick={handleLogout} title="Sign out"
-                className="p-1.5 rounded-lg transition-colors flex-shrink-0"
-                onMouseEnter={e => { e.currentTarget.style.backgroundColor = 'rgba(239,68,68,0.1)'; e.currentTarget.style.color = '#EF4444' }}
-                onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#8892A4' }}>
-                <LogOut style={{ width: 14, height: 14 }} />
-              </button>
-            )}
-          </div>
+          )}
         </div>
       </aside>
 
@@ -193,36 +207,25 @@ export default function AppShell() {
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Top bar */}
         <header className="h-16 flex items-center justify-between px-6 border-b flex-shrink-0"
-          style={{ backgroundColor: '#0D0D15', borderColor: '#1A1A24' }}>
+          style={{ backgroundColor: BG_SIDEBAR, borderColor: BORDER }}>
           <div className="flex items-center gap-4">
-            <button onClick={() => setMobileOpen(v => !v)} className="lg:hidden p-2 rounded-lg" style={{ color: '#8892A4' }}>
+            <button onClick={() => setMobileOpen(v => !v)} className="lg:hidden p-2 rounded-lg" style={{ color: MUTED }}>
               <Menu style={{ width: 20, height: 20 }} />
             </button>
-            <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl border" style={{ borderColor: '#1A1A24', backgroundColor: '#111118' }}>
-              <Search style={{ width: 14, height: 14, color: '#8892A4' }} />
-              <input placeholder="Search tools, canvases..." className="bg-transparent text-sm outline-none w-48"
-                style={{ color: '#FFFFFF', '::placeholder': { color: '#8892A4' } }} />
+            <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl border" style={{ borderColor: BORDER, backgroundColor: '#111118' }}>
+              <Search style={{ width: 14, height: 14, color: MUTED }} />
+              <input placeholder="Search tools, guides..." className="bg-transparent text-sm outline-none w-44" style={{ color: '#FFF' }} />
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <button className="p-2 rounded-xl transition-colors" style={{ color: '#8892A4' }}
-              onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#1A1A24'; e.currentTarget.style.color = '#FFFFFF' }}
-              onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#8892A4' }}>
-              <Bell style={{ width: 18, height: 18 }} />
-            </button>
-            <button className="p-2 rounded-xl transition-colors" style={{ color: '#8892A4' }}
-              onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#1A1A24'; e.currentTarget.style.color = '#FFFFFF' }}
-              onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#8892A4' }}>
-              <Settings style={{ width: 18, height: 18 }} />
-            </button>
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-black ml-1"
-              style={{ backgroundColor: 'rgba(46,204,113,0.2)', color: '#2ECC71' }}>
-              {initials}
-            </div>
+          <div className="flex items-center gap-3">
+            <a href="https://ecoreporting.org" target="_blank" rel="noreferrer"
+              className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-colors"
+              style={{ backgroundColor: EMERALD, color: '#000' }}>
+              Start Free Trial <ExternalLink style={{ width: 13, height: 13 }} />
+            </a>
           </div>
         </header>
 
-        {/* Page content */}
         <main className="flex-1 overflow-y-auto" style={{ backgroundColor: '#0A0A0F' }}>
           <Outlet />
         </main>

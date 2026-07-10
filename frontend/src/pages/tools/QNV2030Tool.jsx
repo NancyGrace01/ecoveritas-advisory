@@ -1,152 +1,54 @@
-import { useState } from 'react'
-import { useLocation } from 'react-router-dom'
-import { ChevronRight, ChevronLeft } from 'lucide-react'
-import ScoreDashboard from '../../components/tools/ScoreDashboard'
-import ResultsGate from '../../components/ui/ResultsGate'
-import api from '../../utils/api'
-import { useAuth } from '../../context/AuthContext'
+import AssessmentTool from '../../components/ui/AssessmentTool'
 
-const TOOL_KEY = 'qnv2030'
-const TOOL_NAME = 'QNV2030 Alignment Score'
-const DOMAINS = ["human_development", "social_development", "economic_development", "environmental_development"]
-
-const SCALE = [
-  { value:0, label:'Not in place' },
-  { value:1, label:'Planned' },
-  { value:2, label:'In development' },
-  { value:3, label:'Partially implemented' },
-  { value:4, label:'Fully implemented' },
-  { value:5, label:'Industry leading' },
+const SECTIONS = [
+  {
+    label: 'Human Development',
+    questions: [
+      { id:'hd1', text:'Does your organisation invest in Qatari national workforce development and training?' },
+      { id:'hd2', text:'Do you have a formal Qatarisation (nationalisation) strategy with measurable targets?' },
+      { id:'hd3', text:'Do you support education, research, or knowledge transfer initiatives in Qatar?' },
+      { id:'hd4', text:'Does your organisation promote health and wellbeing programmes for employees and communities?' },
+    ]
+  },
+  {
+    label: 'Social Development',
+    questions: [
+      { id:'sd1', text:'Do you have programmes supporting social cohesion and community engagement in Qatar?' },
+      { id:'sd2', text:'Does your organisation preserve and promote Qatari cultural heritage and identity?' },
+      { id:'sd3', text:'Do you contribute to social infrastructure (housing, healthcare, education) in Qatar?' },
+      { id:'sd4', text:'Are your employment practices compliant with Qatar Labour Law and worker welfare standards?' },
+    ]
+  },
+  {
+    label: 'Economic Development',
+    questions: [
+      { id:'ed1', text:'Does your organisation contribute to Qatar\'s economic diversification beyond hydrocarbons?' },
+      { id:'ed2', text:'Do you procure goods and services from Qatari-owned businesses where possible?' },
+      { id:'ed3', text:'Does your business model support the development of Qatar\'s private sector?' },
+      { id:'ed4', text:'Do you invest in innovation, R&D, or technology transfer within Qatar?' },
+    ]
+  },
+  {
+    label: 'Environmental Development',
+    questions: [
+      { id:'envd1', text:'Do you have a formal environmental management system (ISO 14001 or equivalent)?' },
+      { id:'envd2', text:'Does your organisation track and work to reduce water consumption in Qatar?' },
+      { id:'envd3', text:'Do you have programmes to reduce energy consumption and increase renewable energy use?' },
+      { id:'envd4', text:'Are you engaged in biodiversity protection or environmental restoration in Qatar?' },
+    ]
+  },
 ]
 
-function toTitle(str) {
-  return str.replace(/_/g,' ').replace(/\b\w/g, l => l.toUpperCase())
-}
-
 export default function QNV2030Tool() {
-  const { isAuthenticated } = useAuth()
-  const [domainScores, setDomainScores] = useState({})
-  const [loading, setLoading] = useState(false)
-  const location = useLocation()
-  const [step, setStep] = useState(location.state?.preloadedResult ? 2 : 0)
-  const [result, setResult] = useState(location.state?.preloadedResult || null)
-
-  const answered = Object.keys(domainScores).length
-  const currentDomain = DOMAINS[answered] || DOMAINS[DOMAINS.length - 1]
-  const allAnswered = answered >= DOMAINS.length
-
-  const handleSelect = (value) => {
-    setDomainScores(prev => {
-      const updated = { ...prev, [currentDomain]: value }
-      return updated
-    })
-    // auto advance if not last
-    if (answered < DOMAINS.length - 1) {
-      // will re-render with next domain
-    }
-  }
-
-  const goBack = () => {
-    const keys = Object.keys(domainScores)
-    if (keys.length > 0) {
-      const last = keys[keys.length - 1]
-      setDomainScores(prev => {
-        const n = { ...prev }
-        delete n[last]
-        return n
-      })
-    }
-  }
-
-  const submit = async () => {
-    setLoading(true)
-    try {
-      const res = await api.post('/tools/submit/' + TOOL_KEY + '/', { answers: domainScores, domain_scores: domainScores })
-      if (res.data.requires_auth) { setStep(2); setResult(null) }
-      else { setResult(res.data); setStep(2) }
-    } catch (e) {
-      setStep(2)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const progress = Math.round((answered / DOMAINS.length) * 100)
-
-  if (step === 0) return (
-    <div className="max-w-3xl mx-auto px-4 py-16 text-center">
-      <span className="inline-block bg-emerald-100 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">FREE TOOL</span>
-      <h1 className="text-4xl font-bold text-slate-900 mb-4">{TOOL_NAME}</h1>
-      <p className="text-gray-500 mb-8">
-        Rate your organisation across {DOMAINS.length} key domains. Takes approximately 5-8 minutes.
-      </p>
-      <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-8 text-sm text-amber-800 text-left">
-        <strong>Note:</strong> Complete the assessment freely. Create a free account to view your full results and save your progress.
-      </div>
-      <button onClick={() => setStep(1)}
-        className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 rounded-xl text-lg transition-colors">
-        Start Assessment
-      </button>
-    </div>
+  return (
+    <AssessmentTool
+      toolName="QNV 2030 Alignment Score"
+      description="Measure your organisation's alignment with Qatar National Vision 2030 across its four development pillars: Human, Social, Economic, and Environmental Development."
+      sections={SECTIONS}
+      ctaUrl="https://ecogap.ecoveritas.com"
+      ctaLabel="Explore on EcoGap Analyzer"
+      platform="EcoGap Analyzer"
+      accentColor="#0FA3B1"
+    />
   )
-
-  if (step === 1) return (
-    <div className="max-w-2xl mx-auto px-4 py-10">
-      <div className="mb-8">
-        <div className="flex justify-between text-sm text-gray-500 mb-2">
-          <span>Domain {answered + 1} of {DOMAINS.length}</span>
-          <span>{progress}% complete</span>
-        </div>
-        <div className="w-full bg-gray-100 rounded-full h-2">
-          <div className="bg-emerald-500 h-2 rounded-full transition-all duration-300"
-            style={{ width: progress + '%' }} />
-        </div>
-      </div>
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 mb-6">
-        <h3 className="text-lg font-semibold text-slate-800 mb-2">{toTitle(currentDomain)}</h3>
-        <p className="text-gray-500 text-sm mb-6">Rate your organisation's current maturity in this domain</p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          {SCALE.map(opt => (
-            <button key={opt.value} onClick={() => handleSelect(opt.value)}
-              className={[
-                'p-3 rounded-xl border-2 text-sm font-medium transition-all text-left',
-                domainScores[currentDomain] === opt.value
-                  ? 'bg-emerald-100 text-emerald-700 border-emerald-400 scale-[1.02]'
-                  : 'bg-gray-50 text-gray-600 border-gray-200 hover:border-emerald-300'
-              ].join(' ')}>
-              <span className="block text-lg font-bold mb-0.5">{opt.value}</span>
-              {opt.label}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="flex justify-between">
-        <button onClick={goBack} disabled={answered === 0}
-          className="flex items-center gap-2 text-gray-500 hover:text-slate-800 disabled:opacity-30 font-medium transition-colors">
-          <ChevronLeft className="w-4 h-4" /> Previous
-        </button>
-        {allAnswered ? (
-          <button onClick={submit} disabled={loading}
-            className="bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white font-semibold px-6 py-2.5 rounded-xl transition-colors">
-            {loading ? 'Calculating...' : 'View Results'}
-          </button>
-        ) : (
-          <button onClick={() => {}} disabled
-            className="bg-emerald-200 text-emerald-700 font-semibold px-6 py-2.5 rounded-xl opacity-60">
-            Select rating to continue
-          </button>
-        )}
-      </div>
-    </div>
-  )
-
-  if (step === 2) {
-    if (!result) return <ResultsGate toolName={TOOL_NAME} />
-    return (
-      <div className="max-w-4xl mx-auto px-4 py-10">
-        <h2 className="text-2xl font-bold text-slate-900 mb-6">Your {TOOL_NAME} Results</h2>
-        <ScoreDashboard result={result} toolName={TOOL_NAME} />
-      </div>
-    )
-  }
 }
