@@ -69,7 +69,7 @@ const PLATFORMS = [
     url: 'https://ecostart-up.vercel.app',
     color: '#3B82F6',
     desc: 'End-to-end startup planning platform — business plans, QDB financial applications, pitch decks, strategic canvases, and project management for Qatar startups.',
-    features: ['Business Plan Builder', 'QDB Financing Toolkit', 'Pitch Deck Builder', '25+ Strategy Canvases'],
+    features: ['Business Plan Builder', 'Project Management', 'Pitch Deck Builder', '25+ Strategy Canvases'],
     cta: 'Visit EcoStart-up',
     icon: Layers,
   },
