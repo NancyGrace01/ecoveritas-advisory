@@ -4,7 +4,8 @@ import { useSEO } from '../hooks/useSEO'
 import {
   ArrowRight, CheckCircle, FileText, Leaf, BarChart2,
   Target, TrendingUp, Shield, ExternalLink, Award, Layers,
-  Globe, ChevronRight
+  Globe, ChevronRight, Map, Wind, Building2, Search,
+  Rocket, BookOpen, DollarSign, Users, GraduationCap
 } from 'lucide-react'
 
 // Animated ESG score ring
@@ -263,50 +264,25 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
-              {
-                icon: '📊', title: 'ESG Strategy & Roadmap Development',
-                desc: 'We work with your leadership team to design a practical, credible ESG strategy aligned to your business model, Qatar regulatory environment, and stakeholder expectations.',
-              },
-              {
-                icon: '📝', title: 'IFRS S1 & S2 Sustainability Reporting',
-                desc: 'Full preparation and review of IFRS S1 General Sustainability Disclosures and IFRS S2 Climate Disclosures — including gap analysis, data collection, and report drafting.',
-              },
-              {
-                icon: '🌱', title: 'Carbon Footprint & Net Zero Planning',
-                desc: 'Scope 1, 2, and 3 emissions calculation, carbon reduction target setting, science-based targets alignment, and net zero transition planning for Qatar-based organisations.',
-              },
-              {
-                icon: '🏛️', title: 'QSE ESG Compliance Advisory',
-                desc: 'We help Qatar Stock Exchange-listed companies meet QSE ESG Disclosure Guidelines — including materiality assessments, data frameworks, and board governance structures.',
-              },
-              {
-                icon: '🔍', title: 'Sustainability Report Review & Assurance Preparation',
-                desc: 'Independent review of your sustainability reports against GRI, IFRS, and QSE standards. We prepare your data and disclosures for third-party assurance and external verification.',
-              },
-              {
-                icon: '🚀', title: 'ESG Platform Implementation',
-                desc: 'End-to-end implementation support for Ecoreporting, EcoGap Analyzer, and EcoStart-up — including staff training, data migration, workflow setup, and ongoing technical support.',
-              },
-              {
-                icon: '📋', title: 'QDB ESG Financing Support',
-                desc: 'We support SMEs and startups in meeting Qatar Development Bank ESG and sustainability requirements for loan applications, grant programmes, and accelerator eligibility.',
-              },
-              {
-                icon: '🤝', title: 'Stakeholder Engagement & Materiality Assessments',
-                desc: 'Structured stakeholder consultation processes, materiality matrix development, and double materiality assessments aligned to IFRS and GRI requirements.',
-              },
-              {
-                icon: '🎓', title: 'ESG Training & Capacity Building',
-                desc: 'Board-level ESG literacy workshops, staff sustainability training programmes, and customised capacity building for ESG teams in Qatar and GCC organisations.',
-              },
-            ].map((service, i) => (
+              { Icon: Map,          title: 'ESG Strategy & Roadmap Development',              desc: 'We work with your leadership team to design a practical, credible ESG strategy aligned to your business model, Qatar regulatory environment, and stakeholder expectations.' },
+              { Icon: FileText,     title: 'IFRS S1 & S2 Sustainability Reporting',           desc: 'Full preparation and review of IFRS S1 General Sustainability Disclosures and IFRS S2 Climate Disclosures — including gap analysis, data collection, and report drafting.' },
+              { Icon: Leaf,         title: 'Carbon Footprint & Net Zero Planning',            desc: 'Scope 1, 2, and 3 emissions calculation, carbon reduction target setting, science-based targets alignment, and net zero transition planning for Qatar-based organisations.' },
+              { Icon: Building2,    title: 'QSE ESG Compliance Advisory',                    desc: 'We help Qatar Stock Exchange-listed companies meet QSE ESG Disclosure Guidelines — including materiality assessments, data frameworks, and board governance structures.' },
+              { Icon: Search,       title: 'Sustainability Report Review & Assurance',        desc: 'Independent review of your sustainability reports against GRI, IFRS, and QSE standards. We prepare your data and disclosures for third-party assurance and external verification.' },
+              { Icon: Rocket,       title: 'ESG Platform Implementation',                    desc: 'End-to-end implementation support for Ecoreporting, EcoGap Analyzer, and EcoStart-up — including staff training, data migration, workflow setup, and ongoing technical support.' },
+              { Icon: DollarSign,   title: 'QDB ESG Financing Support',                      desc: 'We support SMEs and startups in meeting Qatar Development Bank ESG and sustainability requirements for loan applications, grant programmes, and accelerator eligibility.' },
+              { Icon: Users,        title: 'Stakeholder Engagement & Materiality Assessments', desc: 'Structured stakeholder consultation processes, materiality matrix development, and double materiality assessments aligned to IFRS and GRI requirements.' },
+              { Icon: GraduationCap,title: 'ESG Training & Capacity Building',               desc: 'Board-level ESG literacy workshops, staff sustainability training programmes, and customised capacity building for ESG teams in Qatar and GCC organisations.' },
+            ].map(({ Icon, title, desc }, i) => (
               <div key={i} className="rounded-2xl border p-5 transition-all duration-200"
                 style={{ backgroundColor: '#111118', borderColor: '#1E1E2E' }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = '#2ECC71'; e.currentTarget.style.backgroundColor = '#0F0F17' }}
                 onMouseLeave={e => { e.currentTarget.style.borderColor = '#1E1E2E'; e.currentTarget.style.backgroundColor = '#111118' }}>
-                <span className="text-2xl mb-3 block">{service.icon}</span>
-                <h3 className="font-bold text-white text-sm mb-2">{service.title}</h3>
-                <p className="text-xs leading-relaxed" style={{ color: '#8892A4' }}>{service.desc}</p>
+                <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-3" style={{ backgroundColor: 'rgba(46,204,113,0.1)' }}>
+                  <Icon style={{ width: 18, height: 18, color: '#2ECC71' }} />
+                </div>
+                <h3 className="font-bold text-white text-sm mb-2">{title}</h3>
+                <p className="text-xs leading-relaxed" style={{ color: '#8892A4' }}>{desc}</p>
               </div>
             ))}
           </div>
