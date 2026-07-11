@@ -182,7 +182,7 @@ export default function AppLayout() {
               <p className="text-xs font-bold uppercase tracking-wider px-3 mb-2" style={{ color: MUTED }}>Eco Ecosystem</p>
               {[
                 { label: 'Ecoreporting', url: 'https://ecoreporting.org', color: EMERALD },
-                { label: 'EcoGap Analyzer', url: '#', color: '#0FA3B1' },
+                { label: 'EcoGap Analyzer', url: 'https://eco-gap-analyzer.onrender.com/', color: '#0FA3B1' },
                 { label: 'EcoStart-up', url: 'https://ecostart-up.vercel.app', color: '#3B82F6' },
               ].map(p => (
                 <a key={p.label} href={p.url} target="_blank" rel="noreferrer"

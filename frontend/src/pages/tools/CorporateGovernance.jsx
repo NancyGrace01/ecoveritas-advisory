@@ -58,7 +58,7 @@ export default function CorporateGovernance() {
       toolName="Sustainable Corporate Governance Index"
       description="Assess your organisation's corporate governance maturity across board structure, executive oversight, risk management, transparency, and shareholder rights — aligned to Qatar QSE and QFCRA governance requirements."
       sections={SECTIONS}
-      ctaUrl="https://ecogap.ecoveritas.com"
+      ctaUrl="https://eco-gap-analyzer.onrender.com/"
       ctaLabel="Explore on EcoGap Analyzer"
       platform="EcoGap Analyzer"
       accentColor="#0FA3B1"

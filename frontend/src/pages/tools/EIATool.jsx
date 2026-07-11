@@ -45,7 +45,7 @@ export default function EIATool() {
       toolName="Environmental Impact Assessment Score"
       description="Evaluate the quality and comprehensiveness of your Environmental and Social Impact Assessment process across governance, stakeholder consultation, mitigation, and biodiversity."
       sections={SECTIONS}
-      ctaUrl="https://ecogap.ecoveritas.com"
+      ctaUrl="https://eco-gap-analyzer.onrender.com/"
       ctaLabel="Explore on EcoGap Analyzer"
       platform="EcoGap Analyzer"
       accentColor="#0FA3B1"

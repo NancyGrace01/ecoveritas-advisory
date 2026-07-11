@@ -49,7 +49,7 @@ export default function QSEAlignment() {
       toolName="Qatar Stock Exchange ESG Alignment & Readiness"
       description="Evaluate your organisation's alignment with Qatar Stock Exchange ESG Disclosure Guidelines across environmental performance, social metrics, governance, and disclosure quality."
       sections={SECTIONS}
-      ctaUrl="https://ecogap.ecoveritas.com"
+      ctaUrl="https://eco-gap-analyzer.onrender.com/"
       ctaLabel="Explore on EcoGap Analyzer"
       platform="EcoGap Analyzer"
       accentColor="#0FA3B1"
