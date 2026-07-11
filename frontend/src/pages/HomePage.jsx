@@ -59,8 +59,8 @@ const PLATFORMS = [
     name: 'EcoGap Analyzer',
     url: '#',
     color: '#0FA3B1',
-    desc: 'AI-powered gap analysis for sustainability compliance — QNV 2030 alignment, EIA scoring, ESMS assessments, and corporate governance indexing for Qatar organisations.',
-    features: ['QNV 2030 Gap Analysis', 'EIA Assessment', 'Corporate Governance Index', 'QSE ESG Alignment'],
+    desc: 'AI-powered gap analysis for sustainability compliance — analyses reports under GRI and IFRS S1/S2 taxonomies, XBRL reporting, document comparison, QNV 2030 alignment, EIA scoring, ESMS assessments, and corporate governance indexing for Qatar organisations.',
+    features: ['GRI & IFRS S1/S2 Analysis', 'XBRL Reporting', 'Document Comparison', 'QNV 2030 & QSE ESG Assessment'],
     cta: 'Visit EcoGap',
     icon: BarChart2,
   },
@@ -115,18 +115,27 @@ export default function HomePage() {
             <span className="font-black text-lg tracking-tight group-hover:text-emerald-400 transition-colors">ECOVERITAS</span>
             <span className="text-xs px-2 py-0.5 rounded-full border font-semibold" style={{ borderColor: '#2ECC71', color: '#2ECC71' }}>Advisory</span>
           </Link>
-          <div className="hidden md:flex items-center gap-7">
-            {[['#ecosystem','Ecosystem'],['#tools','Free Tools'],['#about','About']].map(([href, label]) => (
+          <div className="hidden md:flex items-center gap-6">
+            {[['#ecosystem','Ecosystem'],['#tools','Tools'],['#services','Services'],['#about','About']].map(([href, label]) => (
               <a key={label} href={href} className="text-sm font-medium transition-colors" style={{ color: '#8892A4' }}
                 onMouseEnter={e => e.target.style.color='#FFF'} onMouseLeave={e => e.target.style.color='#8892A4'}>{label}</a>
             ))}
+            <Link to="/guides" className="text-sm font-medium transition-colors" style={{ color: '#8892A4' }}
+              onMouseEnter={e => e.currentTarget.style.color='#FFF'} onMouseLeave={e => e.currentTarget.style.color='#8892A4'}>Guides</Link>
+            <Link to="/resources" className="text-sm font-medium transition-colors" style={{ color: '#8892A4' }}
+              onMouseEnter={e => e.currentTarget.style.color='#FFF'} onMouseLeave={e => e.currentTarget.style.color='#8892A4'}>Resources</Link>
           </div>
           <div className="flex items-center gap-3">
-            <a href="https://ecoreporting.org" target="_blank" rel="noreferrer"
-              className="text-sm font-bold px-5 py-2.5 rounded-xl flex items-center gap-2"
+            <Link to="/contact"
+              className="hidden md:flex text-sm font-semibold px-4 py-2 rounded-xl border transition-colors"
+              style={{ borderColor: '#1E1E2E', color: '#8892A4' }}>
+              Contact Us
+            </Link>
+            <Link to="/tools"
+              className="text-sm font-bold px-5 py-2.5 rounded-xl"
               style={{ backgroundColor: '#2ECC71', color: '#000' }}>
-              Start Free Trial <ExternalLink style={{ width: 13, height: 13 }} />
-            </a>
+              Free Tools
+            </Link>
           </div>
         </div>
       </nav>
@@ -239,6 +248,78 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      {/* ── SERVICES ── */}
+      <section id="services" className="py-20" style={{ borderTop: '1px solid #1E1E2E', backgroundColor: '#0F0F17' }}>
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <div className="inline-block text-xs font-bold tracking-widest uppercase mb-4 px-3 py-1 rounded-full" style={{ color: '#2ECC71', backgroundColor: 'rgba(46,204,113,0.08)' }}>
+              Our Services
+            </div>
+            <h2 className="text-3xl font-black mb-4">ESG Advisory for Qatar & the GCC</h2>
+            <p className="text-lg max-w-2xl mx-auto" style={{ color: '#8892A4' }}>
+              We are a specialist ESG consulting firm helping Qatar and GCC organisations navigate sustainability reporting, regulatory compliance, and strategic planning. Here is what we do:
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              {
+                icon: '📊', title: 'ESG Strategy & Roadmap Development',
+                desc: 'We work with your leadership team to design a practical, credible ESG strategy aligned to your business model, Qatar regulatory environment, and stakeholder expectations.',
+              },
+              {
+                icon: '📝', title: 'IFRS S1 & S2 Sustainability Reporting',
+                desc: 'Full preparation and review of IFRS S1 General Sustainability Disclosures and IFRS S2 Climate Disclosures — including gap analysis, data collection, and report drafting.',
+              },
+              {
+                icon: '🌱', title: 'Carbon Footprint & Net Zero Planning',
+                desc: 'Scope 1, 2, and 3 emissions calculation, carbon reduction target setting, science-based targets alignment, and net zero transition planning for Qatar-based organisations.',
+              },
+              {
+                icon: '🏛️', title: 'QSE ESG Compliance Advisory',
+                desc: 'We help Qatar Stock Exchange-listed companies meet QSE ESG Disclosure Guidelines — including materiality assessments, data frameworks, and board governance structures.',
+              },
+              {
+                icon: '🔍', title: 'Sustainability Report Review & Assurance Preparation',
+                desc: 'Independent review of your sustainability reports against GRI, IFRS, and QSE standards. We prepare your data and disclosures for third-party assurance and external verification.',
+              },
+              {
+                icon: '🚀', title: 'ESG Platform Implementation',
+                desc: 'End-to-end implementation support for Ecoreporting, EcoGap Analyzer, and EcoStart-up — including staff training, data migration, workflow setup, and ongoing technical support.',
+              },
+              {
+                icon: '📋', title: 'QDB ESG Financing Support',
+                desc: 'We support SMEs and startups in meeting Qatar Development Bank ESG and sustainability requirements for loan applications, grant programmes, and accelerator eligibility.',
+              },
+              {
+                icon: '🤝', title: 'Stakeholder Engagement & Materiality Assessments',
+                desc: 'Structured stakeholder consultation processes, materiality matrix development, and double materiality assessments aligned to IFRS and GRI requirements.',
+              },
+              {
+                icon: '🎓', title: 'ESG Training & Capacity Building',
+                desc: 'Board-level ESG literacy workshops, staff sustainability training programmes, and customised capacity building for ESG teams in Qatar and GCC organisations.',
+              },
+            ].map((service, i) => (
+              <div key={i} className="rounded-2xl border p-5 transition-all duration-200"
+                style={{ backgroundColor: '#111118', borderColor: '#1E1E2E' }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor = '#2ECC71'; e.currentTarget.style.backgroundColor = '#0F0F17' }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = '#1E1E2E'; e.currentTarget.style.backgroundColor = '#111118' }}>
+                <span className="text-2xl mb-3 block">{service.icon}</span>
+                <h3 className="font-bold text-white text-sm mb-2">{service.title}</h3>
+                <p className="text-xs leading-relaxed" style={{ color: '#8892A4' }}>{service.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-10">
+            <Link to="/contact"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-black text-base"
+              style={{ backgroundColor: '#2ECC71', color: '#000' }}>
+              Discuss Your ESG Needs <ArrowRight style={{ width: 16, height: 16 }} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ── ABOUT ── */}
       <section id="about" className="py-20" style={{ borderTop: '1px solid #1E1E2E', backgroundColor: '#0F0F17' }}>
         <div className="max-w-4xl mx-auto px-6 text-center">
@@ -276,10 +357,9 @@ export default function HomePage() {
           </Link>
           <p className="text-sm" style={{ color: '#8892A4' }}>© 2026 Ecoveritas Advisory · Eco Ecosystem · Built for Qatar & GCC</p>
           <div className="flex items-center gap-5">
-            {['Privacy','Terms','Contact'].map(item => (
-              <a key={item} href="#" className="text-sm transition-colors" style={{ color: '#8892A4' }}
-                onMouseEnter={e => e.target.style.color='#FFF'} onMouseLeave={e => e.target.style.color='#8892A4'}>{item}</a>
-            ))}
+            <Link to="/contact" className="text-sm transition-colors" style={{ color: '#8892A4' }}>Contact</Link>
+            <a href="#" className="text-sm transition-colors" style={{ color: '#8892A4' }}>Privacy</a>
+            <a href="#" className="text-sm transition-colors" style={{ color: '#8892A4' }}>Terms</a>
           </div>
         </div>
       </footer>

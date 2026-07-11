@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate, Outlet } from 'react-router-dom'
 import {
   LayoutDashboard, BarChart2, FileText, Target, Shield, TrendingUp,
   BookOpen, Library, ChevronDown, ChevronRight, Menu, LogOut,
-  Leaf, Bell, Search, Settings, Layers, ExternalLink
+  Leaf, Bell, Search, Settings, Layers, ExternalLink, Mail
 } from 'lucide-react'
 
 const NAV = [
@@ -48,6 +48,12 @@ const NAV = [
     icon: Library,
     single: true,
     path: '/resources',
+  },
+  {
+    label: 'Contact Us',
+    icon: Mail,
+    single: true,
+    path: '/contact',
   },
 ]
 
@@ -219,9 +225,9 @@ export default function AppLayout() {
           </div>
           <div className="flex items-center gap-3">
             <a href="https://ecoreporting.org" target="_blank" rel="noreferrer"
-              className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-colors"
-              style={{ backgroundColor: EMERALD, color: '#000' }}>
-              Start Free Trial <ExternalLink style={{ width: 13, height: 13 }} />
+              className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition-colors"
+              style={{ borderColor: '#1A1A24', color: '#8892A4' }}>
+              Ecoreporting <ExternalLink style={{ width: 12, height: 12 }} />
             </a>
           </div>
         </header>

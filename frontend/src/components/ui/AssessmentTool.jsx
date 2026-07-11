@@ -163,7 +163,6 @@ export default function AssessmentTool({ toolName, description, sections, ctaUrl
       setAnswers(filled)
     }
     setSubmitted(true)
-    setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100)
   }
 
   return (
@@ -235,14 +234,19 @@ export default function AssessmentTool({ toolName, description, sections, ctaUrl
                             ]).map((opt, oi) => {
                               const selected = answers[q.id] === opt.value
                               return (
-                                <label key={oi} className="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all border"
+                                <label key={oi}
+                                  className="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all border"
                                   style={{
                                     backgroundColor: selected ? accentColor + '10' : 'transparent',
                                     borderColor: selected ? accentColor + '60' : BORDER,
+                                  }}
+                                  onClick={e => {
+                                    e.preventDefault()
+                                    setAnswers(prev => ({ ...prev, [q.id]: opt.value }))
                                   }}>
                                   <input type="radio" name={q.id} value={opt.value}
                                     checked={selected}
-                                    onChange={() => setAnswers(prev => ({ ...prev, [q.id]: opt.value }))}
+                                    readOnly
                                     className="sr-only" />
                                   <div className="w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all"
                                     style={{ borderColor: selected ? accentColor : BORDER }}>

@@ -18,6 +18,7 @@ import QSEAlignment from './pages/tools/QSEAlignment'
 import ESMSTool from './pages/tools/ESMSTool'
 import GuidesPage from './pages/GuidesPage'
 import ResourcesPage from './pages/ResourcesPage'
+import ContactPage from './pages/ContactPage'
 
 // Canvases redirect to EcoStart-up
 function CanvasRedirect() {
@@ -51,6 +52,7 @@ export default function App() {
               <Route path="/tools/esms"                   element={<ESMSTool />} />
               <Route path="/guides"                       element={<GuidesPage />} />
               <Route path="/resources"                    element={<ResourcesPage />} />
+              <Route path="/contact"                       element={<ContactPage />} />
               {/* Canvas routes redirect to EcoStart-up */}
               <Route path="/canvases"                     element={<CanvasRedirect />} />
               <Route path="/canvases/*"                   element={<CanvasRedirect />} />
