@@ -1,59 +1,65 @@
-import AssessmentTool from '../../components/ui/AssessmentTool'
+import ESGPulseLayout from '../../components/ui/ESGPulseLayout'
+import { FileText, Shield, BarChart2, Users, Leaf } from 'lucide-react'
 
 const SECTIONS = [
   {
-    label: 'Policy & Commitment',
+    key: 'policy', label: 'Policy & Commitment', weight: 0.20,
+    icon: FileText, color: '#0FA3B1',
     questions: [
-      { id:'pc1', text:'Does your organisation have a formal Environmental and Social Management System (ESMS) policy?' },
-      { id:'pc2', text:'Is the ESMS policy approved at board or senior executive level?' },
-      { id:'pc3', text:'Are environmental and social responsibilities formally assigned to specific roles?' },
-      { id:'pc4', text:'Is the ESMS policy publicly available and communicated to employees and contractors?' },
+      'Does your organisation have a formal Environmental and Social Management System (ESMS) policy?',
+      'Is the ESMS policy approved at board or senior executive level?',
+      'Are environmental and social responsibilities formally assigned to specific roles?',
+      'Is the ESMS policy publicly available and communicated to employees and contractors?',
     ]
   },
   {
-    label: 'Risk Identification & Assessment',
+    key: 'risk', label: 'Risk Identification & Assessment', weight: 0.20,
+    icon: Shield, color: '#F59E0B',
     questions: [
-      { id:'ra1', text:'Do you conduct formal environmental and social risk assessments for all significant activities?' },
-      { id:'ra2', text:'Are risks categorised and prioritised using a risk matrix?' },
-      { id:'ra3', text:'Is the risk assessment process documented and updated regularly?' },
-      { id:'ra4', text:'Do you assess E&S risks in your supply chain and contractor activities?' },
-      { id:'ra5', text:'Are community and human rights risks systematically identified and assessed?' },
+      'Do you conduct formal environmental and social risk assessments for all significant activities?',
+      'Are risks categorised and prioritised using a risk matrix?',
+      'Is the risk assessment process documented and updated regularly?',
+      'Do you assess E&S risks in your supply chain and contractor activities?',
+      'Are community and human rights risks systematically identified and assessed?',
     ]
   },
   {
-    label: 'Management Programmes',
+    key: 'management', label: 'Management Programmes', weight: 0.20,
+    icon: BarChart2, color: '#3B82F6',
     questions: [
-      { id:'mp1', text:'Are formal Environmental and Social Action Plans (ESAPs) developed and tracked?' },
-      { id:'mp2', text:'Do you have a waste management programme with reduction targets?' },
-      { id:'mp3', text:'Is there a formal energy management programme with consumption targets?' },
-      { id:'mp4', text:'Do you have documented procedures for managing chemical and hazardous materials?' },
-      { id:'mp5', text:'Are emergency response plans in place and regularly tested?' },
+      'Are formal Environmental and Social Action Plans (ESAPs) developed and tracked?',
+      'Do you have a waste management programme with reduction targets?',
+      'Is there a formal energy management programme with consumption targets?',
+      'Do you have documented procedures for managing chemical and hazardous materials?',
+      'Are emergency response plans in place and regularly tested?',
     ]
   },
   {
-    label: 'Monitoring & Reporting',
+    key: 'monitoring', label: 'Monitoring & Reporting', weight: 0.20,
+    icon: Leaf, color: '#2ECC71',
     questions: [
-      { id:'mr1', text:'Are environmental and social performance indicators tracked on a regular basis?' },
-      { id:'mr2', text:'Is ESMS performance reported to senior management at defined intervals?' },
-      { id:'mr3', text:'Are environmental incidents, near misses, and non-conformances formally tracked and investigated?' },
-      { id:'mr4', text:'Do you conduct regular internal ESMS audits?' },
-      { id:'mr5', text:'Is ESMS performance externally audited or verified at least every three years?' },
+      'Are environmental and social performance indicators tracked on a regular basis?',
+      'Is ESMS performance reported to senior management at defined intervals?',
+      'Are environmental incidents, near misses, and non-conformances formally tracked and investigated?',
+      'Do you conduct regular internal ESMS audits?',
+      'Is ESMS performance externally audited or verified at least every three years?',
     ]
   },
   {
-    label: 'Stakeholder Engagement & Grievance',
+    key: 'stakeholder', label: 'Stakeholder Engagement & Grievance', weight: 0.20,
+    icon: Users, color: '#8B5CF6',
     questions: [
-      { id:'se1', text:'Do you have a formal stakeholder engagement plan covering affected communities?' },
-      { id:'se2', text:'Is there a functioning grievance mechanism accessible to all stakeholders?' },
-      { id:'se3', text:'Are grievances tracked, investigated, and responded to within defined timeframes?' },
-      { id:'se4', text:'Do you conduct community needs assessments and benefit-sharing where relevant?' },
+      'Do you have a formal stakeholder engagement plan covering affected communities?',
+      'Is there a functioning grievance mechanism accessible to all stakeholders?',
+      'Are grievances tracked, investigated, and responded to within defined timeframes?',
+      'Do you conduct community needs assessments and benefit-sharing where relevant?',
     ]
   },
 ]
 
 export default function ESMSTool() {
   return (
-    <AssessmentTool
+    <ESGPulseLayout
       toolName="ESMS Self Assessment"
       description="Assess the maturity of your Environmental and Social Management System (ESMS) across policy commitment, risk assessment, management programmes, monitoring, and stakeholder engagement — aligned to IFC Performance Standards and Qatar regulatory expectations."
       sections={SECTIONS}
@@ -61,6 +67,7 @@ export default function ESMSTool() {
       ctaLabel="Explore on EcoGap Analyzer"
       platform="EcoGap Analyzer"
       accentColor="#0FA3B1"
+      logoIcon={Shield}
     />
   )
 }

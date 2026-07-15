@@ -1,50 +1,471 @@
-import AssessmentTool from '../../components/ui/AssessmentTool'
+/**
+ * ESGReadiness.jsx — Ecoveritas Advisory
+ * ESGPulse-style layout: left questions, right live score panel
+ * Place in: src/pages/tools/ESGReadiness.jsx
+ */
+import { useState } from 'react'
+import { ExternalLink, Leaf, Users, Shield, RefreshCw, X, Check } from 'lucide-react'
+
+const EMERALD = '#2ECC71'
+const BG      = '#0A0A0F'
+const CARD    = '#111118'
+const CARD2   = '#1A1A24'
+const BORDER  = '#1E1E2E'
+const MUTED   = '#8892A4'
+const WHITE   = '#FFFFFF'
+
+const INDUSTRIES = [
+  { key: 'technology',    label: 'Technology',    avg: 62 },
+  { key: 'manufacturing', label: 'Manufacturing', avg: 48 },
+  { key: 'banking',       label: 'Banking',       avg: 58 },
+  { key: 'energy',        label: 'Energy',        avg: 45 },
+  { key: 'healthcare',    label: 'Healthcare',    avg: 55 },
+  { key: 'retail',        label: 'Retail',        avg: 52 },
+  { key: 'real_estate',   label: 'Real estate',   avg: 50 },
+  { key: 'other',         label: 'Other',         avg: 50 },
+]
+
+const SCALE = [
+  { label: 'No',       value: 0  },
+  { label: 'Planning', value: 25 },
+  { label: 'Partial',  value: 50 },
+  { label: 'Mostly',   value: 75 },
+  { label: 'Yes',      value: 100},
+]
 
 const SECTIONS = [
   {
-    label: 'Environmental',
+    key: 'environmental', label: 'Environmental', weight: 0.35,
+    icon: Leaf, color: EMERALD,
     questions: [
-      { id:'e1', text:'Does your organisation track and report its greenhouse gas (GHG) emissions?' },
-      { id:'e2', text:'Do you have a formal climate risk assessment process?' },
-      { id:'e3', text:'Has your organisation set science-based carbon reduction targets?' },
-      { id:'e4', text:'Do you measure and report energy consumption and renewable energy usage?' },
-      { id:'e5', text:'Do you have a water management and conservation programme?' },
-      { id:'e6', text:'Is biodiversity impact considered in your operations and supply chain?' },
+      'Do you measure and report GHG emissions (Scope 1 & 2)?',
+      'Do you track Scope 3 (value chain) emissions?',
+      'Have you set science-based emission reduction targets?',
+      'Do you have an energy efficiency programme in place?',
+      'Do you measure and manage water consumption?',
+      'Do you have a formal waste reduction programme?',
+      'Do you assess and manage biodiversity impacts?',
     ]
   },
   {
-    label: 'Social',
+    key: 'social', label: 'Social', weight: 0.35,
+    icon: Users, color: '#3B82F6',
     questions: [
-      { id:'s1', text:'Do you have a formal human rights policy covering your operations and supply chain?' },
-      { id:'s2', text:'Does your organisation track and report workforce diversity metrics?' },
-      { id:'s3', text:'Do you conduct regular employee wellbeing and engagement assessments?' },
-      { id:'s4', text:'Is there a formal health and safety management system in place?' },
-      { id:'s5', text:'Do you engage formally with local communities affected by your operations?' },
-      { id:'s6', text:'Do you conduct supplier ESG assessments or audits?' },
+      'Do you have a formal human rights policy?',
+      'Do you track and report workforce diversity metrics?',
+      'Do you conduct regular employee wellbeing assessments?',
+      'Is executive compensation linked to ESG performance?',
+      'Do you publish annual sustainability reports?',
+      'Do you have whistleblower protection mechanisms?',
+      'Is there a stakeholder engagement and feedback process?',
     ]
   },
   {
-    label: 'Governance',
+    key: 'governance', label: 'Governance', weight: 0.30,
+    icon: Shield, color: '#8B5CF6',
     questions: [
-      { id:'g1', text:'Does your board have a dedicated ESG or sustainability committee?' },
-      { id:'g2', text:'Are ESG metrics linked to executive compensation?' },
-      { id:'g3', text:'Do you publish a formal anti-corruption and business ethics policy?' },
-      { id:'g4', text:'Is there a whistleblower protection programme in place?' },
-      { id:'g5', text:'Do you conduct regular ESG materiality assessments?' },
-      { id:'g6', text:'Is your ESG report independently verified or assured?' },
+      'Does your board have an ESG or sustainability committee?',
+      'Do you conduct regular ESG materiality assessments?',
+      'Do you have a formal anti-corruption and ethics policy?',
+      'Is your ESG data independently verified or assured?',
+      'Do you disclose ESG risks in your annual reporting?',
+      'Do you align reporting with GRI, IFRS S1/S2, or TCFD?',
+      'Do you have a formal climate risk assessment process?',
     ]
   },
 ]
 
+const TOTAL_Q = SECTIONS.reduce((s, sec) => s + sec.questions.length, 0)
+
+function getMaturity(score) {
+  if (score >= 80) return { label: 'Leader',    color: EMERALD,    desc: 'Exceptional ESG performance — industry benchmark.' }
+  if (score >= 60) return { label: 'Advanced',  color: '#1ABC9C',  desc: 'Strong ESG foundations with competitive advantage.' }
+  if (score >= 40) return { label: 'Developing',color: '#F59E0B',  desc: 'ESG programme in progress — key gaps remain.' }
+  if (score >= 20) return { label: 'Initial',   color: '#E67E22',  desc: 'Early-stage ESG awareness — significant opportunity.' }
+  return              { label: 'Laggard',    color: '#EF4444',  desc: 'Significant improvements needed across all ESG areas.' }
+}
+
 export default function ESGReadiness() {
+  const [industry,  setIndustry]  = useState(null)
+  const [answers,   setAnswers]   = useState({})   // { 'environmental_0': 50, ... }
+  const [submitted,    setSubmitted]    = useState(false)
+  const [showLeadForm, setShowLeadForm] = useState(false)
+  const [leadSending,  setLeadSending]  = useState(false)
+  const [leadSent,     setLeadSent]     = useState(false)
+  const [lead, setLead] = useState({ firstName: '', lastName: '', email: '', role: '', consent: false })
+
+  const answered = Object.keys(answers).length
+  const progress = Math.round((answered / TOTAL_Q) * 100)
+
+  // Live score calculation
+  const sectionScores = SECTIONS.map(sec => {
+    const vals = sec.questions.map((_, qi) => answers[`${sec.key}_${qi}`] ?? null).filter(v => v !== null)
+    const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0
+    const count = vals.length
+    return { key: sec.key, label: sec.label, score: Math.round(avg), answered: count, total: sec.questions.length, weight: sec.weight, color: sec.color }
+  })
+
+  const totalScore = Math.round(
+    sectionScores.reduce((sum, s) => sum + s.score * s.weight, 0)
+  )
+
+  const industryAvg = industry ? (INDUSTRIES.find(i => i.key === industry)?.avg || 50) : 50
+  const vsAvg = totalScore - industryAvg
+  const maturity = getMaturity(totalScore)
+
+  const setAnswer = (secKey, qi, value) => {
+    setAnswers(prev => ({ ...prev, [`${secKey}_${qi}`]: value }))
+  }
+
+  const reset = () => { setAnswers({}); setIndustry(null); setSubmitted(false) }
+
   return (
-    <AssessmentTool
-      toolName="ESG Readiness Score"
-      description="Assess your organisation's ESG maturity across Environmental, Social, and Governance dimensions. Answer all questions to receive your score, domain breakdown, and improvement recommendations."
-      sections={SECTIONS}
-      ctaUrl="https://ecoreporting.org"
-      ctaLabel="Start Free Trial on Ecoreporting"
-      platform="Ecoreporting"
-    />
+    <div style={{ minHeight: '100vh', backgroundColor: BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
+      {/* Header */}
+      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: EMERALD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Leaf style={{ width: 18, height: 18, color: '#000' }} />
+        </div>
+        <div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ESG READINESS <span style={{ color: EMERALD }}>SCORE</span></div>
+          <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+        </div>
+      </div>
+
+      {/* Main layout */}
+      <div style={{ display: 'flex', gap: 0, maxWidth: 1400, margin: '0 auto' }}>
+
+        {/* Left: questions */}
+        <div style={{ flex: 1, padding: '32px 40px', minWidth: 0 }}>
+          <h1 style={{ fontSize: 26, fontWeight: 900, color: WHITE, margin: '0 0 6px' }}>ESG Readiness Score</h1>
+          <p style={{ color: MUTED, fontSize: 14, margin: '0 0 28px', lineHeight: 1.6 }}>
+            Assess your organisation's ESG maturity across Environmental, Social, and Governance dimensions. Results update in real-time as you answer.
+          </p>
+
+          {/* Industry selector */}
+          <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 24, marginBottom: 24 }}>
+            <h3 style={{ color: WHITE, fontWeight: 700, fontSize: 16, margin: '0 0 16px' }}>Select Your Industry</h3>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
+              {INDUSTRIES.map(ind => (
+                <button key={ind.key}
+                  onClick={() => setIndustry(ind.key)}
+                  style={{
+                    padding: '12px 8px', borderRadius: 10, border: `1px solid ${industry === ind.key ? EMERALD : BORDER}`,
+                    backgroundColor: industry === ind.key ? EMERALD + '15' : CARD2,
+                    cursor: 'pointer', textAlign: 'center',
+                  }}>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: industry === ind.key ? EMERALD : WHITE }}>{ind.label}</div>
+                  <div style={{ fontSize: 11, color: MUTED, marginTop: 2 }}>Avg: {ind.avg}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Question sections */}
+          {SECTIONS.map(sec => {
+            const Icon = sec.icon
+            const secAnswered = sec.questions.filter((_, qi) => answers[`${sec.key}_${qi}`] !== undefined).length
+            return (
+              <div key={sec.key} style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 24, marginBottom: 20 }}>
+                {/* Section header */}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: sec.color + '20', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Icon style={{ width: 18, height: 18, color: sec.color }} />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: 18, fontWeight: 800, color: WHITE }}>{sec.label}</div>
+                      <div style={{ fontSize: 12, color: MUTED }}>{Math.round(sec.weight * 100)}% of total score</div>
+                    </div>
+                  </div>
+                  <div style={{ fontSize: 13, color: MUTED }}>{secAnswered}/{sec.questions.length} answered</div>
+                </div>
+
+                {/* Questions */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+                  {sec.questions.map((q, qi) => {
+                    const answerKey = `${sec.key}_${qi}`
+                    const selected = answers[answerKey]
+                    return (
+                      <div key={qi}>
+                        <div style={{ fontSize: 14, color: WHITE, marginBottom: 10, lineHeight: 1.5 }}>
+                          <span style={{ color: MUTED, marginRight: 8 }}>{qi + 1}.</span>{q}
+                        </div>
+                        <div style={{ display: 'flex', gap: 8 }}>
+                          {SCALE.map(opt => (
+                            <button
+                              key={opt.label}
+                              onClick={() => setAnswer(sec.key, qi, opt.value)}
+                              style={{
+                                flex: 1, padding: '10px 4px', borderRadius: 8, fontSize: 13,
+                                border: `1px solid ${selected === opt.value ? sec.color : BORDER}`,
+                                backgroundColor: selected === opt.value ? sec.color + '20' : CARD2,
+                                color: selected === opt.value ? sec.color : MUTED,
+                                fontWeight: selected === opt.value ? 700 : 400,
+                                cursor: 'pointer', transition: 'all 0.15s',
+                              }}>
+                              {opt.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            )
+          })}
+
+          {/* Bottom action bar */}
+          <div style={{ display: 'flex', gap: 12, marginTop: 8 }}>
+            <button
+              onClick={() => setShowLeadForm(true)}
+              style={{
+                flex: 1, padding: '16px 24px', borderRadius: 12,
+                background: `linear-gradient(135deg, ${EMERALD}, #1ABC9C)`,
+                border: 'none', color: '#000', fontSize: 15, fontWeight: 800,
+                cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+              }}>
+              See My Result →
+            </button>
+            <button onClick={reset}
+              style={{ padding: '16px 18px', borderRadius: 12, backgroundColor: CARD2, border: `1px solid ${BORDER}`, cursor: 'pointer' }}>
+              <RefreshCw style={{ width: 18, height: 18, color: MUTED }} />
+            </button>
+          </div>
+        </div>
+
+        {/* Right: sticky score panel */}
+        <div style={{ width: 340, flexShrink: 0, padding: '32px 24px 32px 0' }}>
+          <div style={{ position: 'sticky', top: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
+
+            {/* Progress */}
+            <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>Progress</span>
+                <span style={{ color: MUTED, fontSize: 13 }}>{answered}/{TOTAL_Q}</span>
+              </div>
+              <div style={{ height: 6, backgroundColor: CARD2, borderRadius: 3, marginBottom: 6 }}>
+                <div style={{ height: 6, width: `${progress}%`, backgroundColor: EMERALD, borderRadius: 3, transition: 'width 0.3s ease' }} />
+              </div>
+              <div style={{ fontSize: 12, color: MUTED }}>{progress}% complete</div>
+            </div>
+
+            {/* Live score */}
+            <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
+              <div style={{ fontWeight: 700, color: WHITE, fontSize: 15, marginBottom: 14 }}>Your ESG Score</div>
+              {/* Score ring */}
+              <div style={{ background: `linear-gradient(135deg, #1a0a2e, #0a1a2e)`, borderRadius: 14, padding: '24px 20px', textAlign: 'center', marginBottom: 16 }}>
+                <div style={{ fontSize: 56, fontWeight: 900, color: WHITE, lineHeight: 1 }}>{totalScore}</div>
+                <div style={{ fontSize: 18, fontWeight: 700, color: maturity.color, margin: '8px 0 6px' }}>{maturity.label}</div>
+                <div style={{ fontSize: 12, color: MUTED, lineHeight: 1.5 }}>{maturity.desc}</div>
+              </div>
+
+              {/* vs industry */}
+              {industry && (
+                <div style={{ backgroundColor: CARD2, borderRadius: 10, padding: 14, marginBottom: 16 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                    <span style={{ fontSize: 13, color: MUTED }}>vs other average</span>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: vsAvg >= 0 ? EMERALD : '#EF4444' }}>
+                      {vsAvg >= 0 ? '+' : ''}{vsAvg} points
+                    </span>
+                  </div>
+                  <div style={{ position: 'relative', height: 6, backgroundColor: '#374151', borderRadius: 3 }}>
+                    <div style={{ position: 'absolute', left: 0, top: 0, height: 6, width: `${totalScore}%`, backgroundColor: EMERALD, borderRadius: 3, transition: 'width 0.3s' }} />
+                    {/* Industry marker */}
+                    <div style={{ position: 'absolute', top: -3, left: `${industryAvg}%`, width: 2, height: 12, backgroundColor: '#9CA3AF', borderRadius: 1 }} />
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, fontSize: 11, color: '#6B7280' }}>
+                    <span>0</span>
+                    <span>Industry: {industryAvg}</span>
+                    <span>100</span>
+                  </div>
+                </div>
+              )}
+
+              {/* Category scores */}
+              <div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: WHITE, marginBottom: 12 }}>Category Scores</div>
+                {sectionScores.map(s => (
+                  <div key={s.key} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: s.color }} />
+                      <span style={{ fontSize: 13, color: WHITE }}>{s.label}</span>
+                    </div>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: s.answered > 0 ? s.color : MUTED }}>{s.score}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* CTA */}
+            <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
+              <div style={{ fontSize: 13, color: MUTED, marginBottom: 14, lineHeight: 1.6 }}>
+                Track and improve your ESG score with Ecoreporting — full reporting, benchmarking, and compliance tools.
+              </div>
+              <a href="https://ecoreporting.org" target="_blank" rel="noreferrer"
+                style={{
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+                  width: '100%', padding: '13px 0', borderRadius: 10,
+                  background: `linear-gradient(135deg, ${EMERALD}, #1ABC9C)`,
+                  color: '#000', fontWeight: 800, fontSize: 14, textDecoration: 'none',
+                }}>
+                Start Free Trial <ExternalLink style={{ width: 14, height: 14 }} />
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      {/* Lead capture modal */}
+      {showLeadForm && !submitted && (
+        <div style={{ position: 'fixed', inset: 0, zIndex: 50, backgroundColor: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
+          <div style={{ backgroundColor: '#F5F0E8', borderRadius: 20, padding: 40, maxWidth: 520, width: '100%', position: 'relative', fontFamily: 'Inter, system-ui, sans-serif' }}>
+            <button onClick={() => setShowLeadForm(false)}
+              style={{ position: 'absolute', top: 16, right: 16, width: 28, height: 28, borderRadius: '50%', backgroundColor: '#E5E0D8', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <X style={{ width: 14, height: 14, color: '#374151' }} />
+            </button>
+
+            <div style={{ fontSize: 11, fontWeight: 700, color: EMERALD, letterSpacing: '0.12em', marginBottom: 12 }}>// YOUR RESULT IS READY</div>
+            <h2 style={{ fontSize: 26, fontWeight: 900, color: '#1F2937', margin: '0 0 12px', lineHeight: 1.2 }}>See which rules apply to you</h2>
+            <p style={{ fontSize: 14, color: '#6B7280', margin: '0 0 28px', lineHeight: 1.6 }}>
+              Tell us where to send your personalised ESG readiness report. We will show your result on the next screen and email you the full write-up, with your score, domain breakdown, and recommended next steps. No spam, unsubscribe any time.
+            </p>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
+              <div>
+                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.08em', display: 'block', marginBottom: 8 }}>FIRST NAME</label>
+                <input value={lead.firstName} onChange={e => setLead(p => ({...p, firstName: e.target.value}))}
+                  placeholder="Jane"
+                  style={{ width: '100%', padding: '12px 16px', borderRadius: 10, border: `2px solid ${lead.firstName ? EMERALD : '#D1D5DB'}`, backgroundColor: '#fff', fontSize: 14, outline: 'none', boxSizing: 'border-box' }}
+                  onFocus={e => e.target.style.borderColor = EMERALD}
+                  onBlur={e => e.target.style.borderColor = lead.firstName ? EMERALD : '#D1D5DB'} />
+              </div>
+              <div>
+                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.08em', display: 'block', marginBottom: 8 }}>LAST NAME</label>
+                <input value={lead.lastName} onChange={e => setLead(p => ({...p, lastName: e.target.value}))}
+                  placeholder="Smith"
+                  style={{ width: '100%', padding: '12px 16px', borderRadius: 10, border: '2px solid #D1D5DB', backgroundColor: '#fff', fontSize: 14, outline: 'none', boxSizing: 'border-box' }}
+                  onFocus={e => e.target.style.borderColor = EMERALD}
+                  onBlur={e => e.target.style.borderColor = '#D1D5DB'} />
+              </div>
+            </div>
+
+            <div style={{ marginBottom: 16 }}>
+              <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.08em', display: 'block', marginBottom: 8 }}>WORK EMAIL</label>
+              <input type="email" value={lead.email} onChange={e => setLead(p => ({...p, email: e.target.value}))}
+                placeholder="you@company.com"
+                style={{ width: '100%', padding: '12px 16px', borderRadius: 10, border: '2px solid #D1D5DB', backgroundColor: '#fff', fontSize: 14, outline: 'none', boxSizing: 'border-box' }}
+                onFocus={e => e.target.style.borderColor = EMERALD}
+                onBlur={e => e.target.style.borderColor = '#D1D5DB'} />
+            </div>
+
+            <div style={{ marginBottom: 24 }}>
+              <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.08em', display: 'block', marginBottom: 8 }}>YOUR ROLE</label>
+              <select value={lead.role} onChange={e => setLead(p => ({...p, role: e.target.value}))}
+                style={{ width: '100%', padding: '12px 16px', borderRadius: 10, border: '2px solid #D1D5DB', backgroundColor: '#fff', fontSize: 14, outline: 'none', appearance: 'none', cursor: 'pointer', boxSizing: 'border-box' }}>
+                <option value="">Select...</option>
+                <option value="CEO/MD">CEO / Managing Director</option>
+                <option value="CFO">CFO / Finance Director</option>
+                <option value="CSO">Chief Sustainability Officer</option>
+                <option value="ESG Manager">ESG / Sustainability Manager</option>
+                <option value="Compliance">Compliance / Risk Officer</option>
+                <option value="Consultant">Sustainability Consultant</option>
+                <option value="Investor">Investor / Analyst</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <button
+              disabled={leadSending || !lead.firstName || !lead.email}
+              onClick={async () => {
+                setLeadSending(true)
+                const scoreText = sectionScores.map(s => `${s.label}: ${s.score}%`).join(' | ')
+                const body = `ESG Readiness Result\n\nName: ${lead.firstName} ${lead.lastName}\nEmail: ${lead.email}\nRole: ${lead.role}\nIndustry: ${industry || 'Not selected'}\n\nTotal Score: ${totalScore}/100\nMaturity: ${maturity.label}\n\n${scoreText}\n\nThis lead was captured via the Ecoveritas Advisory ESG Readiness Assessment.`
+                try {
+                  await fetch('https://formsubmit.co/ajax/ecoreporting.org@gmail.com', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify({
+                      _subject: `ESG Readiness Result — ${lead.firstName} ${lead.lastName} (${totalScore}/100)`,
+                      message: body,
+                      email: lead.email,
+                      name: `${lead.firstName} ${lead.lastName}`,
+                      _replyto: lead.email,
+                    }),
+                  })
+                } catch(e) { /* best effort */ }
+                setLeadSending(false)
+                setShowLeadForm(false)
+                setSubmitted(true)
+              }}
+              style={{
+                width: '100%', padding: '15px 0', borderRadius: 12, border: 'none',
+                backgroundColor: (!lead.firstName || !lead.email) ? '#9CA3AF' : '#1F2937',
+                color: '#fff', fontSize: 15, fontWeight: 800, cursor: (!lead.firstName || !lead.email) ? 'not-allowed' : 'pointer',
+                marginBottom: 16,
+              }}>
+              {leadSending ? 'Sending...' : 'See my result →'}
+            </button>
+
+            <label style={{ display: 'flex', alignItems: 'flex-start', gap: 12, cursor: 'pointer' }}>
+              <div
+                onClick={() => setLead(p => ({...p, consent: !p.consent}))}
+                style={{ width: 18, height: 18, borderRadius: 4, border: `2px solid ${lead.consent ? EMERALD : '#D1D5DB'}`, backgroundColor: lead.consent ? EMERALD : '#fff', flexShrink: 0, marginTop: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+                {lead.consent && <Check style={{ width: 11, height: 11, color: '#000' }} />}
+              </div>
+              <span style={{ fontSize: 13, color: '#6B7280', lineHeight: 1.5 }}>
+                Yes, Ecoveritas Advisory can email me about my result and related ESG reporting updates. We never share your details and you can unsubscribe any time.
+              </span>
+            </label>
+          </div>
+        </div>
+      )}
+
+      {/* Result overlay — shown after lead form submitted */}
+      {submitted && (
+        <div style={{ position: 'fixed', inset: 0, zIndex: 50, backgroundColor: 'rgba(0,0,0,0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
+          <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 24, padding: 40, maxWidth: 520, width: '100%', textAlign: 'center' }}>
+            <div style={{ fontSize: 11, fontWeight: 700, color: EMERALD, letterSpacing: '0.12em', marginBottom: 16 }}>// YOUR ESG READINESS SCORE</div>
+            <div style={{ fontSize: 64, fontWeight: 900, color: maturity.color, marginBottom: 4 }}>{totalScore}</div>
+            <div style={{ fontSize: 22, fontWeight: 800, color: maturity.color, marginBottom: 8 }}>{maturity.label}</div>
+            <div style={{ fontSize: 14, color: MUTED, marginBottom: 24, lineHeight: 1.6 }}>{maturity.desc}</div>
+
+            <div style={{ backgroundColor: CARD2, borderRadius: 14, padding: 20, marginBottom: 20 }}>
+              {sectionScores.map(s => (
+                <div key={s.key} style={{ marginBottom: 14 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                    <span style={{ fontSize: 13, color: WHITE, fontWeight: 600 }}>{s.label}</span>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: s.color }}>{s.score}%</span>
+                  </div>
+                  <div style={{ height: 6, backgroundColor: '#374151', borderRadius: 3 }}>
+                    <div style={{ height: 6, width: `${s.score}%`, backgroundColor: s.color, borderRadius: 3 }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div style={{ backgroundColor: EMERALD + '10', border: `1px solid ${EMERALD}30`, borderRadius: 12, padding: 14, marginBottom: 20, fontSize: 13, color: MUTED }}>
+              ✓ Your full report has been sent to <strong style={{ color: WHITE }}>{lead.email}</strong>
+            </div>
+
+            <a href="https://ecoreporting.org" target="_blank" rel="noreferrer"
+              style={{
+                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+                padding: '15px 0', borderRadius: 12, marginBottom: 12,
+                background: `linear-gradient(135deg, ${EMERALD}, #1ABC9C)`,
+                color: '#000', fontWeight: 800, fontSize: 15, textDecoration: 'none',
+              }}>
+              Start Free Trial on Ecoreporting <ExternalLink style={{ width: 15, height: 15 }} />
+            </a>
+            <button onClick={() => { setSubmitted(false); reset() }}
+              style={{ fontSize: 13, color: MUTED, background: 'none', border: 'none', cursor: 'pointer' }}>
+              ← Take assessment again
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }

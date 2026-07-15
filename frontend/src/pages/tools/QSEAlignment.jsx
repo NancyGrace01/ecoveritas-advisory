@@ -1,51 +1,56 @@
-import AssessmentTool from '../../components/ui/AssessmentTool'
+import ESGPulseLayout from '../../components/ui/ESGPulseLayout'
+import { BarChart2, Leaf, Users, Shield } from 'lucide-react'
 
 const SECTIONS = [
   {
-    label: 'QSE ESG Disclosure Requirements',
+    key: 'disclosure', label: 'QSE ESG Disclosure Requirements', weight: 0.25,
+    icon: BarChart2, color: '#0FA3B1',
     questions: [
-      { id:'qd1', text:'Does your organisation publish an annual ESG report meeting QSE disclosure requirements?' },
-      { id:'qd2', text:'Do you disclose quantitative ESG metrics with prior year comparatives?' },
-      { id:'qd3', text:'Is your ESG data verified or assured by an independent third party?' },
-      { id:'qd4', text:'Do you disclose ESG risks and opportunities in your annual report?' },
-      { id:'qd5', text:'Are your ESG disclosures aligned with at least one recognised international framework (GRI, SASB, TCFD)?' },
+      'Does your organisation publish an annual ESG report meeting QSE disclosure requirements?',
+      'Do you disclose quantitative ESG metrics with prior year comparatives?',
+      'Is your ESG data verified or assured by an independent third party?',
+      'Do you disclose ESG risks and opportunities in your annual report?',
+      'Are your ESG disclosures aligned with at least one recognised international framework (GRI, SASB, TCFD)?',
     ]
   },
   {
-    label: 'Environmental Performance',
+    key: 'environmental', label: 'Environmental Performance', weight: 0.25,
+    icon: Leaf, color: '#2ECC71',
     questions: [
-      { id:'ep1', text:'Do you disclose total GHG emissions (Scope 1 and 2) as required by QSE ESG guidelines?' },
-      { id:'ep2', text:'Do you track and disclose energy consumption and energy intensity metrics?' },
-      { id:'ep3', text:'Are water consumption and water recycling rates tracked and disclosed?' },
-      { id:'ep4', text:'Do you have a formal target to reduce your environmental footprint over time?' },
-      { id:'ep5', text:'Are waste generation, disposal, and recycling rates disclosed?' },
+      'Do you disclose total GHG emissions (Scope 1 and 2) as required by QSE ESG guidelines?',
+      'Do you track and disclose energy consumption and energy intensity metrics?',
+      'Are water consumption and water recycling rates tracked and disclosed?',
+      'Do you have a formal target to reduce your environmental footprint over time?',
+      'Are waste generation, disposal, and recycling rates disclosed?',
     ]
   },
   {
-    label: 'Social Performance',
+    key: 'social', label: 'Social Performance', weight: 0.25,
+    icon: Users, color: '#3B82F6',
     questions: [
-      { id:'sp1', text:'Do you disclose workforce composition data including gender and nationality breakdown?' },
-      { id:'sp2', text:'Is your Qatarisation (nationalisation) ratio tracked and disclosed?' },
-      { id:'sp3', text:'Are employee training hours and investment per employee disclosed?' },
-      { id:'sp4', text:'Do you disclose health and safety performance including LTIFR and fatalities?' },
-      { id:'sp5', text:'Is employee turnover rate tracked and disclosed annually?' },
+      'Do you disclose workforce composition data including gender and nationality breakdown?',
+      'Is your Qatarisation (nationalisation) ratio tracked and disclosed?',
+      'Are employee training hours and investment per employee disclosed?',
+      'Do you disclose health and safety performance including LTIFR and fatalities?',
+      'Is employee turnover rate tracked and disclosed annually?',
     ]
   },
   {
-    label: 'Governance for QSE Compliance',
+    key: 'governance', label: 'Governance for QSE Compliance', weight: 0.25,
+    icon: Shield, color: '#8B5CF6',
     questions: [
-      { id:'gq1', text:'Does your board have a sustainability or ESG committee as recommended by QSE?' },
-      { id:'gq2', text:'Is ESG performance linked to executive remuneration?' },
-      { id:'gq3', text:'Do you have a documented ESG strategy approved by the board?' },
-      { id:'gq4', text:'Are ESG KPIs formally tracked and reported to the board on a regular basis?' },
-      { id:'gq5', text:'Is there a formal process for ESG stakeholder engagement and materiality assessment?' },
+      'Does your board have a sustainability or ESG committee as recommended by QSE?',
+      'Is ESG performance linked to executive remuneration?',
+      'Do you have a documented ESG strategy approved by the board?',
+      'Are ESG KPIs formally tracked and reported to the board on a regular basis?',
+      'Is there a formal process for ESG stakeholder engagement and materiality assessment?',
     ]
   },
 ]
 
 export default function QSEAlignment() {
   return (
-    <AssessmentTool
+    <ESGPulseLayout
       toolName="Qatar Stock Exchange ESG Alignment & Readiness"
       description="Evaluate your organisation's alignment with Qatar Stock Exchange ESG Disclosure Guidelines across environmental performance, social metrics, governance, and disclosure quality."
       sections={SECTIONS}
@@ -53,6 +58,7 @@ export default function QSEAlignment() {
       ctaLabel="Explore on EcoGap Analyzer"
       platform="EcoGap Analyzer"
       accentColor="#0FA3B1"
+      logoIcon={BarChart2}
     />
   )
 }

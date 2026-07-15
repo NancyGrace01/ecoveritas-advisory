@@ -1,60 +1,66 @@
-import AssessmentTool from '../../components/ui/AssessmentTool'
+import ESGPulseLayout from '../../components/ui/ESGPulseLayout'
+import { Shield, Users, BarChart2, FileText, Target } from 'lucide-react'
 
 const SECTIONS = [
   {
-    label: 'Board Structure & Composition',
+    key: 'board', label: 'Board Structure & Composition', weight: 0.20,
+    icon: Users, color: '#0FA3B1',
     questions: [
-      { id:'bs1', text:'Does your board have a majority of independent non-executive directors?' },
-      { id:'bs2', text:'Is there a formal board diversity policy covering gender, nationality, and skills?' },
-      { id:'bs3', text:'Does your board conduct an annual formal performance evaluation?' },
-      { id:'bs4', text:'Are board director terms and tenure limits clearly defined and adhered to?' },
-      { id:'bs5', text:'Does your board have a dedicated audit committee with independent financial expertise?' },
+      'Does your board have a majority of independent non-executive directors?',
+      'Is there a formal board diversity policy covering gender, nationality, and skills?',
+      'Does your board conduct an annual formal performance evaluation?',
+      'Are board director terms and tenure limits clearly defined and adhered to?',
+      'Does your board have a dedicated audit committee with independent financial expertise?',
     ]
   },
   {
-    label: 'Executive Oversight & Accountability',
+    key: 'executive', label: 'Executive Oversight & Accountability', weight: 0.20,
+    icon: Target, color: '#3B82F6',
     questions: [
-      { id:'eo1', text:'Is CEO and chairperson role separation maintained?' },
-      { id:'eo2', text:'Are executive compensation packages linked to long-term performance metrics?' },
-      { id:'eo3', text:'Is there a formal succession planning process for senior leadership?' },
-      { id:'eo4', text:'Are related-party transactions disclosed and independently reviewed?' },
-      { id:'eo5', text:'Does your organisation have a formal delegation of authority framework?' },
+      'Is CEO and chairperson role separation maintained?',
+      'Are executive compensation packages linked to long-term performance metrics?',
+      'Is there a formal succession planning process for senior leadership?',
+      'Are related-party transactions disclosed and independently reviewed?',
+      'Does your organisation have a formal delegation of authority framework?',
     ]
   },
   {
-    label: 'Risk Management & Internal Controls',
+    key: 'risk', label: 'Risk Management & Internal Controls', weight: 0.20,
+    icon: Shield, color: '#F59E0B',
     questions: [
-      { id:'rm1', text:'Is there a board-level risk committee overseeing enterprise risk management?' },
-      { id:'rm2', text:'Do you have a documented risk appetite statement approved by the board?' },
-      { id:'rm3', text:'Is there an independent internal audit function reporting directly to the audit committee?' },
-      { id:'rm4', text:'Are cybersecurity and data governance risks formally managed and reported to the board?' },
-      { id:'rm5', text:'Do you conduct regular stress testing and scenario analysis for key risks?' },
+      'Is there a board-level risk committee overseeing enterprise risk management?',
+      'Do you have a documented risk appetite statement approved by the board?',
+      'Is there an independent internal audit function reporting directly to the audit committee?',
+      'Are cybersecurity and data governance risks formally managed and reported to the board?',
+      'Do you conduct regular stress testing and scenario analysis for key risks?',
     ]
   },
   {
-    label: 'Transparency & Disclosure',
+    key: 'transparency', label: 'Transparency & Disclosure', weight: 0.20,
+    icon: FileText, color: '#8B5CF6',
     questions: [
-      { id:'td1', text:'Do you publish an annual corporate governance report aligned to recognised standards (e.g. QFCRA, QSE)?' },
-      { id:'td2', text:'Is ownership structure, including beneficial ownership, fully disclosed?' },
-      { id:'td3', text:'Are material risks and uncertainties disclosed in a timely and transparent manner?' },
-      { id:'td4', text:'Is there a formal investor relations programme with regular structured communications?' },
-      { id:'td5', text:'Do you publish a formal anti-bribery and corruption policy with annual compliance reporting?' },
+      'Do you publish an annual corporate governance report aligned to QSE or QFCRA standards?',
+      'Is ownership structure, including beneficial ownership, fully disclosed?',
+      'Are material risks and uncertainties disclosed in a timely and transparent manner?',
+      'Is there a formal investor relations programme with regular structured communications?',
+      'Do you publish a formal anti-bribery and corruption policy with annual compliance reporting?',
     ]
   },
   {
-    label: 'Shareholder Rights & Engagement',
+    key: 'shareholder', label: 'Shareholder Rights & Engagement', weight: 0.20,
+    icon: BarChart2, color: '#2ECC71',
     questions: [
-      { id:'sr1', text:'Are minority shareholder rights formally protected in your governance framework?' },
-      { id:'sr2', text:'Is there a formal shareholder engagement and voting policy?' },
-      { id:'sr3', text:'Are AGMs conducted transparently with adequate notice and shareholder access?' },
-      { id:'sr4', text:'Is there a clear and consistent dividend policy communicated to shareholders?' },
+      'Are minority shareholder rights formally protected in your governance framework?',
+      'Is there a formal shareholder engagement and voting policy?',
+      'Are AGMs conducted transparently with adequate notice and shareholder access?',
+      'Is there a clear and consistent dividend policy communicated to shareholders?',
     ]
   },
 ]
 
 export default function CorporateGovernance() {
   return (
-    <AssessmentTool
+    <ESGPulseLayout
       toolName="Sustainable Corporate Governance Index"
       description="Assess your organisation's corporate governance maturity across board structure, executive oversight, risk management, transparency, and shareholder rights — aligned to Qatar QSE and QFCRA governance requirements."
       sections={SECTIONS}
@@ -62,6 +68,7 @@ export default function CorporateGovernance() {
       ctaLabel="Explore on EcoGap Analyzer"
       platform="EcoGap Analyzer"
       accentColor="#0FA3B1"
+      logoIcon={Shield}
     />
   )
 }
