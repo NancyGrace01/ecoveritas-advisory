@@ -383,20 +383,42 @@ export default function ESGReadiness() {
               onClick={async () => {
                 setLeadSending(true)
                 const scoreText = sectionScores.map(s => `${s.label}: ${s.score}%`).join(' | ')
-                const body = `ESG Readiness Result\n\nName: ${lead.firstName} ${lead.lastName}\nEmail: ${lead.email}\nRole: ${lead.role}\nIndustry: ${industry || 'Not selected'}\n\nTotal Score: ${totalScore}/100\nMaturity: ${maturity.label}\n\n${scoreText}\n\nThis lead was captured via the Ecoveritas Advisory ESG Readiness Assessment.`
+                const body = `ESG Readiness Result\n\nName: ${lead.firstName} ${lead.lastName}\nEmail: ${lead.email}\nRole: ${lead.role}\nIndustry: ${industry || 'Not selected'}\n\nTotal Score: ${totalScore}/100\nMaturity: ${maturity.label}\n\n${scoreText}`
+
+                // 1. Send email via FormSubmit
                 try {
                   await fetch('https://formsubmit.co/ajax/ecoreporting.org@gmail.com', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                     body: JSON.stringify({
-                      _subject: `ESG Readiness Result — ${lead.firstName} ${lead.lastName} (${totalScore}/100)`,
-                      message: body,
+                    _subject: `ESG Readiness Result — ${lead.firstName} ${lead.lastName} (${totalScore}/100)`,
+                    message: body,
+                    email: lead.email,
+                    name: `${lead.firstName} ${lead.lastName}`,
+                    _replyto: lead.email,
+                    _autoresponse: `Hi ${lead.firstName},\n\nThank you for completing the Ecoveritas ESG Readiness Assessment.\n\nYour Score: ${totalScore}/100\nMaturity Level: ${maturity.label}\n\n${scoreText}\n\n${maturity.desc}\n\nTo get the full report with recommendations and next steps, visit Ecoreporting:\nhttps://ecoreporting.org\n\nBest regards,\nEcoveritas Advisory Team`,
+                  }),
+                  })
+                } catch(e) { /* best effort */ }
+
+                // 2. Save to Google Sheet
+                try {
+                  await fetch('https://script.google.com/macros/s/AKfycbwxo4FPEk1BrnPv_ff3d5wCkRFLYylVz85C3dtxueNTt-551WqYZtkp2jh3sEt7DaKlgQ/exec', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      firstName: lead.firstName,
+                      lastName: lead.lastName,
                       email: lead.email,
-                      name: `${lead.firstName} ${lead.lastName}`,
-                      _replyto: lead.email,
+                      role: lead.role,
+                      industry: industry || 'Not selected',
+                      score: totalScore,
+                      maturity: maturity.label,
+                      consent: lead.consent,
                     }),
                   })
                 } catch(e) { /* best effort */ }
+
                 setLeadSending(false)
                 setShowLeadForm(false)
                 setSubmitted(true)
