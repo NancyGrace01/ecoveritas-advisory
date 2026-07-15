@@ -301,17 +301,18 @@ export default function ESGReadiness() {
             {/* CTA */}
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
               <div style={{ fontSize: 13, color: MUTED, marginBottom: 14, lineHeight: 1.6 }}>
-                Track and improve your ESG score with Ecoreporting — full reporting, benchmarking, and compliance tools.
+                Answer all questions and click See My Result to get your personalised ESG readiness report sent to your inbox.
               </div>
-              <a href="https://ecoreporting.org" target="_blank" rel="noreferrer"
+              <button
+                onClick={() => setShowLeadForm(true)}
                 style={{
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                  width: '100%', padding: '13px 0', borderRadius: 10,
+                  width: '100%', padding: '13px 0', borderRadius: 10, border: 'none',
                   background: `linear-gradient(135deg, ${EMERALD}, #1ABC9C)`,
-                  color: '#000', fontWeight: 800, fontSize: 14, textDecoration: 'none',
+                  color: '#000', fontWeight: 800, fontSize: 14, cursor: 'pointer',
                 }}>
-                Start Free Trial <ExternalLink style={{ width: 14, height: 14 }} />
-              </a>
+                See My Result →
+              </button>
             </div>
 
           </div>
@@ -450,7 +451,7 @@ export default function ESGReadiness() {
               ✓ Your full report has been sent to <strong style={{ color: WHITE }}>{lead.email}</strong>
             </div>
 
-            <a href="https://ecoreporting.org" target="_blank" rel="noreferrer"
+            {/* <a href="https://ecoreporting.org" target="_blank" rel="noreferrer"
               style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                 padding: '15px 0', borderRadius: 12, marginBottom: 12,
@@ -458,7 +459,7 @@ export default function ESGReadiness() {
                 color: '#000', fontWeight: 800, fontSize: 15, textDecoration: 'none',
               }}>
               Start Free Trial on Ecoreporting <ExternalLink style={{ width: 15, height: 15 }} />
-            </a>
+            </a> */}
             <button onClick={() => { setSubmitted(false); reset() }}
               style={{ fontSize: 13, color: MUTED, background: 'none', border: 'none', cursor: 'pointer' }}>
               ← Take assessment again
