@@ -328,7 +328,7 @@ export default function ESGReadiness() {
               <X style={{ width: 14, height: 14, color: '#374151' }} />
             </button>
 
-            <div style={{ fontSize: 11, fontWeight: 700, color: EMERALD, letterSpacing: '0.12em', marginBottom: 12 }}>// YOUR RESULT IS READY</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: EMERALD, letterSpacing: '0.12em', marginBottom: 12 }}>YOUR RESULT IS READY</div>
             <h2 style={{ fontSize: 26, fontWeight: 900, color: '#1F2937', margin: '0 0 12px', lineHeight: 1.2 }}>See which rules apply to you</h2>
             <p style={{ fontSize: 14, color: '#6B7280', margin: '0 0 28px', lineHeight: 1.6 }}>
               Tell us where to send your personalised ESG readiness report. We will show your result on the next screen and email you the full write-up, with your score, domain breakdown, and recommended next steps. No spam, unsubscribe any time.
