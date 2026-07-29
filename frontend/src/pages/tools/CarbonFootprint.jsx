@@ -591,10 +591,6 @@ export default function CarbonFootprint() {
             <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
           </div>
         </div>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 999, backgroundColor: EMERALD + '15', border: `1px solid ${EMERALD}40` }}>
-          <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: EMERALD }} />
-          <span style={{ fontSize: 11.5, fontWeight: 700, color: EMERALD }}>FREE TOOL · NO SIGN-UP</span>
-        </div>
       </div>
 
       <div style={{ maxWidth: 720, margin: '0 auto', padding: '32px 24px 0' }}>
