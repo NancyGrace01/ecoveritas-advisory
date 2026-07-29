@@ -33,45 +33,86 @@ const STORAGE_KEY = 'ecoveritas_carbon_footprint_v1'
  * Reference data
  * ------------------------------------------------------------------- */
 
+/* Sector list verified directly against the live EcoLedger calculator
+ * (calculator.theecoledger.com), Jul 2026.
+ *
+ * Benchmark tCO2e/$m-revenue figures — sourcing:
+ * 'general' (32.0) is EcoLedger's own confirmed figure, taken directly from
+ * their live tool. 8 sectors below are grounded in real company-level data:
+ * Crisóstomo, R. (2022), "Measuring Transition Risk in Investment Funds,"
+ * CNMV Working Paper — Table 7, mean CO2 intensity by NACE code, n=4,621
+ * issuers, sourced from Refinitiv/Bloomberg/MSCI (arxiv.org/pdf/2210.15329).
+ * IMPORTANT: that dataset measures Scope 1+2 only, not Scope 1+2+3 like
+ * EcoLedger's own benchmark and this tool's "your intensity" figure — so the
+ * raw NACE averages aren't on a comparable scale. We rescaled them by the
+ * ratio between EcoLedger's confirmed general-sector figure (32.0) and the
+ * CNMV dataset's own "all issuers" blended average (257.6), preserving the
+ * real relative spread between sectors while anchoring the absolute level
+ * to the one number we know is correct. See Method, Sources & Limitations
+ * below — even so, comparing a Scope 1+2-derived benchmark against a
+ * Scope 1+2+3 "your intensity" figure understates true relative performance,
+ * since Scope 3 is usually the largest share of the total.
+ * The remaining 6 sectors (financial, technology, healthcare, hospitality,
+ * education, professional) have no clean NACE match in that dataset —
+ * financial services isn't covered at all, and tech/professional services
+ * are bundled into an undifferentiated "Other" bucket — so those stay as
+ * our own working estimates, same as before. */
 const SECTORS = [
-  { key: 'general',       label: 'General / multi-sector',   benchmark: 32.0 },
-  { key: 'financial',     label: 'Financial services',        benchmark: 8.5  },
-  { key: 'technology',    label: 'Technology / SaaS',         benchmark: 12.0 },
-  { key: 'manufacturing', label: 'Manufacturing',             benchmark: 65.0 },
-  { key: 'real_estate',   label: 'Real estate',               benchmark: 28.0 },
-  { key: 'retail',        label: 'Retail',                    benchmark: 22.0 },
-  { key: 'energy',        label: 'Energy / utilities',        benchmark: 210.0},
-  { key: 'construction',  label: 'Construction',              benchmark: 58.0 },
-  { key: 'healthcare',    label: 'Healthcare',                benchmark: 18.0 },
-  { key: 'professional',  label: 'Professional services',     benchmark: 6.5  },
-  { key: 'food_beverage', label: 'Food & beverage',           benchmark: 45.0 },
+  { key: 'general',      label: 'General / multi-sector',                          benchmark: 32.0,  sourced: true  },
+  { key: 'energy',       label: 'Energy & Utilities (oil, gas, power, water)',      benchmark: 104.9, sourced: true  },
+  { key: 'manufacturing', label: 'Manufacturing & Industrial',                     benchmark: 56.1,  sourced: true  },
+  { key: 'financial',    label: 'Financial Services (banking, insurance, asset mgmt)', benchmark: 8.5, sourced: false },
+  { key: 'real_estate',  label: 'Real Estate & Construction',                      benchmark: 10.8,  sourced: true  },
+  { key: 'transport',    label: 'Transport & Logistics',                           benchmark: 122.6, sourced: true  },
+  { key: 'agriculture',  label: 'Agriculture, Forestry & Land Use',                benchmark: 76.9,  sourced: true  },
+  { key: 'retail',       label: 'Retail & Consumer Goods',                         benchmark: 6.6,   sourced: true  },
+  { key: 'technology',   label: 'Technology, Media & Telecom',                     benchmark: 12.0,  sourced: false },
+  { key: 'healthcare',   label: 'Healthcare & Pharmaceuticals',                    benchmark: 18.0,  sourced: false },
+  { key: 'hospitality',  label: 'Hospitality, Travel & Leisure',                   benchmark: 55.0,  sourced: false },
+  { key: 'mining',       label: 'Mining, Metals & Materials',                      benchmark: 113.5, sourced: true  },
+  { key: 'education',    label: 'Education & Public Sector',                       benchmark: 15.0,  sourced: false },
+  { key: 'professional', label: 'Professional Services (legal, consulting)',       benchmark: 6.5,   sourced: false },
 ]
 
 const REPORTING_PERIODS = [
-  'FY 2025 (Jan–Dec)', 'FY 2025 (Apr–Mar)', 'FY 2026 (Jan–Dec)', 'FY 2026 (Apr–Mar)', 'Calendar Year 2025',
+  'FY 2025 (Jan–Dec)', 'FY 2024', 'FY 2026 (in progress)', 'Custom / other',
 ]
 
+/* First 8 regions + factors match the live EcoLedger tool exactly.
+ * The 4 GCC entries after the divider are our own addition for the Qatar/GCC
+ * client base — not on EcoLedger, factors are working estimates, labelled
+ * distinctly in the dropdown below so it's clear they're an Ecoveritas extra. */
 const GRID_REGIONS = [
-  { key: 'qatar',   label: 'Qatar',                factor: 0.4750 },
-  { key: 'uae',     label: 'United Arab Emirates',  factor: 0.4200 },
-  { key: 'saudi',   label: 'Saudi Arabia',          factor: 0.5900 },
-  { key: 'gcc',     label: 'GCC average',           factor: 0.4900 },
   { key: 'uk',      label: 'United Kingdom',        factor: 0.13096 },
-  { key: 'eu',      label: 'EU average',            factor: 0.2260 },
-  { key: 'us',      label: 'United States',         factor: 0.3710 },
-  { key: 'india',   label: 'India',                 factor: 0.7100 },
-  { key: 'china',   label: 'China',                 factor: 0.5810 },
-  { key: 'global',  label: 'Global average',        factor: 0.4750 },
+  { key: 'eu',      label: 'European Union average', factor: 0.2760 },
+  { key: 'us',      label: 'United States average',  factor: 0.3710 },
+  { key: 'china',   label: 'China',                  factor: 0.5820 },
+  { key: 'india',   label: 'India',                  factor: 0.7080 },
+  { key: 'brazil',  label: 'Brazil',                 factor: 0.1050 },
+  { key: 'nordic',  label: 'Norway / Iceland',        factor: 0.0400 },
+  { key: 'other',   label: 'Other / global average',  factor: 0.2500 },
+  { key: 'qatar',   label: 'Qatar (Ecoveritas)',      factor: 0.4750 },
+  { key: 'uae',     label: 'United Arab Emirates (Ecoveritas)', factor: 0.4200 },
+  { key: 'saudi',   label: 'Saudi Arabia (Ecoveritas)', factor: 0.5900 },
+  { key: 'gcc',     label: 'GCC average (Ecoveritas)',  factor: 0.4900 },
 ]
 
 const REFRIGERANTS = [
-  { key: 'R-410A',    gwp: 2088 },
-  { key: 'R-134a',    gwp: 1430 },
-  { key: 'R-404A',    gwp: 3922 },
-  { key: 'R-32',      gwp: 675  },
-  { key: 'R-407C',    gwp: 1774 },
-  { key: 'CO2 (R-744)', gwp: 1  },
+  { key: 'R-410A',      gwp: 2088 },
+  { key: 'R-134a',      gwp: 1430 },
+  { key: 'R-32',        gwp: 675  },
+  { key: 'R-404A',      gwp: 3922 },
+  { key: 'R-407C',      gwp: 1774 },
+  { key: 'R-1234yf',    gwp: 4    },
+  { key: 'R-744 / CO2', gwp: 1    },
 ]
+
+const EVIDENCE_TYPES = [
+  'No formal evidence', 'REGO certificates (UK)', 'Guarantees of Origin (EU)',
+  'RECs / I-RECs', 'PPA — physical or virtual', 'On-site own generation',
+  'Green tariff (utility, supplier-specific factor)',
+]
+
 
 const CAT1_INDUSTRIES = [
   { key: 'it_saas',       label: 'IT services / SaaS',    factor: 0.07 },
@@ -154,6 +195,7 @@ function buildDefaultValues() {
   v.wtt_fleet = { factor: 0.21 }
   v.wtt_stationary = { factor: 0.16 }
   v.td_losses = { factor: 0.01299 }
+  v.financed_emissions = { factor: 45 }
   return v
 }
 
@@ -209,6 +251,16 @@ function CategoryBlock({ eyebrow, children }) {
   )
 }
 
+function WarnBanner({ show, children }) {
+  if (!show) return null
+  return (
+    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, backgroundColor: AMBER + '12', border: `1px solid ${AMBER}35`, borderRadius: 8, padding: '8px 12px', margin: '-4px 0 10px', fontSize: 11.5, color: AMBER, lineHeight: 1.5 }}>
+      <Info style={{ width: 13, height: 13, flexShrink: 0, marginTop: 1 }} />
+      <span>{children}</span>
+    </div>
+  )
+}
+
 function SectionCard({ icon: Icon, color, tag, title, sub, total, children, defaultOpen = true }) {
   const [open, setOpen] = useState(defaultOpen)
   return (
@@ -257,6 +309,8 @@ export default function CarbonFootprint() {
 
   const [gridRegion, setGridRegion] = useState('uk')
   const [reportMethod, setReportMethod] = useState('location')
+  const [renewablePct, setRenewablePct] = useState(0)
+  const [evidenceType, setEvidenceType] = useState('No formal evidence')
   const [industry, setIndustry] = useState('general_office')
   const [runMode, setRunMode] = useState('current')
   const [intensityDenom, setIntensityDenom] = useState('revenue')
@@ -365,7 +419,13 @@ export default function CarbonFootprint() {
   const s1Process = v.process.qty || 0
   const scope1 = s1Stationary + s1Mobile + s1Fugitive + s1Process
 
-  const scope2 = sumGroup('s2')
+  const electricityLocationTco2e = tco2eOf('purchased_electricity')
+  const hasValidEvidence = evidenceType !== 'No formal evidence'
+  const marketOffset = (reportMethod === 'market' && hasValidEvidence)
+    ? electricityLocationTco2e * ((renewablePct || 0) / 100)
+    : 0
+  const electricityReportedTco2e = electricityLocationTco2e - marketOffset
+  const scope2 = electricityReportedTco2e + tco2eOf('district_heat') + tco2eOf('district_cooling')
 
   const wttFleet = s1Mobile * (v.wtt_fleet.factor || 0)
   const wttStationary = s1Stationary * (v.wtt_stationary.factor || 0)
@@ -377,7 +437,8 @@ export default function CarbonFootprint() {
   const cat49 = sumGroup('s3_cat49')
   const cat5 = sumGroup('s3_cat5')
   const cat11 = sumGroup('s3_cat11')
-  const scope3 = cat1 + cat3 + cat6 + cat7 + cat49 + cat5 + cat11
+  const cat15 = (aum || 0) * (v.financed_emissions.factor || 0) / 1000
+  const scope3 = cat1 + cat3 + cat6 + cat7 + cat49 + cat5 + cat11 + cat15
 
   const rawTotal = scope1 + scope2 + scope3
   const mult = 1 - runReduction
@@ -411,9 +472,11 @@ export default function CarbonFootprint() {
     })
     lines.push(['s1_fugitive', `Refrigerant top-ups (${v.refrigerant.gas})`, v.refrigerant.qty, 'kg', v.refrigerant.factor, 'GWP', s1Fugitive.toFixed(2)])
     lines.push(['s1_process', 'Process emissions', s1Process, 'tCO2e', '—', '—', s1Process.toFixed(2)])
+    lines.push(['s2_market', `Market-based offset (${evidenceType})`, `${renewablePct}%`, 'renewable', '—', '—', (-marketOffset).toFixed(2)])
     lines.push(['s3_cat3', 'Well-to-tank — fleet fuels', '', 'auto', v.wtt_fleet.factor, '× fleet Scope 1', wttFleet.toFixed(2)])
     lines.push(['s3_cat3', 'Well-to-tank — stationary fuels', '', 'auto', v.wtt_stationary.factor, '× stationary Scope 1', wttStationary.toFixed(2)])
     lines.push(['s3_cat3', 'T&D losses — electricity', v.purchased_electricity.qty, 'kWh', v.td_losses.factor, 'kg CO2e / kWh', tdLosses.toFixed(2)])
+    lines.push(['s3_cat15', 'Financed emissions (PCAF)', aum, '$m AUM', v.financed_emissions.factor, 'tCO2e / $m', cat15.toFixed(2)])
     lines.push(['memo', 'Biogenic CO2 (not in Scope 1 total)', v.biogenic.qty, 'tCO2e', '—', '—', (v.biogenic.qty || 0).toFixed(2)])
 
     const csv = lines.map(row => row.map(cell => {
@@ -569,7 +632,7 @@ export default function CarbonFootprint() {
       </div>
 
       {/* Main layout */}
-      <div ref={reportRef} style={{ display: 'flex', maxWidth: 1400, margin: '0 auto', padding: '24px 32px 60px', gap: 24, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+      <div ref={reportRef} style={{ display: 'flex', maxWidth: 1400, margin: '0 auto', padding: '24px 32px 60px', gap: 24, flexWrap: 'wrap' }}>
 
         {/* Left: inputs */}
         <div style={{ flex: '1 1 640px', minWidth: 0 }}>
@@ -657,6 +720,7 @@ export default function CarbonFootprint() {
             </div>
 
             <CategoryBlock eyebrow="STATIONARY COMBUSTION">
+              <WarnBanner show={v.natural_gas.qty > 3000000}>That looks unusually high — check the unit (kWh, not therms).</WarnBanner>
               {ITEMS.filter(it => it.group === 's1_stationary').map(it => (
                 <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
                   qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
@@ -736,7 +800,32 @@ export default function CarbonFootprint() {
             </div>
 
             <CategoryBlock eyebrow="ENERGY CONSUMED">
-              {ITEMS.filter(it => it.group === 's2').map(it => (
+              <WarnBanner show={v.purchased_electricity.qty > 8000000}>That looks unusually high — check the unit (kWh, not MWh).</WarnBanner>
+              <Row label="Purchased electricity" sub="all sites combined" unitLabel="kWh / year" factorUnitLabel="kg CO₂e / kWh"
+                qtyNode={<NumInput value={v.purchased_electricity.qty} onChange={val => setQty('purchased_electricity', val)} disabled={disabled} />}
+                factorNode={<NumInput value={v.purchased_electricity.factor} onChange={val => setFactor('purchased_electricity', val)} disabled={disabled} />}
+                tco2e={electricityLocationTco2e * mult} />
+
+              {reportMethod === 'market' && (
+                <div style={{ padding: '10px 0', borderBottom: `1px solid ${BORDER}` }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr 1.4fr 0.8fr', gap: 16, alignItems: 'center' }}>
+                    <div style={{ fontSize: 13, color: WHITE, fontWeight: 600 }}>% renewable under contract <span style={{ color: MUTED, fontWeight: 400 }}>tied to evidence type</span></div>
+                    <NumInput value={renewablePct} onChange={setRenewablePct} disabled={disabled} />
+                    <select value={evidenceType} onChange={e => setEvidenceType(e.target.value)} disabled={disabled}
+                      style={{ padding: '8px 10px', borderRadius: 8, border: `1px solid ${BORDER}`, backgroundColor: '#0A0A0F', color: WHITE, fontSize: 12 }}>
+                      {EVIDENCE_TYPES.map(ev => <option key={ev} value={ev}>{ev}</option>)}
+                    </select>
+                    <div style={{ textAlign: 'right', fontSize: 13, fontWeight: 800, color: EMERALD }}>−{fmt(marketOffset)} <span style={{ fontSize: 10, color: MUTED, fontWeight: 400 }}>offset</span></div>
+                  </div>
+                  {!hasValidEvidence && (
+                    <div style={{ fontSize: 11.5, color: AMBER, marginTop: 8, lineHeight: 1.5 }}>
+                      <strong>No evidence claimed.</strong> Under the GHG Protocol Scope 2 Guidance, market-based reductions require contractual instruments (RECs, REGOs, GoOs, PPAs) that are tracked, retired and not double-counted. Without evidence, your market-based and location-based numbers stay the same.
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {ITEMS.filter(it => it.group === 's2' && it.id !== 'purchased_electricity').map(it => (
                 <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
                   qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
                   factorNode={<NumInput value={v[it.id].factor} onChange={val => setFactor(it.id, val)} disabled={disabled} />}
@@ -766,6 +855,7 @@ export default function CarbonFootprint() {
                   </button>
                 ))}
               </div>
+              <WarnBanner show={revenue > 0 && v.purchased_goods.qty > revenue * 1000000 * 0.9}>That looks unusually high relative to your stated revenue — check the figure.</WarnBanner>
               {ITEMS.filter(it => it.group === 's3_cat1').map(it => (
                 <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
                   qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
@@ -832,6 +922,15 @@ export default function CarbonFootprint() {
                   factorNode={<NumInput value={v[it.id].factor} onChange={val => setFactor(it.id, val)} disabled={disabled} />}
                   tco2e={tco2eOf(it.id) * mult} />
               ))}
+              <Row label="Financed emissions (Cat 15)" sub="PCAF — investee emissions × your share" unitLabel="uses AUM / loan book above" factorUnitLabel="tCO₂e / $m (sector avg)"
+                qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>{aum > 0 ? `$${fmt0(aum)}m` : 'set AUM above'}</span>}
+                factorNode={<NumInput value={v.financed_emissions.factor} onChange={val => setV(p => ({ ...p, financed_emissions: { factor: val } }))} disabled={disabled} />}
+                tco2e={cat15 * mult} />
+              {aum === 0 && (
+                <div style={{ fontSize: 11.5, color: MUTED, marginTop: 6, lineHeight: 1.5 }}>
+                  Only relevant for financial institutions — set "Assets under mgmt ($m)" under Advanced denominators above to include financed emissions.
+                </div>
+              )}
             </CategoryBlock>
           </SectionCard>
 
@@ -840,8 +939,8 @@ export default function CarbonFootprint() {
             <div style={{ fontSize: 13, fontWeight: 800, color: WHITE, marginBottom: 12, letterSpacing: '0.04em' }}>METHOD, SOURCES & LIMITATIONS</div>
             <p><strong style={{ color: WHITE }}>Approach.</strong> Every line totals activity data × emission factor, converted from kg to tonnes CO₂e. Refrigerant emissions are kg topped up × GWP ÷ 1,000. Process emissions and biogenic CO₂ are entered directly in tCO₂e.</p>
             <p><strong style={{ color: WHITE }}>Standards.</strong> Aligned to the GHG Protocol Corporate Accounting and Reporting Standard, the GHG Protocol Scope 2 Guidance (location- and market-based methods), and the Corporate Value Chain (Scope 3) Standard, Categories 1–15.</p>
-            <p><strong style={{ color: WHITE }}>Emission factors.</strong> Stationary and mobile combustion factors follow UK DESNZ-style conversion factors; refrigerant GWPs follow IPCC AR5 by default. Grid factors are indicative averages per region — swap in your utility's disclosed factor where available. Spend-based Scope 3 factors (Cat 1, Cat 2) are the largest source of estimation error and vary widely by methodology — treat them as directional.</p>
-            <p><strong style={{ color: WHITE }}>Sector benchmarks.</strong> Working estimates for directional comparison only — not a peer-reviewed benchmark set.</p>
+            <p><strong style={{ color: WHITE }}>Emission factors.</strong> Stationary and mobile combustion factors follow UK Government GHG Conversion Factors (DESNZ 2026 release). Refrigerant GWPs follow IPCC AR5 by default. Grid factors are indicative regional averages (EEA-, EPA-, IEA- and CEA-style sources per region) — swap in your utility's disclosed factor where available; the Qatar/UAE/Saudi/GCC entries are our own working estimates, not sourced from a national grid operator. Spend-based Scope 3 factors (Cat 1, Cat 2, Cat 15) are the largest source of estimation error and vary widely by methodology — treat them as directional.</p>
+            <p><strong style={{ color: WHITE }}>Sector benchmarks.</strong> 8 of 14 sectors (marked "data-backed" in the panel) are grounded in Crisóstomo, R. (2022), "Measuring Transition Risk in Investment Funds," CNMV Working Paper — real Scope 1+2 carbon intensity across 4,621 companies by NACE code, sourced from Refinitiv/Bloomberg/MSCI. That dataset is Scope 1+2 only; we rescaled it to match EcoLedger's own confirmed General/multi-sector figure (32.0) so the two sit on a comparable scale, but a Scope 1+2-derived benchmark will still generally understate a company's relative standing once Scope 3 — usually the largest share of the total — is added on the "your intensity" side. The remaining 6 sectors (marked "estimate") have no clean match in that dataset and remain our own working figures, in the same directional spirit as EcoLedger's own disclaimer for their numbers.</p>
             <p><strong style={{ color: WHITE }}>What this tool is not.</strong> A free directional calculator — not assurance-grade. It does not replace third-party verification (e.g. ISO 14064-3, ISAE 3410) and does not itself constitute regulatory disclosure under IFRS S2, CSRD/ESRS E1, or similar frameworks.</p>
             <p style={{ marginBottom: 0 }}><strong style={{ color: WHITE }}>Privacy.</strong> Calculations run in your browser. Inputs are saved to your browser's local storage so you can return to them — they are not sent to a server. Clicking "Enter my own data" or clearing your browser storage removes saved data. Your name and email are only sent to us if you unlock CSV/PDF export.</p>
           </div>
@@ -903,7 +1002,16 @@ export default function CarbonFootprint() {
             </div>
 
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
-              <div style={{ fontSize: 13, fontWeight: 800, color: WHITE, marginBottom: 12 }}>Sector benchmark</div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+                <div style={{ fontSize: 13, fontWeight: 800, color: WHITE }}>Sector benchmark</div>
+                <span style={{
+                  fontSize: 9.5, fontWeight: 700, letterSpacing: '0.04em', padding: '3px 8px', borderRadius: 999,
+                  color: sectorInfo?.sourced ? EMERALD : MUTED,
+                  backgroundColor: sectorInfo?.sourced ? EMERALD + '15' : CARD2,
+                }}>
+                  {sectorInfo?.sourced ? 'DATA-BACKED' : 'ESTIMATE'}
+                </span>
+              </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
                 <span style={{ fontSize: 12.5, color: MUTED }}>Peer average</span>
                 <span style={{ fontSize: 12.5, fontWeight: 700, color: WHITE }}>{fmt(sectorInfo?.benchmark ?? 0, 1)}</span>
@@ -918,7 +1026,9 @@ export default function CarbonFootprint() {
                 </div>
               )}
               <div style={{ fontSize: 10.5, color: MUTED, marginTop: 12, lineHeight: 1.5 }}>
-                Working estimate, sector-filtered, directional only — see Method, Sources & Limitations.
+                {sectorInfo?.sourced
+                  ? 'Peer average derived from real company Scope 1+2 data (CNMV/Refinitiv-Bloomberg-MSCI, n=4,621 issuers), rescaled to EcoLedger\u2019s confirmed calibration. Your intensity includes Scope 3, so this comparison likely understates your standing — see Method, Sources & Limitations.'
+                  : 'Working estimate, sector-filtered, directional only — see Method, Sources & Limitations.'}
               </div>
             </div>
 
