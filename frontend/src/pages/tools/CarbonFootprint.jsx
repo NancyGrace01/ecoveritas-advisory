@@ -331,7 +331,20 @@ export default function CarbonFootprint() {
       const raw = localStorage.getItem(STORAGE_KEY)
       if (raw) {
         const saved = JSON.parse(raw)
-        if (saved.v) setV(saved.v)
+        if (saved.v) {
+          // Merge onto fresh defaults rather than replacing wholesale — protects
+          // against older saved data missing keys added in later versions of
+          // this tool (e.g. financed_emissions), which would otherwise leave
+          // v[id] undefined and crash on first render.
+          setV(prev => {
+            const defaults = buildDefaultValues()
+            const merged = { ...defaults }
+            Object.keys(defaults).forEach(id => {
+              if (saved.v[id]) merged[id] = { ...defaults[id], ...saved.v[id] }
+            })
+            return merged
+          })
+        }
         if (saved.org) {
           setSector(saved.org.sector ?? 'general')
           setPeriod(saved.org.period ?? REPORTING_PERIODS[0])
@@ -343,6 +356,8 @@ export default function CarbonFootprint() {
         }
         if (saved.gridRegion) setGridRegion(saved.gridRegion)
         if (saved.reportMethod) setReportMethod(saved.reportMethod)
+        if (typeof saved.renewablePct === 'number') setRenewablePct(saved.renewablePct)
+        if (saved.evidenceType) setEvidenceType(saved.evidenceType)
         if (saved.industry) setIndustry(saved.industry)
         if (typeof saved.sampleMode === 'boolean') setSampleMode(saved.sampleMode)
         if (typeof saved.unlocked === 'boolean') setUnlocked(saved.unlocked)
@@ -358,12 +373,12 @@ export default function CarbonFootprint() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           v, org: { sector, period, headcount, revenue, aum, floorArea, carbonPrice },
-          gridRegion, reportMethod, industry, sampleMode, unlocked,
+          gridRegion, reportMethod, renewablePct, evidenceType, industry, sampleMode, unlocked,
         }))
       } catch (e) { /* storage full / unavailable — fail silently */ }
     }, 400)
     return () => clearTimeout(t)
-  }, [v, sector, period, headcount, revenue, aum, floorArea, carbonPrice, gridRegion, reportMethod, industry, sampleMode, unlocked, loaded])
+  }, [v, sector, period, headcount, revenue, aum, floorArea, carbonPrice, gridRegion, reportMethod, renewablePct, evidenceType, industry, sampleMode, unlocked, loaded])
 
   const setQty = (id, qty) => { setV(prev => ({ ...prev, [id]: { ...prev[id], qty } })); setSampleMode(false) }
   const setFactor = (id, factor) => { setV(prev => ({ ...prev, [id]: { ...prev[id], factor } })); setSampleMode(false) }
