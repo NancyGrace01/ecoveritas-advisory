@@ -89,7 +89,32 @@ export default function ESGPulseLayout({
         </div>
       </div>
 
-      {/* Main layout */}
+      {/* Placeholder body — client requested (Jul 2026) that this shared
+          layout (used by IFRS Readiness + all 5 EcoGap tools) stop taking
+          users through the question flow and out to Ecoreporting / EcoGap
+          ahead of incubation submission. The full interactive flow below
+          is preserved behind `{false && (...)}` so it's one flip away
+          from being reinstated if the client wants it back. */}
+      <div style={{ maxWidth: 640, margin: '0 auto', padding: '80px 24px', textAlign: 'center' }}>
+        <div style={{
+          width: 56, height: 56, borderRadius: 14, backgroundColor: accentColor + '20',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px',
+        }}>
+          {LogoIcon && <LogoIcon style={{ width: 26, height: 26, color: accentColor }} />}
+        </div>
+        <h1 style={{ fontSize: 24, fontWeight: 900, color: WHITE, margin: '0 0 12px' }}>{toolName}</h1>
+        <div style={{
+          display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 20px',
+          borderRadius: 999, backgroundColor: CARD, border: `1px solid ${BORDER}`, marginBottom: 16,
+        }}>
+          <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: accentColor }} />
+          <span style={{ fontSize: 14, fontWeight: 700, color: WHITE }}>Waiting for {platform} integration</span>
+        </div>
+        <p style={{ color: MUTED, fontSize: 14, lineHeight: 1.6, margin: 0 }}>{description}</p>
+      </div>
+
+      {false && (
+      <>
       <div style={{ display: 'flex', maxWidth: 1400, margin: '0 auto' }}>
 
         {/* Left: questions */}
@@ -255,6 +280,8 @@ export default function ESGPulseLayout({
             </button>
           </div>
         </div>
+      )}
+      </>
       )}
     </div>
   )
