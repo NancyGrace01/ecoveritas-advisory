@@ -194,10 +194,10 @@ function buildDefaultValues() {
   v.cat12 = { qty: 0, proportion: 0, factor: 0 }
   // Cat 13 — downstream leased assets (lessor's own leased-out assets)
   v.cat13 = { qty: 0, factor: 0 }
-  // Cat 14 — franchises: franchisee's own Scope 1 + 2 emissions, entered directly
-  v.cat14 = { qty: 0 }
-  // Cat 15 — investments: investee Scope 1+2 emissions × ownership/debt share (%)
-  v.cat15 = { emission: 0, share: 0 }
+  // Cat 14 — franchises: franchisee's Scope 1 and Scope 2 emissions, entered directly and separately
+  v.cat14 = { scope1: 0, scope2: 0 }
+  // Cat 15 — investments: investee Scope 1 and Scope 2 emissions (entered separately) × ownership/debt share (%)
+  v.cat15 = { scope1: 0, scope2: 0, share: 0 }
   return v
 }
 
@@ -240,6 +240,30 @@ function Row({ label, sub, unitLabel, factorUnitLabel, qtyNode, factorNode, tco2
         {factorUnitLabel && <div style={{ fontSize: 10.5, color: MUTED, marginTop: 4 }}>{factorUnitLabel}</div>}
       </div>
       <div style={{ textAlign: 'right', fontSize: 14, fontWeight: 800, color: WHITE }}>{fmt(tco2e)}</div>
+    </div>
+  )
+}
+
+// For categories with more than 2 inputs (e.g. Scope 1 + Scope 2 entered
+// separately, or an average-data method with several factors). Each field
+// gets its own small label above the input — no unused-column placeholders.
+function MultiFieldRow({ label, sub, fields, tco2e }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap', padding: '12px 0', borderBottom: `1px solid ${BORDER}` }}>
+      <div style={{ flex: '1 1 220px', minWidth: 180 }}>
+        <div style={{ fontSize: 13.5, fontWeight: 700, color: WHITE }}>{label}</div>
+        {sub && <div style={{ fontSize: 11.5, color: MUTED, marginTop: 2 }}>{sub}</div>}
+      </div>
+      <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
+        {fields.map((f, i) => (
+          <div key={i}>
+            <div style={{ fontSize: 10.5, fontWeight: 700, color: MUTED, letterSpacing: '0.03em', marginBottom: 4 }}>{f.label}</div>
+            {f.node}
+            {f.unitLabel && <div style={{ fontSize: 10.5, color: MUTED, marginTop: 4 }}>{f.unitLabel}</div>}
+          </div>
+        ))}
+      </div>
+      <div style={{ textAlign: 'right', fontSize: 14, fontWeight: 800, color: WHITE, minWidth: 72 }}>{fmt(tco2e)}</div>
     </div>
   )
 }
@@ -463,8 +487,8 @@ export default function CarbonFootprint() {
   const cat11 = (v.cat11.qty || 0) * (v.cat11.lifetime || 0) * (v.cat11.factor || 0) / 1000
   const cat12 = (v.cat12.qty || 0) * ((v.cat12.proportion || 0) / 100) * (v.cat12.factor || 0) / 1000
   const cat13 = (v.cat13.qty || 0) * (v.cat13.factor || 0) / 1000
-  const cat14 = v.cat14.qty || 0
-  const cat15 = (v.cat15.emission || 0) * ((v.cat15.share || 0) / 100)
+  const cat14 = (v.cat14.scope1 || 0) + (v.cat14.scope2 || 0)
+  const cat15 = ((v.cat15.scope1 || 0) + (v.cat15.scope2 || 0)) * ((v.cat15.share || 0) / 100)
   const scope3 = cat1 + cat2 + cat3 + cat4 + cat5 + cat6 + cat7 + cat8 + cat9 + cat10 + cat11 + cat12 + cat13 + cat14 + cat15
 
   const rawTotal = scope1 + scope2 + scope3
@@ -509,8 +533,10 @@ export default function CarbonFootprint() {
     lines.push(['s3_cat11', 'Use of sold products', v.cat11.qty, 'units', v.cat11.factor, 'kg CO2e / kWh', cat11.toFixed(2)])
     lines.push(['s3_cat12', 'End-of-life treatment of sold products', v.cat12.qty, 'tonnes', v.cat12.factor, 'kg CO2e / tonne', cat12.toFixed(2)])
     lines.push(['s3_cat13', 'Downstream leased assets', v.cat13.qty, 'unit', v.cat13.factor, 'kg CO2e / unit', cat13.toFixed(2)])
-    lines.push(['s3_cat14', 'Franchises — Scope 1+2 emissions', v.cat14.qty, 'tCO2e', '—', '—', cat14.toFixed(2)])
-    lines.push(['s3_cat15', 'Investments', v.cat15.emission, 'tCO2e', v.cat15.share, '% ownership/debt share', cat15.toFixed(2)])
+    lines.push(['s3_cat14', 'Franchises — Scope 1 emissions', v.cat14.scope1, 'tCO2e', '—', '—', (v.cat14.scope1 || 0).toFixed(2)])
+    lines.push(['s3_cat14', 'Franchises — Scope 2 emissions', v.cat14.scope2, 'tCO2e', '—', '—', (v.cat14.scope2 || 0).toFixed(2)])
+    lines.push(['s3_cat15', 'Investments — Scope 1 emissions', v.cat15.scope1, 'tCO2e', v.cat15.share, '% ownership/debt share', ''])
+    lines.push(['s3_cat15', 'Investments — Scope 2 emissions', v.cat15.scope2, 'tCO2e', v.cat15.share, '% ownership/debt share', cat15.toFixed(2)])
     lines.push(['memo', 'Biogenic CO2 (not in Scope 1 total)', v.biogenic.qty, 'tCO2e', '—', '—', (v.biogenic.qty || 0).toFixed(2)])
 
     const csv = lines.map(row => row.map(cell => {
@@ -983,39 +1009,26 @@ export default function CarbonFootprint() {
                 factorNode={<NumInput value={v.cat10_site.factor} onChange={val => setV(p => ({ ...p, cat10_site: { ...p.cat10_site, factor: val } }))} disabled={disabled} />}
                 tco2e={cat10SiteTco2e * mult} />
               <div style={{ fontSize: 11, fontWeight: 800, color: MUTED, letterSpacing: '0.06em', margin: '14px 0 4px' }}>AVERAGE DATA METHOD</div>
-              <Row label="Quantity processed" sub="Result = quantity × SUM(emission factors)" unitLabel="quantity" factorUnitLabel=""
-                qtyNode={<NumInput value={v.cat10_avg.qty} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, qty: val } }))} disabled={disabled} />}
-                factorNode={<span style={{ color: MUTED, fontSize: 12.5 }}>sum of factors below</span>}
+              <MultiFieldRow label="Average data method" sub="Result = quantity × SUM(emission factors)"
+                fields={[
+                  { label: 'QUANTITY', unitLabel: 'unit', node: <NumInput value={v.cat10_avg.qty} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, qty: val } }))} disabled={disabled} /> },
+                  { label: 'FACTOR 1', unitLabel: 'kg CO₂e / unit', node: <NumInput value={v.cat10_avg.factor1} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, factor1: val } }))} disabled={disabled} /> },
+                  { label: 'FACTOR 2', unitLabel: 'kg CO₂e / unit', node: <NumInput value={v.cat10_avg.factor2} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, factor2: val } }))} disabled={disabled} /> },
+                  { label: 'FACTOR 3', unitLabel: 'kg CO₂e / unit', node: <NumInput value={v.cat10_avg.factor3} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, factor3: val } }))} disabled={disabled} /> },
+                ]}
                 tco2e={cat10AvgTco2e * mult} />
-              <Row label="Processing stage — factor 1" sub="" unitLabel="" factorUnitLabel="kg CO₂e / unit"
-                qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
-                factorNode={<NumInput value={v.cat10_avg.factor1} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, factor1: val } }))} disabled={disabled} />}
-                tco2e={0} />
-              <Row label="Processing stage — factor 2" sub="" unitLabel="" factorUnitLabel="kg CO₂e / unit"
-                qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
-                factorNode={<NumInput value={v.cat10_avg.factor2} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, factor2: val } }))} disabled={disabled} />}
-                tco2e={0} />
-              <Row label="Processing stage — factor 3" sub="" unitLabel="" factorUnitLabel="kg CO₂e / unit"
-                qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
-                factorNode={<NumInput value={v.cat10_avg.factor3} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, factor3: val } }))} disabled={disabled} />}
-                tco2e={0} />
             </CategoryBlock>
 
             <CategoryBlock eyebrow="CAT 11 · USE OF SOLD PRODUCTS">
               <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
                 Accounts for the downstream Scope 1 and Scope 2 emissions generated by the end-user's consumption of electricity, fuel, or refrigerants during the use phase of the products you have sold. Result = quantity × lifetime energy use × emission factor.
               </div>
-              <Row label="Units sold" sub="" unitLabel="units / year" factorUnitLabel=""
-                qtyNode={<NumInput value={v.cat11.qty} onChange={val => setV(p => ({ ...p, cat11: { ...p.cat11, qty: val } }))} disabled={disabled} />}
-                factorNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
-                tco2e={0} />
-              <Row label="Lifetime energy use per unit" sub="" unitLabel="kWh / unit" factorUnitLabel=""
-                qtyNode={<NumInput value={v.cat11.lifetime} onChange={val => setV(p => ({ ...p, cat11: { ...p.cat11, lifetime: val } }))} disabled={disabled} />}
-                factorNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
-                tco2e={0} />
-              <Row label="Emission factor" sub="" unitLabel="" factorUnitLabel="kg CO₂e / kWh"
-                qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
-                factorNode={<NumInput value={v.cat11.factor} onChange={val => setV(p => ({ ...p, cat11: { ...p.cat11, factor: val } }))} disabled={disabled} />}
+              <MultiFieldRow label="Use of sold products" sub="Result = quantity × lifetime energy use × emission factor"
+                fields={[
+                  { label: 'UNITS SOLD', unitLabel: 'units / year', node: <NumInput value={v.cat11.qty} onChange={val => setV(p => ({ ...p, cat11: { ...p.cat11, qty: val } }))} disabled={disabled} /> },
+                  { label: 'LIFETIME ENERGY USE / UNIT', unitLabel: 'kWh / unit', node: <NumInput value={v.cat11.lifetime} onChange={val => setV(p => ({ ...p, cat11: { ...p.cat11, lifetime: val } }))} disabled={disabled} /> },
+                  { label: 'EMISSION FACTOR', unitLabel: 'kg CO₂e / kWh', node: <NumInput value={v.cat11.factor} onChange={val => setV(p => ({ ...p, cat11: { ...p.cat11, factor: val } }))} disabled={disabled} /> },
+                ]}
                 tco2e={cat11 * mult} />
             </CategoryBlock>
 
@@ -1023,17 +1036,12 @@ export default function CarbonFootprint() {
               <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
                 Waste disposal & treatment of sold products at end-of-life (landfill, incineration, recycling, composting). Result = quantity × proportion of waste treated × emission factor.
               </div>
-              <Row label="Quantity" sub="" unitLabel="tonnes" factorUnitLabel=""
-                qtyNode={<NumInput value={v.cat12.qty} onChange={val => setV(p => ({ ...p, cat12: { ...p.cat12, qty: val } }))} disabled={disabled} />}
-                factorNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
-                tco2e={0} />
-              <Row label="Proportion of waste treated" sub="" unitLabel="%" factorUnitLabel=""
-                qtyNode={<NumInput value={v.cat12.proportion} onChange={val => setV(p => ({ ...p, cat12: { ...p.cat12, proportion: val } }))} disabled={disabled} />}
-                factorNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
-                tco2e={0} />
-              <Row label="Emission factor" sub="" unitLabel="" factorUnitLabel="kg CO₂e / tonne"
-                qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
-                factorNode={<NumInput value={v.cat12.factor} onChange={val => setV(p => ({ ...p, cat12: { ...p.cat12, factor: val } }))} disabled={disabled} />}
+              <MultiFieldRow label="End-of-life treatment" sub="Result = quantity × proportion treated × emission factor"
+                fields={[
+                  { label: 'QUANTITY', unitLabel: 'tonnes', node: <NumInput value={v.cat12.qty} onChange={val => setV(p => ({ ...p, cat12: { ...p.cat12, qty: val } }))} disabled={disabled} /> },
+                  { label: 'PROPORTION TREATED', unitLabel: '%', node: <NumInput value={v.cat12.proportion} onChange={val => setV(p => ({ ...p, cat12: { ...p.cat12, proportion: val } }))} disabled={disabled} /> },
+                  { label: 'EMISSION FACTOR', unitLabel: 'kg CO₂e / tonne', node: <NumInput value={v.cat12.factor} onChange={val => setV(p => ({ ...p, cat12: { ...p.cat12, factor: val } }))} disabled={disabled} /> },
+                ]}
                 tco2e={cat12 * mult} />
             </CategoryBlock>
 
@@ -1049,25 +1057,26 @@ export default function CarbonFootprint() {
 
             <CategoryBlock eyebrow="CAT 14 · FRANCHISES">
               <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
-                Emissions from franchise operations not already in your Scope 1/2 (energy use, refrigerants, fuel in franchisee vehicles). Enter your franchisees' combined Scope 1 and Scope 2 emissions directly.
+                Emissions from franchise operations not already in your Scope 1/2 (energy use, refrigerants, fuel in franchisee vehicles). Enter your franchisees' Scope 1 and Scope 2 emissions directly.
               </div>
-              <Row label="Franchisee Scope 1 + 2 emissions" sub="entered directly" unitLabel="tCO₂e (already in tonnes)" factorUnitLabel=""
-                qtyNode={<NumInput value={v.cat14.qty} onChange={val => setV(p => ({ ...p, cat14: { qty: val } }))} disabled={disabled} />}
-                factorNode={<span style={{ color: MUTED, fontSize: 13 }}>— entered directly</span>}
+              <MultiFieldRow label="Franchisee emissions" sub="entered directly"
+                fields={[
+                  { label: 'SCOPE 1', unitLabel: 'tCO₂e', node: <NumInput value={v.cat14.scope1} onChange={val => setV(p => ({ ...p, cat14: { ...p.cat14, scope1: val } }))} disabled={disabled} /> },
+                  { label: 'SCOPE 2', unitLabel: 'tCO₂e', node: <NumInput value={v.cat14.scope2} onChange={val => setV(p => ({ ...p, cat14: { ...p.cat14, scope2: val } }))} disabled={disabled} /> },
+                ]}
                 tco2e={cat14 * mult} />
             </CategoryBlock>
 
             <CategoryBlock eyebrow="CAT 15 · INVESTMENTS">
               <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
-                Accounts for the downstream Scope 1 and Scope 2 emissions associated with your company's investments during the reporting year that are not already included in your own Scope 1 or Scope 2 inventories. Result = emission × ownership/debt share.
+                Accounts for the downstream Scope 1 and Scope 2 emissions associated with your company's investments during the reporting year that are not already included in your own Scope 1 or Scope 2 inventories. Result = (Scope 1 + Scope 2 emissions) × ownership/debt share.
               </div>
-              <Row label="Investee Scope 1 + 2 emissions" sub="" unitLabel="tCO₂e" factorUnitLabel=""
-                qtyNode={<NumInput value={v.cat15.emission} onChange={val => setV(p => ({ ...p, cat15: { ...p.cat15, emission: val } }))} disabled={disabled} />}
-                factorNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
-                tco2e={0} />
-              <Row label="Ownership / debt share" sub="" unitLabel="%" factorUnitLabel=""
-                qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
-                factorNode={<NumInput value={v.cat15.share} onChange={val => setV(p => ({ ...p, cat15: { ...p.cat15, share: val } }))} disabled={disabled} />}
+              <MultiFieldRow label="Investee emissions" sub="entered directly"
+                fields={[
+                  { label: 'SCOPE 1', unitLabel: 'tCO₂e', node: <NumInput value={v.cat15.scope1} onChange={val => setV(p => ({ ...p, cat15: { ...p.cat15, scope1: val } }))} disabled={disabled} /> },
+                  { label: 'SCOPE 2', unitLabel: 'tCO₂e', node: <NumInput value={v.cat15.scope2} onChange={val => setV(p => ({ ...p, cat15: { ...p.cat15, scope2: val } }))} disabled={disabled} /> },
+                  { label: 'OWNERSHIP / DEBT SHARE', unitLabel: '%', node: <NumInput value={v.cat15.share} onChange={val => setV(p => ({ ...p, cat15: { ...p.cat15, share: val } }))} disabled={disabled} /> },
+                ]}
                 tco2e={cat15 * mult} />
             </CategoryBlock>
           </SectionCard>
