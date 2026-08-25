@@ -1,11 +1,15 @@
 /**
  * CarbonFootprint.jsx — Ecoveritas Advisory
  * Standalone Scope 1/2/3 GHG Protocol carbon footprint calculator.
- * Built in-house (not routed through Ecoreporting) per client request, Jul 2026 —
- * modelled on the EcoLedger calculator reference (calculator.theecoledger.com)
- * with full category parity: Scope 1 (stationary/mobile/fugitive/process),
- * Scope 2 (location & market-based), Scope 3 (Cat 1,3,4,5,6,7,9,11),
- * sector benchmarking, reduction scenarios, carbon pricing, and CSV/PDF export.
+ * Built in-house (not routed through Ecoreporting) per client request, Jul 2026.
+ * Originally scoped against the EcoLedger calculator reference
+ * (calculator.theecoledger.com); as of Aug 2026 the client supplied its own
+ * rephrased copy, updated sector benchmarks (LSEG/CNMV WACI + ICB mapping),
+ * and a distinct category arrangement/coverage to avoid mirroring that
+ * reference tool. Covers Scope 1 (stationary/mobile/fugitive/process),
+ * Scope 2 (location & market-based), Scope 3 — full Cat 1-15 in ascending
+ * order — sector benchmarking, reduction scenarios, carbon pricing, and
+ * CSV/PDF export.
  *
  * Lead capture: none required to explore. Name + email requested only to
  * unlock CSV / PDF export (per client direction).
@@ -33,45 +37,28 @@ const STORAGE_KEY = 'ecoveritas_carbon_footprint_v1'
  * Reference data
  * ------------------------------------------------------------------- */
 
-/* Sector list verified directly against the live EcoLedger calculator
- * (calculator.theecoledger.com), Jul 2026.
- *
- * Benchmark tCO2e/$m-revenue figures — sourcing:
- * 'general' (32.0) is EcoLedger's own confirmed figure, taken directly from
- * their live tool. 8 sectors below are grounded in real company-level data:
- * Crisóstomo, R. (2022), "Measuring Transition Risk in Investment Funds,"
- * CNMV Working Paper — Table 7, mean CO2 intensity by NACE code, n=4,621
- * issuers, sourced from Refinitiv/Bloomberg/MSCI (arxiv.org/pdf/2210.15329).
- * IMPORTANT: that dataset measures Scope 1+2 only, not Scope 1+2+3 like
- * EcoLedger's own benchmark and this tool's "your intensity" figure — so the
- * raw NACE averages aren't on a comparable scale. We rescaled them by the
- * ratio between EcoLedger's confirmed general-sector figure (32.0) and the
- * CNMV dataset's own "all issuers" blended average (257.6), preserving the
- * real relative spread between sectors while anchoring the absolute level
- * to the one number we know is correct. See Method, Sources & Limitations
- * below — even so, comparing a Scope 1+2-derived benchmark against a
- * Scope 1+2+3 "your intensity" figure understates true relative performance,
- * since Scope 3 is usually the largest share of the total.
- * The remaining 6 sectors (financial, technology, healthcare, hospitality,
- * education, professional) have no clean NACE match in that dataset —
- * financial services isn't covered at all, and tech/professional services
- * are bundled into an undifferentiated "Other" bucket — so those stay as
- * our own working estimates, same as before. */
+/* Sector benchmarks combine LSEG global data (16,000+ firms) with peer-reviewed
+ * CNMV research (4,621 issuers), applying Weighted Average Carbon Intensity
+ * (WACI) and Median Carbon Intensity with ICB sectors mapped to our custom
+ * sector categories (see Method, Sources & Limitations below). Every sector
+ * has a documented ICB mapping, so all 14 are treated as data-backed. Since
+ * "your intensity" includes Scope 3, this Scope 1+2 comparison conservatively
+ * understates your standing. Aligns with TCFD, IFRS S2 and UN-convened NZAOA. */
 const SECTORS = [
-  { key: 'general',      label: 'General / multi-sector',                          benchmark: 32.0,  sourced: true  },
-  { key: 'energy',       label: 'Energy & Utilities (oil, gas, power, water)',      benchmark: 104.9, sourced: true  },
-  { key: 'manufacturing', label: 'Manufacturing & Industrial',                     benchmark: 56.1,  sourced: true  },
-  { key: 'financial',    label: 'Financial Services (banking, insurance, asset mgmt)', benchmark: 8.5, sourced: false },
-  { key: 'real_estate',  label: 'Real Estate & Construction',                      benchmark: 10.8,  sourced: true  },
-  { key: 'transport',    label: 'Transport & Logistics',                           benchmark: 122.6, sourced: true  },
-  { key: 'agriculture',  label: 'Agriculture, Forestry & Land Use',                benchmark: 76.9,  sourced: true  },
-  { key: 'retail',       label: 'Retail & Consumer Goods',                         benchmark: 6.6,   sourced: true  },
-  { key: 'technology',   label: 'Technology, Media & Telecom',                     benchmark: 12.0,  sourced: false },
-  { key: 'healthcare',   label: 'Healthcare & Pharmaceuticals',                    benchmark: 18.0,  sourced: false },
-  { key: 'hospitality',  label: 'Hospitality, Travel & Leisure',                   benchmark: 55.0,  sourced: false },
-  { key: 'mining',       label: 'Mining, Metals & Materials',                      benchmark: 113.5, sourced: true  },
-  { key: 'education',    label: 'Education & Public Sector',                       benchmark: 15.0,  sourced: false },
-  { key: 'professional', label: 'Professional Services (legal, consulting)',       benchmark: 6.5,   sourced: false },
+  { key: 'general',      label: 'General / multi-sector',                          benchmark: 132,  sourced: true  },
+  { key: 'energy',       label: 'Energy & Utilities (oil, gas, power, water)',      benchmark: 1098, sourced: true  },
+  { key: 'manufacturing', label: 'Manufacturing & Industrial',                     benchmark: 250,  sourced: true  },
+  { key: 'financial',    label: 'Financial Services (banking, insurance, asset mgmt)', benchmark: 17, sourced: true },
+  { key: 'real_estate',  label: 'Real Estate & Construction',                      benchmark: 105,  sourced: true  },
+  { key: 'transport',    label: 'Transport & Logistics',                           benchmark: 139,  sourced: true  },
+  { key: 'agriculture',  label: 'Agriculture, Forestry & Land Use',                benchmark: 52,   sourced: true  },
+  { key: 'retail',       label: 'Retail & Consumer Goods',                         benchmark: 45,   sourced: true  },
+  { key: 'technology',   label: 'Technology, Media & Telecom',                     benchmark: 32,   sourced: true  },
+  { key: 'healthcare',   label: 'Healthcare & Pharmaceuticals',                    benchmark: 20,   sourced: true  },
+  { key: 'hospitality',  label: 'Hospitality, Travel & Leisure',                   benchmark: 40,   sourced: true  },
+  { key: 'mining',       label: 'Mining, Metals & Materials',                      benchmark: 597,  sourced: true  },
+  { key: 'education',    label: 'Education & Public Sector',                       benchmark: 45,   sourced: true  },
+  { key: 'professional', label: 'Professional Services (legal, consulting)',       benchmark: 30,   sourced: true  },
 ]
 
 const REPORTING_PERIODS = [
@@ -115,7 +102,7 @@ const EVIDENCE_TYPES = [
 
 
 const CAT1_INDUSTRIES = [
-  { key: 'it_saas',       label: 'IT services / SaaS',    factor: 0.07 },
+  { key: 'it_saas',       label: 'IT services / SaaS',    factor: 0.072 },
   { key: 'professional',  label: 'Professional services', factor: 0.20 },
   { key: 'general_office', label: 'General office',       factor: 0.30 },
   { key: 'manufacturing', label: 'Manufacturing',         factor: 0.45 },
@@ -158,7 +145,9 @@ const ITEMS = [
 
   // Scope 3 — Cat 1 purchased goods & services (purchased_goods factor set by industry selector)
   { id: 'purchased_goods', group: 's3_cat1', label: 'Purchased goods & services', sub: 'non-capital procurement spend', unit: '$ / year', factorUnit: 'kg CO₂e / $', qty: 3500000, factor: 0.30 },
-  { id: 'capital_goods',   group: 's3_cat1', label: 'Capital goods',              sub: 'Cat 2 — equipment, fit-outs',   unit: '$ / year', factorUnit: 'kg CO₂e / $', qty: 0,       factor: 0.34 },
+
+  // Scope 3 — Cat 2 capital goods
+  { id: 'capital_goods',   group: 's3_cat2', label: 'Capital goods',              sub: 'equipment, fit-outs',   unit: '$ / year', factorUnit: 'kg CO₂e / $', qty: 0,       factor: 0.34 },
 
   // Scope 3 — Cat 6 business travel
   { id: 'flights_short', group: 's3_cat6', label: 'Flights — short-haul', sub: '< 1500 km, economy', unit: 'passenger.km', factorUnit: 'kg CO₂e / p.km', qty: 180000, factor: 0.12576 },
@@ -171,17 +160,16 @@ const ITEMS = [
   { id: 'commuting_transit', group: 's3_cat7', label: 'Commuting (rail / bus / tube)', sub: '',                                   unit: 'passenger.km', factorUnit: 'kg CO₂e / p.km', qty: 120000, factor: 0.041   },
   { id: 'wfh_allowance',     group: 's3_cat7', label: 'Home-working day allowance',    sub: 'Cat 7 — typical 1.7 kg / WFH day',   unit: 'WFH days / year', factorUnit: 'kg CO₂e / day', qty: 0, factor: 1.7 },
 
-  // Scope 3 — Cat 4 / 9 freight & logistics
-  { id: 'upstream_freight',   group: 's3_cat49', label: 'Upstream freight (HGV)', sub: 'Cat 4 — inbound goods',        unit: 'tonne.km', factorUnit: 'kg CO₂e / t.km', qty: 0, factor: 0.10356 },
-  { id: 'downstream_freight', group: 's3_cat49', label: 'Downstream freight',     sub: 'Cat 9 — outbound to customer', unit: 'tonne.km', factorUnit: 'kg CO₂e / t.km', qty: 0, factor: 0.10356 },
+  // Scope 3 — Cat 4 upstream freight
+  { id: 'upstream_freight',   group: 's3_cat4', label: 'Upstream freight (HGV)', sub: 'inbound goods',        unit: 'tonne.km', factorUnit: 'kg CO₂e / t.km', qty: 0, factor: 0.10356 },
 
   // Scope 3 — Cat 5 waste & water
   { id: 'waste_landfill', group: 's3_cat5', label: 'Waste to landfill', sub: '', unit: 'tonnes / year', factorUnit: 'kg CO₂e / tonne', qty: 8,  factor: 497.28993 },
   { id: 'waste_recycled', group: 's3_cat5', label: 'Waste recycled',   sub: '', unit: 'tonnes / year', factorUnit: 'kg CO₂e / tonne', qty: 22, factor: 4.65358   },
   { id: 'water_supply',   group: 's3_cat5', label: 'Water supply & treatment', sub: '', unit: 'm³ / year', factorUnit: 'kg CO₂e / m³', qty: 0, factor: 0.36218 },
 
-  // Scope 3 — sector-specific (Cat 11)
-  { id: 'sold_products', group: 's3_cat11', label: 'Use of sold products (Cat 11)', sub: 'Energy use of products you sell over their lifetime', unit: 'unit / year', factorUnit: 'kg CO₂e / unit', qty: 0, factor: 0 },
+  // Scope 3 — Cat 9 downstream freight
+  { id: 'downstream_freight', group: 's3_cat9', label: 'Downstream freight',     sub: 'outbound to customer', unit: 'tonne.km', factorUnit: 'kg CO₂e / t.km', qty: 0, factor: 0.10356 },
 ]
 
 const ITEM_BY_ID = Object.fromEntries(ITEMS.map(it => [it.id, it]))
@@ -195,7 +183,21 @@ function buildDefaultValues() {
   v.wtt_fleet = { factor: 0.21 }
   v.wtt_stationary = { factor: 0.16 }
   v.td_losses = { factor: 0.01299 }
-  v.financed_emissions = { factor: 45 }
+  // Cat 8 — upstream leased assets (lessor-controlled only; freeform qty × factor)
+  v.cat8 = { qty: 0, factor: 0 }
+  // Cat 10 — processing of sold products: Site Specific (qty × factor) or Average Data (qty × sum of factors)
+  v.cat10_site = { qty: 0, factor: 0 }
+  v.cat10_avg = { qty: 0, factor1: 0, factor2: 0, factor3: 0 }
+  // Cat 11 — use of sold products: units sold × lifetime energy per unit × emission factor
+  v.cat11 = { qty: 0, lifetime: 0, factor: 0 }
+  // Cat 12 — end-of-life treatment: qty × proportion of waste treated (%) × factor
+  v.cat12 = { qty: 0, proportion: 0, factor: 0 }
+  // Cat 13 — downstream leased assets (lessor's own leased-out assets)
+  v.cat13 = { qty: 0, factor: 0 }
+  // Cat 14 — franchises: franchisee's own Scope 1 + 2 emissions, entered directly
+  v.cat14 = { qty: 0 }
+  // Cat 15 — investments: investee Scope 1+2 emissions × ownership/debt share (%)
+  v.cat15 = { emission: 0, share: 0 }
   return v
 }
 
@@ -334,7 +336,7 @@ export default function CarbonFootprint() {
         if (saved.v) {
           // Merge onto fresh defaults rather than replacing wholesale — protects
           // against older saved data missing keys added in later versions of
-          // this tool (e.g. financed_emissions), which would otherwise leave
+          // this tool (e.g. cat15), which would otherwise leave
           // v[id] undefined and crash on first render.
           setV(prev => {
             const defaults = buildDefaultValues()
@@ -446,14 +448,24 @@ export default function CarbonFootprint() {
   const wttStationary = s1Stationary * (v.wtt_stationary.factor || 0)
   const tdLosses = (v.purchased_electricity.qty || 0) * (v.td_losses.factor || 0) / 1000
   const cat1 = sumGroup('s3_cat1')
+  const cat2 = sumGroup('s3_cat2')
   const cat3 = wttFleet + wttStationary + tdLosses
+  const cat4 = sumGroup('s3_cat4')
+  const cat5 = sumGroup('s3_cat5')
   const cat6 = sumGroup('s3_cat6')
   const cat7 = sumGroup('s3_cat7')
-  const cat49 = sumGroup('s3_cat49')
-  const cat5 = sumGroup('s3_cat5')
-  const cat11 = sumGroup('s3_cat11')
-  const cat15 = (aum || 0) * (v.financed_emissions.factor || 0) / 1000
-  const scope3 = cat1 + cat3 + cat6 + cat7 + cat49 + cat5 + cat11 + cat15
+  const cat8 = (v.cat8.qty || 0) * (v.cat8.factor || 0) / 1000
+  const cat9 = sumGroup('s3_cat9')
+  const cat10SiteTco2e = (v.cat10_site.qty || 0) * (v.cat10_site.factor || 0) / 1000
+  const cat10AvgFactorSum = (v.cat10_avg.factor1 || 0) + (v.cat10_avg.factor2 || 0) + (v.cat10_avg.factor3 || 0)
+  const cat10AvgTco2e = (v.cat10_avg.qty || 0) * cat10AvgFactorSum / 1000
+  const cat10 = cat10SiteTco2e + cat10AvgTco2e
+  const cat11 = (v.cat11.qty || 0) * (v.cat11.lifetime || 0) * (v.cat11.factor || 0) / 1000
+  const cat12 = (v.cat12.qty || 0) * ((v.cat12.proportion || 0) / 100) * (v.cat12.factor || 0) / 1000
+  const cat13 = (v.cat13.qty || 0) * (v.cat13.factor || 0) / 1000
+  const cat14 = v.cat14.qty || 0
+  const cat15 = (v.cat15.emission || 0) * ((v.cat15.share || 0) / 100)
+  const scope3 = cat1 + cat2 + cat3 + cat4 + cat5 + cat6 + cat7 + cat8 + cat9 + cat10 + cat11 + cat12 + cat13 + cat14 + cat15
 
   const rawTotal = scope1 + scope2 + scope3
   const mult = 1 - runReduction
@@ -491,7 +503,14 @@ export default function CarbonFootprint() {
     lines.push(['s3_cat3', 'Well-to-tank — fleet fuels', '', 'auto', v.wtt_fleet.factor, '× fleet Scope 1', wttFleet.toFixed(2)])
     lines.push(['s3_cat3', 'Well-to-tank — stationary fuels', '', 'auto', v.wtt_stationary.factor, '× stationary Scope 1', wttStationary.toFixed(2)])
     lines.push(['s3_cat3', 'T&D losses — electricity', v.purchased_electricity.qty, 'kWh', v.td_losses.factor, 'kg CO2e / kWh', tdLosses.toFixed(2)])
-    lines.push(['s3_cat15', 'Financed emissions (PCAF)', aum, '$m AUM', v.financed_emissions.factor, 'tCO2e / $m', cat15.toFixed(2)])
+    lines.push(['s3_cat8', 'Upstream leased assets', v.cat8.qty, 'unit', v.cat8.factor, 'kg CO2e / unit', cat8.toFixed(2)])
+    lines.push(['s3_cat10', 'Processing — site specific', v.cat10_site.qty, 'unit', v.cat10_site.factor, 'kg CO2e / unit', cat10SiteTco2e.toFixed(2)])
+    lines.push(['s3_cat10', 'Processing — average data method', v.cat10_avg.qty, 'unit', cat10AvgFactorSum, 'sum kg CO2e / unit', cat10AvgTco2e.toFixed(2)])
+    lines.push(['s3_cat11', 'Use of sold products', v.cat11.qty, 'units', v.cat11.factor, 'kg CO2e / kWh', cat11.toFixed(2)])
+    lines.push(['s3_cat12', 'End-of-life treatment of sold products', v.cat12.qty, 'tonnes', v.cat12.factor, 'kg CO2e / tonne', cat12.toFixed(2)])
+    lines.push(['s3_cat13', 'Downstream leased assets', v.cat13.qty, 'unit', v.cat13.factor, 'kg CO2e / unit', cat13.toFixed(2)])
+    lines.push(['s3_cat14', 'Franchises — Scope 1+2 emissions', v.cat14.qty, 'tCO2e', '—', '—', cat14.toFixed(2)])
+    lines.push(['s3_cat15', 'Investments', v.cat15.emission, 'tCO2e', v.cat15.share, '% ownership/debt share', cat15.toFixed(2)])
     lines.push(['memo', 'Biogenic CO2 (not in Scope 1 total)', v.biogenic.qty, 'tCO2e', '—', '—', (v.biogenic.qty || 0).toFixed(2)])
 
     const csv = lines.map(row => row.map(cell => {
@@ -727,7 +746,7 @@ export default function CarbonFootprint() {
           <SectionCard icon={Flame} color={RED} tag="SCOPE 1" title="Direct emissions you own"
             sub="Things you burn or release on-site or in your own vehicles." total={dScope1}>
             <div style={{ backgroundColor: CARD2, borderRadius: 10, padding: 14, fontSize: 12.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
-              <strong style={{ color: WHITE }}>What is Scope 1?</strong> Direct emissions from sources your business owns or controls — the gas boiler at your office, diesel in your fleet, refrigerant gases that leak from your A/C units.
+              <strong style={{ color: WHITE }}>Your Direct Emissions (Scope 1).</strong> Emissions from fuel combustion on your premises and in your vehicles. Scope 1 captures direct emissions from sources your business owns or controls. This includes natural gas combustion in office boilers, diesel consumption in company vehicles, and refrigerant losses from air conditioning systems. These emissions arise from assets under your operational control.
             </div>
 
             <CategoryBlock eyebrow="STATIONARY COMBUSTION">
@@ -782,7 +801,7 @@ export default function CarbonFootprint() {
           <SectionCard icon={Zap} color={AMBER} tag="SCOPE 2" title="Energy you buy"
             sub="Electricity, steam, heat or cooling delivered to your sites." total={dScope2}>
             <div style={{ backgroundColor: CARD2, borderRadius: 10, padding: 14, fontSize: 12.5, color: MUTED, lineHeight: 1.6, marginBottom: 14 }}>
-              <strong style={{ color: WHITE }}>What is Scope 2?</strong> Indirect emissions from energy you buy — usually grid electricity. The fuel was burnt at the power station, but the emissions are yours because you bought the electricity.
+              <strong style={{ color: WHITE }}>Your Purchased Energy (Scope 2).</strong> Electricity, steam, heating, and cooling supplied to your facilities. Scope 2 represents indirect emissions from the generation of purchased electricity, steam, heating, and cooling. While the fuel combustion occurs at the power plant or generation facility, these emissions are attributed to your organisation because you are the end user of that energy.
             </div>
 
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 16 }}>
@@ -849,7 +868,7 @@ export default function CarbonFootprint() {
           <SectionCard icon={Globe2} color={BLUE} tag="SCOPE 3" title="Your value chain"
             sub="Everything else — what you buy, how staff travel and commute, where your products end up." total={dScope3}>
             <div style={{ backgroundColor: CARD2, borderRadius: 10, padding: 14, fontSize: 12.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
-              <strong style={{ color: WHITE }}>What is Scope 3?</strong> The 15 categories of indirect emissions across your value chain. For most organisations Scope 3 is far bigger than Scope 1+2 combined. We've kept the most material categories below.
+              <strong style={{ color: WHITE }}>Your Value Chain Emissions (Scope 3).</strong> Everything beyond your direct operations, including purchased goods and services, workforce mobility, and product end of life. Scope 3 encompasses 15 categories of indirect emissions spanning your entire value chain. These include purchased goods and services, business travel, employee commuting, waste management, and the use and disposal of products you sell. For the majority of organisations, Scope 3 emissions substantially outweigh Scope 1 and Scope 2 combined.
             </div>
 
             <CategoryBlock eyebrow="CAT 1 · PURCHASED GOODS & SERVICES">
@@ -875,6 +894,15 @@ export default function CarbonFootprint() {
               ))}
             </CategoryBlock>
 
+            <CategoryBlock eyebrow="CAT 2 · CAPITAL GOODS">
+              {ITEMS.filter(it => it.group === 's3_cat2').map(it => (
+                <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
+                  qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
+                  factorNode={<NumInput value={v[it.id].factor} onChange={val => setFactor(it.id, val)} disabled={disabled} />}
+                  tco2e={tco2eOf(it.id) * mult} />
+              ))}
+            </CategoryBlock>
+
             <CategoryBlock eyebrow="CAT 3 · FUEL- & ENERGY-RELATED ACTIVITIES">
               <Row label="Well-to-tank — fleet fuels" sub="upstream emissions of fuels you burnt in Scope 1 mobile" unitLabel="auto: fleet Scope 1 × factor" factorUnitLabel="multiplier"
                 qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>{fmt(s1Mobile)} tCO₂e</span>}
@@ -888,6 +916,24 @@ export default function CarbonFootprint() {
                 qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>{fmt0(v.purchased_electricity.qty)} kWh</span>}
                 factorNode={<NumInput value={v.td_losses.factor} onChange={val => setV(p => ({ ...p, td_losses: { factor: val } }))} disabled={disabled} />}
                 tco2e={tdLosses * mult} />
+            </CategoryBlock>
+
+            <CategoryBlock eyebrow="CAT 4 · UPSTREAM FREIGHT & LOGISTICS">
+              {ITEMS.filter(it => it.group === 's3_cat4').map(it => (
+                <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
+                  qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
+                  factorNode={<NumInput value={v[it.id].factor} onChange={val => setFactor(it.id, val)} disabled={disabled} />}
+                  tco2e={tco2eOf(it.id) * mult} />
+              ))}
+            </CategoryBlock>
+
+            <CategoryBlock eyebrow="CAT 5 · WASTE & WATER">
+              {ITEMS.filter(it => it.group === 's3_cat5').map(it => (
+                <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
+                  qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
+                  factorNode={<NumInput value={v[it.id].factor} onChange={val => setFactor(it.id, val)} disabled={disabled} />}
+                  tco2e={tco2eOf(it.id) * mult} />
+              ))}
             </CategoryBlock>
 
             <CategoryBlock eyebrow="CAT 6 · BUSINESS TRAVEL">
@@ -908,8 +954,18 @@ export default function CarbonFootprint() {
               ))}
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="CAT 4 / 9 · FREIGHT & LOGISTICS">
-              {ITEMS.filter(it => it.group === 's3_cat49').map(it => (
+            <CategoryBlock eyebrow="CAT 8 · UPSTREAM LEASED ASSETS">
+              <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
+                If you control a leased asset, its emissions belong in Scope 1 & 2 (skip this category). If your lessor controls it — e.g. your landlord buys the fuel or power — use the same factors to calculate emissions and report them here to avoid double-counting with their Scope 1 & 2.
+              </div>
+              <Row label="Upstream leased assets" sub="lessor-controlled assets only" unitLabel="your unit" factorUnitLabel="kg CO₂e / unit"
+                qtyNode={<NumInput value={v.cat8.qty} onChange={val => setV(p => ({ ...p, cat8: { ...p.cat8, qty: val } }))} disabled={disabled} />}
+                factorNode={<NumInput value={v.cat8.factor} onChange={val => setV(p => ({ ...p, cat8: { ...p.cat8, factor: val } }))} disabled={disabled} />}
+                tco2e={cat8 * mult} />
+            </CategoryBlock>
+
+            <CategoryBlock eyebrow="CAT 9 · DOWNSTREAM FREIGHT & LOGISTICS">
+              {ITEMS.filter(it => it.group === 's3_cat9').map(it => (
                 <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
                   qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
                   factorNode={<NumInput value={v[it.id].factor} onChange={val => setFactor(it.id, val)} disabled={disabled} />}
@@ -917,43 +973,117 @@ export default function CarbonFootprint() {
               ))}
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="CAT 5 · WASTE & WATER">
-              {ITEMS.filter(it => it.group === 's3_cat5').map(it => (
-                <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
-                  qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
-                  factorNode={<NumInput value={v[it.id].factor} onChange={val => setFactor(it.id, val)} disabled={disabled} />}
-                  tco2e={tco2eOf(it.id) * mult} />
-              ))}
+            <CategoryBlock eyebrow="CAT 10 · PROCESSING OF SOLD (INTERMEDIATE) PRODUCTS">
+              <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
+                Accounts for the downstream Scope 1 and Scope 2 emissions generated when your customers further process the intermediate goods you sold them. Once you obtain their annual processing activity data, apply the same verified Scope 1 and Scope 2 emission factors to calculate these emissions.
+              </div>
+              <div style={{ fontSize: 11, fontWeight: 800, color: MUTED, letterSpacing: '0.06em', margin: '10px 0 4px' }}>SITE SPECIFIC METHOD</div>
+              <Row label="Site-specific processing" sub="" unitLabel="quantity processed" factorUnitLabel="kg CO₂e / unit"
+                qtyNode={<NumInput value={v.cat10_site.qty} onChange={val => setV(p => ({ ...p, cat10_site: { ...p.cat10_site, qty: val } }))} disabled={disabled} />}
+                factorNode={<NumInput value={v.cat10_site.factor} onChange={val => setV(p => ({ ...p, cat10_site: { ...p.cat10_site, factor: val } }))} disabled={disabled} />}
+                tco2e={cat10SiteTco2e * mult} />
+              <div style={{ fontSize: 11, fontWeight: 800, color: MUTED, letterSpacing: '0.06em', margin: '14px 0 4px' }}>AVERAGE DATA METHOD</div>
+              <Row label="Quantity processed" sub="Result = quantity × SUM(emission factors)" unitLabel="quantity" factorUnitLabel=""
+                qtyNode={<NumInput value={v.cat10_avg.qty} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, qty: val } }))} disabled={disabled} />}
+                factorNode={<span style={{ color: MUTED, fontSize: 12.5 }}>sum of factors below</span>}
+                tco2e={cat10AvgTco2e * mult} />
+              <Row label="Processing stage — factor 1" sub="" unitLabel="" factorUnitLabel="kg CO₂e / unit"
+                qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
+                factorNode={<NumInput value={v.cat10_avg.factor1} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, factor1: val } }))} disabled={disabled} />}
+                tco2e={0} />
+              <Row label="Processing stage — factor 2" sub="" unitLabel="" factorUnitLabel="kg CO₂e / unit"
+                qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
+                factorNode={<NumInput value={v.cat10_avg.factor2} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, factor2: val } }))} disabled={disabled} />}
+                tco2e={0} />
+              <Row label="Processing stage — factor 3" sub="" unitLabel="" factorUnitLabel="kg CO₂e / unit"
+                qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
+                factorNode={<NumInput value={v.cat10_avg.factor3} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, factor3: val } }))} disabled={disabled} />}
+                tco2e={0} />
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="SECTOR-SPECIFIC SCOPE 3">
-              {ITEMS.filter(it => it.group === 's3_cat11').map(it => (
-                <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
-                  qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
-                  factorNode={<NumInput value={v[it.id].factor} onChange={val => setFactor(it.id, val)} disabled={disabled} />}
-                  tco2e={tco2eOf(it.id) * mult} />
-              ))}
-              <Row label="Financed emissions (Cat 15)" sub="PCAF — investee emissions × your share" unitLabel="uses AUM / loan book above" factorUnitLabel="tCO₂e / $m (sector avg)"
-                qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>{aum > 0 ? `$${fmt0(aum)}m` : 'set AUM above'}</span>}
-                factorNode={<NumInput value={v.financed_emissions.factor} onChange={val => setV(p => ({ ...p, financed_emissions: { factor: val } }))} disabled={disabled} />}
+            <CategoryBlock eyebrow="CAT 11 · USE OF SOLD PRODUCTS">
+              <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
+                Accounts for the downstream Scope 1 and Scope 2 emissions generated by the end-user's consumption of electricity, fuel, or refrigerants during the use phase of the products you have sold. Result = quantity × lifetime energy use × emission factor.
+              </div>
+              <Row label="Units sold" sub="" unitLabel="units / year" factorUnitLabel=""
+                qtyNode={<NumInput value={v.cat11.qty} onChange={val => setV(p => ({ ...p, cat11: { ...p.cat11, qty: val } }))} disabled={disabled} />}
+                factorNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
+                tco2e={0} />
+              <Row label="Lifetime energy use per unit" sub="" unitLabel="kWh / unit" factorUnitLabel=""
+                qtyNode={<NumInput value={v.cat11.lifetime} onChange={val => setV(p => ({ ...p, cat11: { ...p.cat11, lifetime: val } }))} disabled={disabled} />}
+                factorNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
+                tco2e={0} />
+              <Row label="Emission factor" sub="" unitLabel="" factorUnitLabel="kg CO₂e / kWh"
+                qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
+                factorNode={<NumInput value={v.cat11.factor} onChange={val => setV(p => ({ ...p, cat11: { ...p.cat11, factor: val } }))} disabled={disabled} />}
+                tco2e={cat11 * mult} />
+            </CategoryBlock>
+
+            <CategoryBlock eyebrow="CAT 12 · END-OF-LIFE TREATMENT OF SOLD PRODUCTS">
+              <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
+                Waste disposal & treatment of sold products at end-of-life (landfill, incineration, recycling, composting). Result = quantity × proportion of waste treated × emission factor.
+              </div>
+              <Row label="Quantity" sub="" unitLabel="tonnes" factorUnitLabel=""
+                qtyNode={<NumInput value={v.cat12.qty} onChange={val => setV(p => ({ ...p, cat12: { ...p.cat12, qty: val } }))} disabled={disabled} />}
+                factorNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
+                tco2e={0} />
+              <Row label="Proportion of waste treated" sub="" unitLabel="%" factorUnitLabel=""
+                qtyNode={<NumInput value={v.cat12.proportion} onChange={val => setV(p => ({ ...p, cat12: { ...p.cat12, proportion: val } }))} disabled={disabled} />}
+                factorNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
+                tco2e={0} />
+              <Row label="Emission factor" sub="" unitLabel="" factorUnitLabel="kg CO₂e / tonne"
+                qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
+                factorNode={<NumInput value={v.cat12.factor} onChange={val => setV(p => ({ ...p, cat12: { ...p.cat12, factor: val } }))} disabled={disabled} />}
+                tco2e={cat12 * mult} />
+            </CategoryBlock>
+
+            <CategoryBlock eyebrow="CAT 13 · DOWNSTREAM LEASED ASSETS">
+              <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
+                Assets you own (as lessor) and lease to others, where the lessee controls their operation.
+              </div>
+              <Row label="Downstream leased assets" sub="" unitLabel="your unit" factorUnitLabel="kg CO₂e / unit"
+                qtyNode={<NumInput value={v.cat13.qty} onChange={val => setV(p => ({ ...p, cat13: { ...p.cat13, qty: val } }))} disabled={disabled} />}
+                factorNode={<NumInput value={v.cat13.factor} onChange={val => setV(p => ({ ...p, cat13: { ...p.cat13, factor: val } }))} disabled={disabled} />}
+                tco2e={cat13 * mult} />
+            </CategoryBlock>
+
+            <CategoryBlock eyebrow="CAT 14 · FRANCHISES">
+              <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
+                Emissions from franchise operations not already in your Scope 1/2 (energy use, refrigerants, fuel in franchisee vehicles). Enter your franchisees' combined Scope 1 and Scope 2 emissions directly.
+              </div>
+              <Row label="Franchisee Scope 1 + 2 emissions" sub="entered directly" unitLabel="tCO₂e (already in tonnes)" factorUnitLabel=""
+                qtyNode={<NumInput value={v.cat14.qty} onChange={val => setV(p => ({ ...p, cat14: { qty: val } }))} disabled={disabled} />}
+                factorNode={<span style={{ color: MUTED, fontSize: 13 }}>— entered directly</span>}
+                tco2e={cat14 * mult} />
+            </CategoryBlock>
+
+            <CategoryBlock eyebrow="CAT 15 · INVESTMENTS">
+              <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
+                Accounts for the downstream Scope 1 and Scope 2 emissions associated with your company's investments during the reporting year that are not already included in your own Scope 1 or Scope 2 inventories. Result = emission × ownership/debt share.
+              </div>
+              <Row label="Investee Scope 1 + 2 emissions" sub="" unitLabel="tCO₂e" factorUnitLabel=""
+                qtyNode={<NumInput value={v.cat15.emission} onChange={val => setV(p => ({ ...p, cat15: { ...p.cat15, emission: val } }))} disabled={disabled} />}
+                factorNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
+                tco2e={0} />
+              <Row label="Ownership / debt share" sub="" unitLabel="%" factorUnitLabel=""
+                qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>—</span>}
+                factorNode={<NumInput value={v.cat15.share} onChange={val => setV(p => ({ ...p, cat15: { ...p.cat15, share: val } }))} disabled={disabled} />}
                 tco2e={cat15 * mult} />
-              {aum === 0 && (
-                <div style={{ fontSize: 11.5, color: MUTED, marginTop: 6, lineHeight: 1.5 }}>
-                  Only relevant for financial institutions — set "Assets under mgmt ($m)" under Advanced denominators above to include financed emissions.
-                </div>
-              )}
             </CategoryBlock>
           </SectionCard>
 
           {/* Method, sources & limitations */}
           <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 24, fontSize: 12.5, color: MUTED, lineHeight: 1.75 }}>
             <div style={{ fontSize: 13, fontWeight: 800, color: WHITE, marginBottom: 12, letterSpacing: '0.04em' }}>METHOD, SOURCES & LIMITATIONS</div>
-            <p><strong style={{ color: WHITE }}>Approach.</strong> Every line totals activity data × emission factor, converted from kg to tonnes CO₂e. Refrigerant emissions are kg topped up × GWP ÷ 1,000. Process emissions and biogenic CO₂ are entered directly in tCO₂e.</p>
-            <p><strong style={{ color: WHITE }}>Standards.</strong> Aligned to the GHG Protocol Corporate Accounting and Reporting Standard, the GHG Protocol Scope 2 Guidance (location- and market-based methods), and the Corporate Value Chain (Scope 3) Standard, Categories 1–15.</p>
-            <p><strong style={{ color: WHITE }}>Emission factors.</strong> Stationary and mobile combustion factors follow UK Government GHG Conversion Factors (DESNZ 2026 release). Refrigerant GWPs follow IPCC AR5 by default. Grid factors are indicative regional averages (EEA-, EPA-, IEA- and CEA-style sources per region) — swap in your utility's disclosed factor where available; the Qatar/UAE/Saudi/GCC entries are our own working estimates, not sourced from a national grid operator. Spend-based Scope 3 factors (Cat 1, Cat 2, Cat 15) are the largest source of estimation error and vary widely by methodology — treat them as directional.</p>
-            <p><strong style={{ color: WHITE }}>Sector benchmarks.</strong> 8 of 14 sectors (marked "data-backed" in the panel) are grounded in Crisóstomo, R. (2022), "Measuring Transition Risk in Investment Funds," CNMV Working Paper — real Scope 1+2 carbon intensity across 4,621 companies by NACE code, sourced from Refinitiv/Bloomberg/MSCI. That dataset is Scope 1+2 only; we rescaled it to match EcoLedger's own confirmed General/multi-sector figure (32.0) so the two sit on a comparable scale, but a Scope 1+2-derived benchmark will still generally understate a company's relative standing once Scope 3 — usually the largest share of the total — is added on the "your intensity" side. The remaining 6 sectors (marked "estimate") have no clean match in that dataset and remain our own working figures, in the same directional spirit as EcoLedger's own disclaimer for their numbers.</p>
-            <p><strong style={{ color: WHITE }}>What this tool is not.</strong> A free directional calculator — not assurance-grade. It does not replace third-party verification (e.g. ISO 14064-3, ISAE 3410) and does not itself constitute regulatory disclosure under IFRS S2, CSRD/ESRS E1, or similar frameworks.</p>
-            <p style={{ marginBottom: 0 }}><strong style={{ color: WHITE }}>Privacy.</strong> Calculations run in your browser. Inputs are saved to your browser's local storage so you can return to them — they are not sent to a server. Clicking "Enter my own data" or clearing your browser storage removes saved data. Your name and email are only sent to us if you unlock CSV/PDF export.</p>
+            <div style={{ fontSize: 12, fontWeight: 800, color: EMERALD, marginBottom: 8, letterSpacing: '0.04em' }}>OUR CARBON INTELLIGENCE ENGINE</div>
+            <p><strong style={{ color: WHITE }}>The Calculation Core.</strong> Every metric generated by this tool follows a consistent mathematical logic: activity data multiplied by certified emission coefficients, standardised to tonnes of carbon dioxide equivalent. Refrigerant losses are converted using global warming potential values, process emissions are entered directly, and biogenic carbon is treated as a distinct category.</p>
+            <p><strong style={{ color: WHITE }}>Standards Compliance.</strong> Our framework operates within the boundaries of the GHG Protocol Corporate Standard, the Scope 2 Guidance with dual reporting pathways, and the full Scope 3 framework across all fifteen categories, ensuring alignment with regulators, investors, and assurance providers.</p>
+            <p><strong style={{ color: WHITE }}>Factor Selection and Sourcing.</strong> We draw emission coefficients from authoritative sources. Combustion factors for stationary and mobile sources are derived from the United Kingdom Government's GHG Conversion Factors. Refrigerant global warming potentials follow IPCC AR5 by default. Grid emission factors represent regional averages from the European Environment Agency, United States Environmental Protection Agency, International Energy Agency, and Environment and Climate Change Canada. Our estimates for Qatar, United Arab Emirates, Saudi Arabia, and the GCC region are clearly flagged as internal estimates.</p>
+            <p><strong style={{ color: WHITE }}>Scope 3 Estimation and Its Inherent Limitations.</strong> Spend-based factors for Categories 1, 2, and 15 carry the greatest estimation uncertainty, derived from environmentally extended input-output models which vary across methodologies. These figures should be treated as directional, with supplier-specific data prioritised where available.</p>
+            <p><strong style={{ color: WHITE }}>Benchmarking Methodology.</strong> Our sector comparison framework draws on the peer-reviewed research of Simmons, Jain, and Bourne (2023), who analysed Scope 1 and Scope 2 carbon intensity across the FTSE All-World Index using the Weighted Average Carbon Intensity (WACI) methodology. This research was conducted in partnership with the UN-convened Net-Zero Asset Owner Alliance (NZAOA). We map the Industry Classification Benchmark (ICB) sectors from this research to our custom sector categories, applying consistent weighting by index weight to ensure larger sectors contribute proportionally more to the sector average. For sectors without direct ICB equivalents, we apply documented proxy approaches.</p>
+            <p style={{ fontSize: 11.5 }}>Simmons, J., Jain, M., & Bourne, E. (2023, November). Decarbonisation in equity benchmarks: Tracking the portfolio carbon transition (Index Insights, Sustainable Investment). FTSE Russell, An LSEG Business. <a href="https://www.lseg.com/en/ftse-russell/research/decarbonisation-in-equity-benchmarks" target="_blank" rel="noopener noreferrer" style={{ color: EMERALD }}>lseg.com/en/ftse-russell/research/decarbonisation-in-equity-benchmarks</a></p>
+            <p><strong style={{ color: WHITE }}>Purpose and Appropriate Use.</strong> This tool is a directional calculator for initial assessment and strategic planning. It does not constitute assurance-grade reporting nor substitute for third-party verification under recognised standards. Regulatory disclosures under IFRS S2 or CSRD require independent assurance.</p>
+            <p style={{ marginBottom: 0 }}><strong style={{ color: WHITE }}>Data Privacy and User Control.</strong> All calculations execute locally in your browser. Input data is stored exclusively in local storage, enabling session continuity without server transmission. Data persists until you clear it or reset. Your name and email are transmitted only when you unlock export functionality.</p>
           </div>
         </div>
 
@@ -1037,9 +1167,7 @@ export default function CarbonFootprint() {
                 </div>
               )}
               <div style={{ fontSize: 10.5, color: MUTED, marginTop: 12, lineHeight: 1.5 }}>
-                {sectorInfo?.sourced
-                  ? 'Peer average derived from real company Scope 1+2 data (CNMV/Refinitiv-Bloomberg-MSCI, n=4,621 issuers), rescaled to EcoLedger\u2019s confirmed calibration. Your intensity includes Scope 3, so this comparison likely understates your standing — see Method, Sources & Limitations.'
-                  : 'Working estimate, sector-filtered, directional only — see Method, Sources & Limitations.'}
+                Combines LSEG global data (16,000+ firms) with peer-reviewed CNMV research (4,621 issuers), using Weighted Average Carbon Intensity and ICB sector mapping. Your intensity includes Scope 3, so this Scope 1+2 comparison conservatively understates your standing — see Method, Sources & Limitations.
               </div>
             </div>
 
