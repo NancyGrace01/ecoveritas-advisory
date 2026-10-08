@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ExternalLink, ArrowRight, BarChart2, FileText, Leaf, TrendingUp, Shield, Award, Target, CheckSquare } from 'lucide-react'
+import api from '../utils/api'
 
 const EMERALD = '#2ECC71'
 const TEAL = '#0FA3B1'
@@ -203,6 +205,15 @@ const CANVASES = [
   { name: '25+ More', color: MUTED },
 ]
 
+// Maps EcoGap tool card keys to the API slug accepted by the launch-url endpoint.
+const ECOGAP_SLUG_MAP = {
+  'qnv2030':             'qnv2030',
+  'eia':                 'eia',
+  'corporate-governance': 'corporate_governance',
+  'qse-esg':             'qse',
+  'esms':                'esms',
+}
+
 function ToolCard({ tool }) {
   return (
     <Link to={tool.path}
@@ -247,6 +258,68 @@ function ToolCard({ tool }) {
   )
 }
 
+/**
+ * EcoGapToolCard — identical visually to ToolCard, but renders a button
+ * instead of a Link so clicking calls the launch-url API endpoint.
+ */
+function EcoGapToolCard({ tool, isLoading, onLaunch }) {
+  return (
+    <div
+      className="group rounded-2xl border overflow-hidden flex flex-col transition-all duration-200"
+      style={{ backgroundColor: CARD, borderColor: BORDER, cursor: 'pointer' }}
+      onMouseEnter={e => { e.currentTarget.style.borderColor = tool.color; e.currentTarget.style.transform = 'translateY(-2px)' }}
+      onMouseLeave={e => { e.currentTarget.style.borderColor = BORDER; e.currentTarget.style.transform = 'translateY(0)' }}>
+      {/* Illustration */}
+      <div className="h-28 p-4 flex items-center justify-center relative overflow-hidden"
+        style={{ backgroundColor: tool.color + '08' }}>
+        <div className="w-full h-full max-w-[120px]">
+          <ToolIllustration type={tool.illustration} />
+        </div>
+        <div className="absolute top-3 right-3 flex gap-1.5">
+          {tool.isNew && (
+            <span className="text-xs font-black px-2 py-0.5 rounded-full"
+              style={{ backgroundColor: '#F59E0B20', color: '#F59E0B' }}>NEW</span>
+          )}
+          <span className="text-xs font-semibold px-2 py-0.5 rounded-full"
+            style={{ backgroundColor: tool.color + '20', color: tool.color }}>{tool.badge}</span>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="p-4 flex flex-col flex-1">
+        <h3 className="font-bold text-white text-sm mb-1.5 group-hover:text-opacity-90">{tool.name}</h3>
+        <p className="text-xs leading-relaxed mb-3 flex-1" style={{ color: MUTED }}>{tool.desc}</p>
+        <div className="flex flex-wrap gap-1 mb-3">
+          {tool.tags.map(tag => (
+            <span key={tag} className="text-xs px-2 py-0.5 rounded-full"
+              style={{ backgroundColor: tool.color + '12', color: tool.color }}>{tag}</span>
+          ))}
+        </div>
+        <div className="flex items-center justify-between">
+          <span className="text-xs" style={{ color: MUTED }}>~{tool.time}</span>
+          <button
+            onClick={() => onLaunch(tool.key)}
+            disabled={isLoading}
+            style={{
+              background: 'none',
+              border: 'none',
+              padding: 0,
+              cursor: isLoading ? 'not-allowed' : 'pointer',
+              opacity: isLoading ? 0.6 : 1,
+            }}
+            className="text-xs font-semibold flex items-center gap-1"
+          >
+            <span style={{ color: tool.color }}>
+              {isLoading ? 'Loading…' : 'Start free'}
+            </span>
+            {!isLoading && <ArrowRight style={{ width: 11, height: 11, color: tool.color }} />}
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function SectionHeader({ title, subtitle, platform, platformUrl, color }) {
   return (
     <div className="flex items-start justify-between mb-5">
@@ -264,6 +337,20 @@ function SectionHeader({ title, subtitle, platform, platformUrl, color }) {
 }
 
 export default function ToolsPage() {
+  const [loadingKey, setLoadingKey] = useState(null)
+
+  async function handleEcoGapLaunch(toolSlug) {
+    setLoadingKey(toolSlug)
+    try {
+      const res = await api.get(`/tools/launch-url/?tool=${toolSlug}`)
+      window.location.href = res.data.url
+    } catch {
+      window.location.href = 'https://eco-gap-analyzer.onrender.com/'
+    } finally {
+      setLoadingKey(null)
+    }
+  }
+
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="mb-10">
@@ -296,11 +383,18 @@ export default function ToolsPage() {
           title="EcoGap Analyzer Tools"
           subtitle="Qatar-specific assessments for QNV 2030, QSE compliance, EIA, corporate governance, and ESMS — results redirect to EcoGap."
           platform="EcoGap Analyzer"
-          platformUrl="#"
+          platformUrl="https://eco-gap-analyzer.onrender.com/"
           color={TEAL}
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {ECOGAP_TOOLS.map(tool => <ToolCard key={tool.key} tool={tool} />)}
+          {ECOGAP_TOOLS.map(tool => (
+            <EcoGapToolCard
+              key={tool.key}
+              tool={tool}
+              isLoading={loadingKey === ECOGAP_SLUG_MAP[tool.key]}
+              onLaunch={(key) => handleEcoGapLaunch(ECOGAP_SLUG_MAP[key])}
+            />
+          ))}
         </div>
       </div>
 

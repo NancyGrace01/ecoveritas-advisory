@@ -59,6 +59,7 @@ export default function QSEAlignment() {
       platform="EcoGap Analyzer"
       accentColor="#0FA3B1"
       logoIcon={BarChart2}
+      toolSlug="qse"
     />
   )
 }

@@ -68,6 +68,7 @@ export default function ESMSTool() {
       platform="EcoGap Analyzer"
       accentColor="#0FA3B1"
       logoIcon={Shield}
+      toolSlug="esms"
     />
   )
 }

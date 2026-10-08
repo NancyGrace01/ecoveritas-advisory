@@ -55,6 +55,7 @@ export default function EIATool() {
       platform="EcoGap Analyzer"
       accentColor="#0FA3B1"
       logoIcon={Shield}
+      toolSlug="eia"
     />
   )
 }

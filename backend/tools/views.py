@@ -5,6 +5,7 @@ from rest_framework import status
 from .models import ToolResult, CanvasResult
 from .serializers import ToolResultSerializer, CanvasResultSerializer
 from . import scoring
+from .ecogap import generate_ecogap_launch_url
 
 FREE_TOOLS = ['esg_readiness', 'ifrs_readiness', 'qnv2030', 'carbon_footprint', 'eia']
 FREE_CANVASES = ['startup_canvas', 'lean_canvas', 'business_model_canvas', 'value_proposition', 'tows_matrix',
@@ -190,3 +191,48 @@ class UserDashboardView(APIView):
                 'total_canvases_saved': CanvasResult.objects.filter(user=request.user).count(),
             }
         })
+
+
+# Maps frontend tool slugs to the EcoGap tool type accepted by the deep-link endpoint.
+# All current tools use 'upload' — EcoGap's AI engine handles all frameworks via PDF upload.
+TOOL_SLUG_MAP = {
+    'qnv2030':             'upload',
+    'eia':                 'upload',
+    'corporate_governance': 'upload',
+    'qse':                 'upload',
+    'esms':                'upload',
+}
+
+
+class EcoGapLaunchUrlView(APIView):
+    """
+    Returns a fresh signed EcoGap deep-link URL for the requesting user.
+
+    GET /api/tools/launch-url/?tool=<slug>
+
+    Query params:
+        tool — one of: qnv2030, eia, corporate_governance, qse, esms (defaults to 'upload')
+
+    Response:
+        200 { "url": "https://eco-gap-analyzer.onrender.com/launch/?token=...&source=ecoveritas" }
+        500 { "error": "Integration not configured." }  — when PARTNER_LAUNCH_SECRET is missing
+    """
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        tool_slug = request.query_params.get('tool', 'upload')
+        tool_type = TOOL_SLUG_MAP.get(tool_slug, 'upload')
+
+        if request.user.is_authenticated:
+            email = request.user.email
+            company = request.user.organisation if request.user.organisation else ''
+        else:
+            email = ''
+            company = ''
+
+        try:
+            launch_url = generate_ecogap_launch_url(email, company, tool_type)
+        except ValueError:
+            return Response({'error': 'Integration not configured.'}, status=500)
+
+        return Response({'url': launch_url})

@@ -55,6 +55,7 @@ export default function QNV2030Tool() {
       platform="EcoGap Analyzer"
       accentColor="#0FA3B1"
       logoIcon={Globe}
+      toolSlug="qnv2030"
     />
   )
 }

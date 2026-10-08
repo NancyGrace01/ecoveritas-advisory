@@ -69,6 +69,7 @@ export default function CorporateGovernance() {
       platform="EcoGap Analyzer"
       accentColor="#0FA3B1"
       logoIcon={Shield}
+      toolSlug="corporate_governance"
     />
   )
 }
