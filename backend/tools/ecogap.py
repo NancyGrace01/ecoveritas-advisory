@@ -23,7 +23,7 @@ def generate_ecogap_launch_url(user_email: str, company_name: str, tool: str = '
 
     Returns:
         Full signed launch URL:
-        https://eco-gap-analyzer.onrender.com/launch/?token=<token>&source=ecoveritas
+        https://eco-gap-analyzer-eo0e.onrender.com/launch/?token=<token>&source=ecoveritas
 
     Raises:
         ValueError: If PARTNER_LAUNCH_SECRET is not configured in settings.
@@ -56,4 +56,4 @@ def generate_ecogap_launch_url(user_email: str, company_name: str, tool: str = '
     sig_b64 = _b64url(sig)
 
     token = f'{header_b64}.{payload_b64}.{sig_b64}'
-    return f'https://eco-gap-analyzer.onrender.com/launch/?token={token}&source=ecoveritas'
+    return f'https://eco-gap-analyzer-eo0e.onrender.com/launch/?token={token}&source=ecoveritas'

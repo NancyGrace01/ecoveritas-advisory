@@ -50,7 +50,7 @@ export default function EIATool() {
       toolName="Environmental Impact Assessment Score"
       description="Evaluate the quality and comprehensiveness of your EIA process across governance, stakeholder consultation, environmental mitigation, and biodiversity. Results update in real-time."
       sections={SECTIONS}
-      ctaUrl="https://eco-gap-analyzer.onrender.com/"
+      ctaUrl="https://eco-gap-analyzer-eo0e.onrender.com/"
       ctaLabel="Explore on EcoGap Analyzer"
       platform="EcoGap Analyzer"
       accentColor="#0FA3B1"

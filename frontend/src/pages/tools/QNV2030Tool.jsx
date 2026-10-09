@@ -50,7 +50,7 @@ export default function QNV2030Tool() {
       toolName="QNV 2030 Alignment Score"
       description="Measure your organisation's alignment with Qatar National Vision 2030 across Human, Social, Economic, and Environmental Development pillars. Results update in real-time."
       sections={SECTIONS}
-      ctaUrl="https://eco-gap-analyzer.onrender.com/"
+      ctaUrl="https://eco-gap-analyzer-eo0e.onrender.com/"
       ctaLabel="Explore on EcoGap Analyzer"
       platform="EcoGap Analyzer"
       accentColor="#0FA3B1"

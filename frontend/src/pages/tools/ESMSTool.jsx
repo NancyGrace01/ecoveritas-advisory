@@ -63,7 +63,7 @@ export default function ESMSTool() {
       toolName="ESMS Self Assessment"
       description="Assess the maturity of your Environmental and Social Management System (ESMS) across policy commitment, risk assessment, management programmes, monitoring, and stakeholder engagement — aligned to IFC Performance Standards and Qatar regulatory expectations."
       sections={SECTIONS}
-      ctaUrl="https://eco-gap-analyzer.onrender.com/"
+      ctaUrl="https://eco-gap-analyzer-eo0e.onrender.com/"
       ctaLabel="Explore on EcoGap Analyzer"
       platform="EcoGap Analyzer"
       accentColor="#0FA3B1"

@@ -9,7 +9,7 @@ from django.test import TestCase, override_settings
 from .ecogap import generate_ecogap_launch_url
 
 SECRET = 'test-secret-key-for-ecogap-integration'
-ECOGAP_BASE = 'https://eco-gap-analyzer.onrender.com/launch/'
+ECOGAP_BASE = 'https://eco-gap-analyzer-eo0e.onrender.com/launch/'
 
 
 def _b64url_decode(s: str) -> bytes:

@@ -58,7 +58,7 @@ const PLATFORMS = [
   },
   {
     name: 'EcoGap Analyzer',
-    url: 'https://eco-gap-analyzer.onrender.com/',
+    url: 'https://eco-gap-analyzer-eo0e.onrender.com/',
     color: '#0FA3B1',
     desc: 'AI-powered gap analysis for sustainability compliance — analyses reports under GRI and IFRS S1/S2 taxonomies, XBRL reporting, document comparison, QNV 2030 alignment, EIA scoring, ESMS assessments, and corporate governance indexing for Qatar organisations.',
     features: ['GRI & IFRS S1/S2 Analysis', 'XBRL Reporting', 'Document Comparison', 'QNV 2030 & QSE ESG Assessment'],

@@ -214,7 +214,7 @@ class EcoGapLaunchUrlView(APIView):
         tool — one of: qnv2030, eia, corporate_governance, qse, esms (defaults to 'upload')
 
     Response:
-        200 { "url": "https://eco-gap-analyzer.onrender.com/launch/?token=...&source=ecoveritas" }
+        200 { "url": "https://eco-gap-analyzer-eo0e.onrender.com/launch/?token=...&source=ecoveritas" }
         500 { "error": "Integration not configured." }  — when PARTNER_LAUNCH_SECRET is missing
     """
     permission_classes = [AllowAny]

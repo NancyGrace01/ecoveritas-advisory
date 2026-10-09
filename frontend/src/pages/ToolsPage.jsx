@@ -345,7 +345,7 @@ export default function ToolsPage() {
       const res = await api.get(`/tools/launch-url/?tool=${toolSlug}`)
       window.location.href = res.data.url
     } catch {
-      window.location.href = 'https://eco-gap-analyzer.onrender.com/'
+      window.location.href = 'https://eco-gap-analyzer-eo0e.onrender.com/'
     } finally {
       setLoadingKey(null)
     }
@@ -383,7 +383,7 @@ export default function ToolsPage() {
           title="EcoGap Analyzer Tools"
           subtitle="Qatar-specific assessments for QNV 2030, QSE compliance, EIA, corporate governance, and ESMS — results redirect to EcoGap."
           platform="EcoGap Analyzer"
-          platformUrl="https://eco-gap-analyzer.onrender.com/"
+          platformUrl="https://eco-gap-analyzer-eo0e.onrender.com/"
           color={TEAL}
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
