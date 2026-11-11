@@ -1,10 +1,10 @@
 /**
  * ESGReadiness.jsx — Ecoveritas Advisory
- * ESGPulse-style layout: left questions, right live score panel
- * Place in: src/pages/tools/ESGReadiness.jsx
+ * Landing page → interactive ESG Readiness Score tool.
+ * Landing page shows first; CTA button reveals the tool.
  */
 import { useState } from 'react'
-import { ExternalLink, Leaf, Users, Shield, RefreshCw, X, Check } from 'lucide-react'
+import { ExternalLink, Leaf, Users, Shield, RefreshCw, X, Check, ChevronRight, CheckCircle, BarChart3, TrendingUp, Building2, Briefcase, Globe, Award, ArrowRight } from 'lucide-react'
 
 const EMERALD = '#2ECC71'
 const BG      = '#0A0A0F'
@@ -85,7 +85,295 @@ function getMaturity(score) {
   return              { label: 'Laggard',    color: '#EF4444',  desc: 'Significant improvements needed across all ESG areas.' }
 }
 
+/* ─────────────────────────────────────────────
+ * ESG Readiness Landing Page
+ * ───────────────────────────────────────────── */
+
+const ESG_ACCENT = EMERALD
+const ESG_PURPLE = '#8B5CF6'
+const ESG_BLUE   = '#3B82F6'
+
+const ESG_PILLARS = [
+  {
+    key: 'environmental', label: 'Environmental Readiness', icon: Leaf, color: ESG_ACCENT,
+    desc: 'Capability to manage environmental risks, climate impacts, resource efficiency, emissions, biodiversity, and circularity.',
+    bullets: [
+      'GHG emissions measurement and reduction targets',
+      'Energy efficiency and renewable energy transition',
+      'Water and waste management programmes',
+      'Biodiversity and circular economy practices',
+    ],
+  },
+  {
+    key: 'social', label: 'Social Readiness', icon: Users, color: ESG_BLUE,
+    desc: 'Workforce management, human capital development, health & safety, diversity, community engagement, and human rights.',
+    bullets: [
+      'Human rights policy and supply chain due diligence',
+      'Workforce diversity metrics and inclusion programmes',
+      'Employee wellbeing and health & safety systems',
+      'Stakeholder engagement and community impact',
+    ],
+  },
+  {
+    key: 'governance', label: 'Governance Readiness', icon: Shield, color: ESG_PURPLE,
+    desc: 'Governance structures, board oversight, ethics, risk management, compliance, transparency, and strategic leadership.',
+    bullets: [
+      'Board-level ESG committee and oversight',
+      'Anti-corruption and ethics policy frameworks',
+      'ESG risk disclosure and assurance readiness',
+      'Alignment with GRI, IFRS S1/S2, or TCFD',
+    ],
+  },
+  {
+    key: 'strategic', label: 'Strategic Integration', icon: TrendingUp, color: '#F59E0B',
+    desc: 'ESG integration into corporate strategy, investment decisions, innovation, operational planning, and long-term value creation.',
+    bullets: [
+      'ESG embedded in corporate strategy and KPIs',
+      'ESG-linked financing and investor readiness',
+      'Innovation and competitive resilience through ESG',
+      'Long-term sustainable value creation framework',
+    ],
+  },
+  {
+    key: 'reporting', label: 'Reporting & Disclosure', icon: BarChart3, color: '#10B981',
+    desc: 'ESG data management, KPI systems, reporting capability, disclosure frameworks, assurance readiness, and reporting quality.',
+    bullets: [
+      'ESG data collection and management systems',
+      'Sustainability reporting aligned to GRI, IFRS S1/S2',
+      'ESG KPIs with consistent measurement methodology',
+      'Third-party assurance and verification readiness',
+    ],
+  },
+]
+
+const ESG_MATURITY = [
+  { range: '0–19%',  level: 'Critical Exposure',           color: '#EF4444', meaning: 'Very high operational, regulatory, financial, and reputational vulnerability' },
+  { range: '20–34%', level: 'Reactive Compliance',         color: '#F97316', meaning: 'Organization responds to pressure rather than managing ESG strategically' },
+  { range: '35–49%', level: 'Emerging Readiness',          color: '#F59E0B', meaning: 'Moderate risk exposure and limited long-term resilience' },
+  { range: '50–64%', level: 'Operational ESG Integration', color: '#84CC16', meaning: 'Organization demonstrates structured ESG capability' },
+  { range: '65–79%', level: 'Strategic ESG Maturity',      color: '#22C55E', meaning: 'Strong investor, stakeholder, and regulatory readiness' },
+  { range: '80–89%', level: 'Advanced ESG Leadership',     color: '#10B981', meaning: 'Highly resilient, future-ready, and competitively positioned' },
+  { range: '90–100%',level: 'Transformational Excellence', color: '#06B6D4', meaning: 'Industry-leading ESG intelligence and long-term value creation' },
+]
+
+const ESG_BENEFITS = [
+  'Access capital and sustainable finance',
+  'Strengthen investor confidence',
+  'Improve regulatory compliance',
+  'Reduce operational and reputational risks',
+  'Enhance stakeholder trust',
+  'Drive innovation and competitiveness',
+  'Improve resilience and adaptability',
+  'Create long-term enterprise value',
+]
+
+const ESG_AUDIENCE = [
+  { icon: Building2,  label: 'Corporations & SMEs',         desc: 'Benchmark ESG maturity and identify gaps before investor or regulatory scrutiny.' },
+  { icon: Briefcase,  label: 'Financial Institutions',      desc: 'Assess ESG readiness for sustainable finance eligibility and ESG-linked lending.' },
+  { icon: Globe,      label: 'Government & SOEs',           desc: 'Align with ESG expectations from regulators, development banks, and partners.' },
+  { icon: Award,      label: 'ESG & Sustainability Teams',  desc: 'Prioritize investments, strengthen governance, and improve reporting readiness.' },
+  { icon: TrendingUp, label: 'Investors & Lenders',         desc: 'Screen portfolio companies and borrowers against structured ESG readiness criteria.' },
+  { icon: Users,      label: 'ESG Consultants',             desc: 'Provide clients with an evidence-based starting point for ESG transformation.' },
+]
+
+function ESGLandingPage({ onStart }) {
+  return (
+    <div style={{ minHeight: '100vh', backgroundColor: BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
+      {/* Header */}
+      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ESG_ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Leaf style={{ width: 18, height: 18, color: '#000' }} />
+        </div>
+        <div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ESG READINESS <span style={{ color: ESG_ACCENT }}>SCORE</span></div>
+          <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+        </div>
+      </div>
+
+      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '48px 32px 80px' }}>
+
+        {/* Hero */}
+        <div style={{ textAlign: 'center', marginBottom: 64 }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 24, padding: '6px 16px', marginBottom: 24 }}>
+            <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: ESG_ACCENT }} />
+            <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>Free · No sign-up required · Instant results</span>
+          </div>
+
+          <h1 style={{ fontSize: 42, fontWeight: 900, color: WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
+            Measure your organisation's<br />
+            <span style={{ color: ESG_ACCENT }}>ESG Readiness Score</span>
+          </h1>
+
+          <p style={{ fontSize: 17, color: MUTED, maxWidth: 660, margin: '0 auto 36px', lineHeight: 1.7 }}>
+            The ESG Readiness Score (ESGRS) evaluates how prepared your organisation is to integrate Environmental, Social, and Governance principles — across governance, strategy, operations, data, and reporting. It answers the question investors and regulators are asking: not just what your ESG performance is, but whether you have the systems to sustain it.
+          </p>
+
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
+            {['~8 min', '21 questions', 'Free', 'Instant score'].map(label => (
+              <div key={label} style={{ backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 24, padding: '8px 20px', fontSize: 13, color: WHITE, fontWeight: 600 }}>{label}</div>
+            ))}
+          </div>
+
+          <button
+            onClick={onStart}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 10,
+              padding: '16px 40px', borderRadius: 12, border: 'none',
+              background: `linear-gradient(135deg, ${ESG_ACCENT}, #1ABC9C)`,
+              color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer',
+            }}>
+            Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />
+          </button>
+        </div>
+
+        {/* What it covers */}
+        <section style={{ marginBottom: 64 }}>
+          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>What it covers</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>
+            Five readiness domains evaluated using a standardised 0–5 maturity scale, combined into a weighted score from 0 to 100.
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
+            {ESG_PILLARS.map(pillar => {
+              const Icon = pillar.icon
+              return (
+                <div key={pillar.key} style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
+                  <div style={{ backgroundColor: pillar.color + '15', borderBottom: `1px solid ${pillar.color}30`, padding: '18px 24px', display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: pillar.color + '25', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <Icon style={{ width: 18, height: 18, color: pillar.color }} />
+                    </div>
+                    <span style={{ fontSize: 14, fontWeight: 700, color: pillar.color }}>{pillar.label}</span>
+                  </div>
+                  <div style={{ padding: '16px 24px' }}>
+                    <p style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.6, margin: '0 0 14px' }}>{pillar.desc}</p>
+                    {pillar.bullets.map((b, i) => (
+                      <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: i < pillar.bullets.length - 1 ? 10 : 0 }}>
+                        <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: pillar.color, marginTop: 6, flexShrink: 0 }} />
+                        <span style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.6 }}>{b}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* Maturity scale */}
+        <section style={{ marginBottom: 64 }}>
+          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>ESG Readiness Maturity Scale</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>
+            The scoring model communicates organisational reality and strategic direction — not just a number.
+          </p>
+          <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
+            {ESG_MATURITY.map((row, i) => (
+              <div key={i} style={{ display: 'grid', gridTemplateColumns: '110px 1fr', gap: 0, borderBottom: i < ESG_MATURITY.length - 1 ? `1px solid ${BORDER}` : 'none', padding: '14px 24px', alignItems: 'center' }}>
+                <div>
+                  <span style={{ fontSize: 12, fontWeight: 800, color: row.color, backgroundColor: row.color + '15', padding: '3px 10px', borderRadius: 20 }}>{row.range}</span>
+                </div>
+                <div style={{ paddingLeft: 16 }}>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, color: row.color, marginBottom: 2 }}>{row.level}</div>
+                  <div style={{ fontSize: 12, color: MUTED }}>{row.meaning}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p style={{ fontSize: 12.5, color: MUTED, marginTop: 14, lineHeight: 1.6 }}>
+            Organisations seeking sustainable finance, ESG-linked financing, international partnerships, or advanced ESG reporting should generally target scores above 75.
+          </p>
+        </section>
+
+        {/* Why it matters */}
+        <section style={{ marginBottom: 64 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+            <div>
+              <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 16px' }}>Why ESG Readiness matters</h2>
+              <p style={{ fontSize: 14, color: MUTED, lineHeight: 1.7, margin: '0 0 20px' }}>
+                ESG has evolved from a compliance exercise into a strategic business imperative. Investors, regulators, customers, lenders, insurers, employees, and supply chain partners increasingly expect organisations to demonstrate ESG capability, transparency, resilience, and accountability.
+              </p>
+              <p style={{ fontSize: 14, color: MUTED, lineHeight: 1.7, margin: 0 }}>
+                Unlike traditional ESG performance assessments that focus on outcomes, the ESG Readiness Score evaluates your organisation's ability to consistently achieve ESG outcomes in the future.
+              </p>
+            </div>
+            <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, padding: '28px 24px' }}>
+              <div style={{ fontSize: 13, fontWeight: 700, color: WHITE, marginBottom: 16 }}>Strong ESG readiness enables organisations to:</div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                {ESG_BENEFITS.map((b, i) => (
+                  <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+                    <CheckCircle style={{ width: 14, height: 14, color: ESG_ACCENT, flexShrink: 0, marginTop: 2 }} />
+                    <span style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.5 }}>{b}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Who it's for */}
+        <section style={{ marginBottom: 64 }}>
+          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Who it's for</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>
+            Any organisation that needs to understand, benchmark, or improve its ESG capability — from startups to large enterprises.
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
+            {ESG_AUDIENCE.map((aud, i) => {
+              const Icon = aud.icon
+              return (
+                <div key={i} style={{ backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 14, padding: '22px 20px' }}>
+                  <div style={{ width: 40, height: 40, borderRadius: 10, backgroundColor: ESG_ACCENT + '15', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
+                    <Icon style={{ width: 20, height: 20, color: ESG_ACCENT }} />
+                  </div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: WHITE, marginBottom: 8 }}>{aud.label}</div>
+                  <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{aud.desc}</div>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* Bottom CTA */}
+        <section>
+          <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 20, padding: '48px 40px', textAlign: 'center' }}>
+            <div style={{ fontSize: 11, fontWeight: 700, color: ESG_ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>
+              FREE · 21 QUESTIONS · INSTANT SCORE
+            </div>
+            <h2 style={{ fontSize: 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>
+              Know your ESG Readiness Score
+            </h2>
+            <p style={{ fontSize: 15, color: MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
+              Answer 21 questions across five domains and get your weighted ESG Readiness Score with maturity level, domain breakdown, and recommended next steps — entirely free.
+            </p>
+            <button
+              onClick={onStart}
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: 10,
+                padding: '18px 40px', borderRadius: 12, border: 'none',
+                background: `linear-gradient(135deg, ${ESG_ACCENT}, #1ABC9C)`,
+                color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer',
+              }}>
+              Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  )
+}
+
+/* ─────────────────────────────────────────────
+ * Main export — gate between landing page and tool
+ * ───────────────────────────────────────────── */
 export default function ESGReadiness() {
+  const [showTool, setShowTool] = useState(false)
+
+  if (!showTool) {
+    return <ESGLandingPage onStart={() => { setShowTool(true); window.scrollTo(0, 0) }} />
+  }
+
+  return <ESGReadinessTool />
+}
+
+function ESGReadinessTool() {
   const [industry,  setIndustry]  = useState(null)
   const [answers,   setAnswers]   = useState({})   // { 'environmental_0': 50, ... }
   const [submitted,    setSubmitted]    = useState(false)

@@ -1,7 +1,7 @@
 /**
  * CarbonFootprint.jsx — Ecoveritas Advisory
- * Standalone Scope 1/2/3 GHG Protocol carbon footprint calculator.
- * Built in-house (not routed through Ecoreporting) per client request, Jul 2026.
+ * Landing page → Scope 1/2/3 GHG Protocol carbon footprint calculator.
+ * Landing page shows first; CTA button reveals the tool.
  * Originally scoped against the EcoLedger calculator reference
  * (calculator.theecoledger.com); as of Aug 2026 the client supplied its own
  * rephrased copy, updated sector benchmarks (LSEG/CNMV WACI + ICB mapping),
@@ -17,8 +17,239 @@
 import { useState, useEffect, useRef } from 'react'
 import {
   Leaf, X, Lock, Download, FileDown, Info, ChevronDown, ChevronUp, Check,
-  Flame, Zap, Globe2, RotateCcw,
+  Flame, Zap, Globe2, RotateCcw, CheckCircle, ArrowRight, TrendingDown,
+  Building2, Briefcase, Users, Globe, BarChart3,
 } from 'lucide-react'
+
+/* ─────────────────────────────────────────────
+ * Carbon Footprint Landing Page
+ * ───────────────────────────────────────────── */
+
+const CARBON_ACCENT = '#2ECC71'
+const CF_BG    = '#0A0A0F'
+const CF_CARD  = '#111118'
+const CF_CARD2 = '#1A1A24'
+const CF_BORDER= '#1E1E2E'
+const CF_MUTED = '#8892A4'
+const CF_WHITE = '#FFFFFF'
+const CF_RED   = '#EF4444'
+const CF_AMBER = '#F59E0B'
+const CF_BLUE  = '#3B82F6'
+
+const SCOPE_ITEMS = [
+  {
+    scope: 'Scope 1', tag: 'Direct Emissions', color: CF_RED,
+    desc: 'Emissions generated directly from sources owned or controlled by your organisation.',
+    items: ['Natural Gas & Heating Oil', 'Diesel & LPG Consumption', 'Fleet Petrol & Diesel', 'Refrigerant Leakage (R410A, R32, etc.)'],
+  },
+  {
+    scope: 'Scope 2', tag: 'Purchased Energy', color: CF_AMBER,
+    desc: 'Indirect emissions resulting from purchased electricity consumed by your organisation.',
+    items: ['Purchased Electricity (location & market-based)', 'District Heat / Steam', 'District Cooling', 'Qatar-specific grid emission factors'],
+  },
+  {
+    scope: 'Scope 3', tag: 'Value Chain (Cat 1–15)', color: CF_BLUE,
+    desc: 'Indirect emissions generated throughout your business activities across all 15 GHG Protocol categories.',
+    items: ['Purchased goods & services (Cat 1)', 'Business travel & employee commuting (Cat 6, 7)', 'Waste, water, and upstream freight (Cat 4, 5)', 'Investments, franchises & downstream (Cat 9–15)'],
+  },
+]
+
+const CF_STANDARDS = [
+  { label: 'GHG Protocol Corporate Standard', desc: 'The globally recognised framework for corporate greenhouse gas accounting' },
+  { label: 'ISO 14064 Principles', desc: 'International standard for GHG quantification, monitoring, and reporting' },
+  { label: 'DEFRA 2025 Conversion Factors', desc: 'Latest UK government emission factors for all activity categories' },
+  { label: 'IFRS S2 & TCFD Aligned', desc: 'Supports climate-related financial disclosures and investor reporting' },
+]
+
+const CF_AUDIENCE = [
+  { icon: Building2, label: 'SMEs & Corporations',      desc: 'Establish a carbon baseline, identify hotspots, and prepare for reporting requirements.' },
+  { icon: Briefcase, label: 'Professional Services',    desc: 'Quickly estimate your firm\'s footprint ahead of client ESG due diligence or tenders.' },
+  { icon: Globe,     label: 'Qatar & GCC Businesses',   desc: 'Calculate emissions using Qatar-adapted electricity grid factors and GCC benchmarks.' },
+  { icon: BarChart3, label: 'Sustainability Teams',     desc: 'Build an emissions baseline to support net-zero target-setting and SBTi pathways.' },
+  { icon: TrendingDown, label: 'Finance & Procurement', desc: 'Understand Scope 3 exposure from supply chain spend and downstream activities.' },
+  { icon: Users,     label: 'Investors & Lenders',      desc: 'Assess portfolio carbon intensity and climate risk using standardised GHG data.' },
+]
+
+const CF_OUTPUTS = [
+  'Total carbon footprint in tCO₂e per year',
+  'Scope 1, Scope 2, and Scope 3 breakdown',
+  'Emission hotspot identification by category',
+  'Sector benchmark comparison (LSEG/CNMV WACI data)',
+  'Reduction scenario modelling (SBTi, net-zero pathways)',
+  'Carbon pricing exposure at market rates',
+  'Emissions intensity per employee, revenue, or floor area',
+  'CSV and PDF export (name + email required)',
+]
+
+function CarbonLandingPage({ onStart }) {
+  return (
+    <div style={{ minHeight: '100vh', backgroundColor: CF_BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
+      {/* Header */}
+      <div style={{ borderBottom: `1px solid ${CF_BORDER}`, padding: '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: CARBON_ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Leaf style={{ width: 18, height: 18, color: '#000' }} />
+        </div>
+        <div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: CF_WHITE }}>CARBON FOOTPRINT <span style={{ color: CARBON_ACCENT }}>CALCULATOR</span></div>
+          <div style={{ fontSize: 10, color: CF_MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+        </div>
+      </div>
+
+      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '48px 32px 80px' }}>
+
+        {/* Hero */}
+        <div style={{ textAlign: 'center', marginBottom: 64 }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, backgroundColor: CF_CARD2, border: `1px solid ${CF_BORDER}`, borderRadius: 24, padding: '6px 16px', marginBottom: 24 }}>
+            <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: CARBON_ACCENT }} />
+            <span style={{ fontSize: 12, color: CF_MUTED, letterSpacing: '0.08em' }}>DEFRA 2025 · GHG Protocol · ISO 14064</span>
+          </div>
+
+          <h1 style={{ fontSize: 42, fontWeight: 900, color: CF_WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
+            Understand your business<br />
+            <span style={{ color: CARBON_ACCENT }}>carbon footprint in minutes</span>
+          </h1>
+
+          <p style={{ fontSize: 17, color: CF_MUTED, maxWidth: 660, margin: '0 auto 36px', lineHeight: 1.7 }}>
+            Every business creates environmental impacts through energy use, transportation, supply chains, and waste. Understanding your emissions is no longer optional — it's a business necessity. The EcoCarbon Free Business Carbon Footprint Calculator estimates your Scope 1, 2, and 3 greenhouse gas emissions using internationally recognised carbon accounting principles.
+          </p>
+
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
+            {['Scope 1 · 2 · 3', 'GHG Protocol', 'Qatar-adapted factors', 'Free'].map(label => (
+              <div key={label} style={{ backgroundColor: CF_CARD2, border: `1px solid ${CF_BORDER}`, borderRadius: 24, padding: '8px 20px', fontSize: 13, color: CF_WHITE, fontWeight: 600 }}>{label}</div>
+            ))}
+          </div>
+
+          <button
+            onClick={onStart}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 10,
+              padding: '16px 40px', borderRadius: 12, border: 'none',
+              background: `linear-gradient(135deg, ${CARBON_ACCENT}, #1ABC9C)`,
+              color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer',
+            }}>
+            Calculate My Carbon Footprint <ArrowRight style={{ width: 16, height: 16 }} />
+          </button>
+        </div>
+
+        {/* What it measures */}
+        <section style={{ marginBottom: 64 }}>
+          <h2 style={{ fontSize: 26, fontWeight: 800, color: CF_WHITE, margin: '0 0 8px' }}>What it measures</h2>
+          <p style={{ fontSize: 14, color: CF_MUTED, margin: '0 0 32px' }}>
+            Full Scope 1, 2, and 3 coverage — all 15 GHG Protocol Scope 3 categories — using DEFRA 2025 conversion factors.
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
+            {SCOPE_ITEMS.map((s, i) => (
+              <div key={i} style={{ backgroundColor: CF_CARD, border: `1px solid ${CF_BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
+                <div style={{ backgroundColor: s.color + '15', borderBottom: `1px solid ${s.color}30`, padding: '18px 24px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
+                    <span style={{ fontSize: 16, fontWeight: 900, color: s.color }}>{s.scope}</span>
+                    <span style={{ fontSize: 11, fontWeight: 700, color: s.color, backgroundColor: s.color + '20', padding: '2px 8px', borderRadius: 20 }}>{s.tag}</span>
+                  </div>
+                  <p style={{ fontSize: 12.5, color: CF_MUTED, margin: 0, lineHeight: 1.5 }}>{s.desc}</p>
+                </div>
+                <div style={{ padding: '20px 24px' }}>
+                  {s.items.map((item, j) => (
+                    <div key={j} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: j < s.items.length - 1 ? 10 : 0 }}>
+                      <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: s.color, marginTop: 6, flexShrink: 0 }} />
+                      <span style={{ fontSize: 13, color: CF_MUTED, lineHeight: 1.6 }}>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Methodology */}
+        <section style={{ marginBottom: 64 }}>
+          <h2 style={{ fontSize: 26, fontWeight: 800, color: CF_WHITE, margin: '0 0 8px' }}>Methodology & standards</h2>
+          <p style={{ fontSize: 14, color: CF_MUTED, margin: '0 0 28px', lineHeight: 1.7 }}>
+            Emissions are calculated using the formula: <strong style={{ color: CF_WHITE }}>Activity Data × Emission Factor = Carbon Emissions (kg CO₂e)</strong>. All results are expressed in kilograms of carbon dioxide equivalent, allowing different greenhouse gases to be converted into a common metric.
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
+            {CF_STANDARDS.map((s, i) => (
+              <div key={i} style={{ backgroundColor: CF_CARD, border: `1px solid ${CF_BORDER}`, borderRadius: 14, padding: '22px 20px' }}>
+                <div style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: CARBON_ACCENT, marginBottom: 12 }} />
+                <div style={{ fontSize: 13.5, fontWeight: 700, color: CF_WHITE, marginBottom: 6 }}>{s.label}</div>
+                <div style={{ fontSize: 12.5, color: CF_MUTED, lineHeight: 1.6 }}>{s.desc}</div>
+              </div>
+            ))}
+          </div>
+          <div style={{ backgroundColor: CF_AMBER + '12', border: `1px solid ${CF_AMBER}30`, borderRadius: 12, padding: '14px 20px', marginTop: 20, display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+            <Info style={{ width: 15, height: 15, color: CF_AMBER, flexShrink: 0, marginTop: 1 }} />
+            <p style={{ fontSize: 12.5, color: CF_AMBER, margin: 0, lineHeight: 1.6 }}>
+              This calculator provides an indicative estimate for awareness, benchmarking, and initial sustainability assessment purposes. Results should not be considered a verified greenhouse gas inventory, assurance engagement, or regulatory disclosure.
+            </p>
+          </div>
+        </section>
+
+        {/* What you get */}
+        <section style={{ marginBottom: 64 }}>
+          <div style={{ backgroundColor: CF_CARD, border: `1px solid ${CF_BORDER}`, borderRadius: 16, padding: '36px 40px' }}>
+            <h2 style={{ fontSize: 26, fontWeight: 800, color: CF_WHITE, margin: '0 0 8px' }}>What you get</h2>
+            <p style={{ fontSize: 14, color: CF_MUTED, margin: '0 0 28px' }}>After completing the calculator you receive:</p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
+              {CF_OUTPUTS.map((item, i) => (
+                <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+                  <CheckCircle style={{ width: 18, height: 18, color: CARBON_ACCENT, flexShrink: 0, marginTop: 1 }} />
+                  <span style={{ fontSize: 14, color: CF_MUTED, lineHeight: 1.6 }}>{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Who it's for */}
+        <section style={{ marginBottom: 64 }}>
+          <h2 style={{ fontSize: 26, fontWeight: 800, color: CF_WHITE, margin: '0 0 8px' }}>Who it's for</h2>
+          <p style={{ fontSize: 14, color: CF_MUTED, margin: '0 0 28px' }}>
+            Any business wanting to understand and baseline its carbon impact — from startups to multinationals.
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
+            {CF_AUDIENCE.map((aud, i) => {
+              const Icon = aud.icon
+              return (
+                <div key={i} style={{ backgroundColor: CF_CARD2, border: `1px solid ${CF_BORDER}`, borderRadius: 14, padding: '22px 20px' }}>
+                  <div style={{ width: 40, height: 40, borderRadius: 10, backgroundColor: CARBON_ACCENT + '15', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
+                    <Icon style={{ width: 20, height: 20, color: CARBON_ACCENT }} />
+                  </div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: CF_WHITE, marginBottom: 8 }}>{aud.label}</div>
+                  <div style={{ fontSize: 13, color: CF_MUTED, lineHeight: 1.6 }}>{aud.desc}</div>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* Bottom CTA */}
+        <section>
+          <div style={{ backgroundColor: CF_CARD, border: `1px solid ${CF_BORDER}`, borderRadius: 20, padding: '48px 40px', textAlign: 'center' }}>
+            <div style={{ fontSize: 11, fontWeight: 700, color: CARBON_ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>
+              FREE · SCOPE 1, 2 & 3 · DEFRA 2025 FACTORS
+            </div>
+            <h2 style={{ fontSize: 32, fontWeight: 900, color: CF_WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>
+              You cannot manage what you do not measure
+            </h2>
+            <p style={{ fontSize: 15, color: CF_MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
+              Start with the Free Carbon Footprint Calculator to establish your baseline — then use EcoGap Analysis and EcoReporting to build your decarbonisation roadmap and sustainability report.
+            </p>
+            <button
+              onClick={onStart}
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: 10,
+                padding: '18px 40px', borderRadius: 12, border: 'none',
+                background: `linear-gradient(135deg, ${CARBON_ACCENT}, #1ABC9C)`,
+                color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer',
+              }}>
+              Calculate My Footprint <ArrowRight style={{ width: 16, height: 16 }} />
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  )
+}
 
 const EMERALD = '#2ECC71'
 const BG      = '#0A0A0F'
@@ -320,6 +551,16 @@ function SectionCard({ icon: Icon, color, tag, title, sub, total, children, defa
  * ------------------------------------------------------------------- */
 
 export default function CarbonFootprint() {
+  const [showTool, setShowTool] = useState(false)
+
+  if (!showTool) {
+    return <CarbonLandingPage onStart={() => { setShowTool(true); window.scrollTo(0, 0) }} />
+  }
+
+  return <CarbonFootprintTool />
+}
+
+function CarbonFootprintTool() {
   const [loaded, setLoaded] = useState(false)
   const [sampleMode, setSampleMode] = useState(true)
   const [dismissedSampleBanner, setDismissedSampleBanner] = useState(false)

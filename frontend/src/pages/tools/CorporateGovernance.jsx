@@ -1,103 +1,169 @@
 /**
  * CorporateGovernance.jsx — Ecoveritas Advisory
- * Corporate Governance Index info/marketing page.
- * Standalone page — no ESGPulseLayout dependency.
+ * Sustainable Corporate Governance Index (SCGI) info/marketing page.
+ * Updated with richer content from the SCGI framework document.
  */
-import { Shield, ExternalLink, CheckCircle, Users, BarChart2, FileText, Target, Briefcase, Building2, TrendingUp } from 'lucide-react'
+import {
+  Shield, ExternalLink, CheckCircle, Users, BarChart2, FileText,
+  Target, Briefcase, Building2, TrendingUp, Eye, Scale, AlertCircle,
+} from 'lucide-react'
 
-const ACCENT       = '#0FA3B1'
-const BG           = '#0A0A0F'
-const CARD         = '#111118'
-const CARD2        = '#1A1A24'
-const BORDER       = '#1E1E2E'
-const MUTED        = '#8892A4'
-const WHITE        = '#FFFFFF'
+const ACCENT = '#0FA3B1'
+const BG     = '#0A0A0F'
+const CARD   = '#111118'
+const CARD2  = '#1A1A24'
+const BORDER = '#1E1E2E'
+const MUTED  = '#8892A4'
+const WHITE  = '#FFFFFF'
 
 const PLATFORM_URL = 'https://eco-gap-analyzer-eo0e.onrender.com/'
 
-const DIMENSIONS = [
+const DOMAINS = [
   {
-    key: 'board',
-    label: 'Board Structure & Composition',
-    icon: Users,
+    key: 'foundation',
+    label: 'Governance Foundation',
+    weight: '6.48%',
+    icon: Building2,
     color: ACCENT,
     bullets: [
-      'Independent non-executive director majority and independence criteria',
-      'Board diversity policy covering gender, nationality, and skills matrix',
-      'Annual formal board performance evaluation and director tenure limits',
-      'Dedicated audit committee with independent financial expertise',
+      'Governance structure and documented governance philosophy',
+      'Strategic oversight and leadership accountability',
+      'Sustainability governance orientation',
+      'Governance policies and framework documentation',
     ],
   },
   {
-    key: 'executive',
-    label: 'Executive Oversight & Accountability',
-    icon: Target,
+    key: 'board',
+    label: 'Board Operations & Control',
+    weight: '35.12%',
+    icon: Users,
+    color: '#8B5CF6',
+    desc: 'The highest-weighted domain — effective governance begins with an effective Board.',
+    bullets: [
+      'Board independence and director competence',
+      'Board effectiveness evaluation and succession planning',
+      'Dedicated audit and sustainability oversight committees',
+      'Executive oversight and compliance accountability',
+    ],
+  },
+  {
+    key: 'shareholders',
+    label: 'Rights of Shareholders',
+    weight: '6.53%',
+    icon: Scale,
     color: '#3B82F6',
     bullets: [
-      'CEO and chairperson role separation maintained',
-      'Executive remuneration linked to long-term performance metrics',
-      'Formal succession planning for CEO and senior leadership roles',
-      'Delegation of authority framework with documented approval thresholds',
+      'Minority shareholder protection and fair treatment',
+      'Shareholder participation and voting rights',
+      'Governance transparency and access to information',
+      'Transparent AGMs with adequate notice and access',
+    ],
+  },
+  {
+    key: 'stakeholders',
+    label: 'Stakeholder Relations',
+    weight: '8.77%',
+    icon: Eye,
+    color: '#F59E0B',
+    bullets: [
+      'Stakeholder identification and mapping',
+      'Structured stakeholder engagement and feedback processes',
+      'Communication effectiveness and stakeholder inclusion',
+      'Investor relations and relationship management',
+    ],
+  },
+  {
+    key: 'ethics',
+    label: 'Ethics & Social Responsibility',
+    weight: '13.75%',
+    icon: Shield,
+    color: '#2ECC71',
+    bullets: [
+      'Ethical culture and code of conduct',
+      'Whistleblowing systems and protection mechanisms',
+      'Anti-bribery and anti-corruption frameworks',
+      'Corporate citizenship and sustainability integration',
     ],
   },
   {
     key: 'risk',
     label: 'Risk Management & Internal Controls',
-    icon: Shield,
-    color: '#F59E0B',
+    weight: '14.41%',
+    icon: AlertCircle,
+    color: '#EF4444',
     bullets: [
-      'Board-level risk committee with documented risk appetite statement',
-      'Independent internal audit function reporting directly to audit committee',
-      'Enterprise risk management framework covering cybersecurity and data governance',
-      'Stress testing and scenario analysis for key financial and operational risks',
+      'Enterprise risk management framework',
+      'Independent internal audit function',
+      'Financial oversight and organisational accountability',
+      'Internal assurance and cybersecurity governance',
     ],
   },
   {
     key: 'transparency',
     label: 'Transparency & Disclosure',
+    weight: '14.94%',
     icon: FileText,
-    color: '#8B5CF6',
+    color: '#10B981',
     bullets: [
-      'Annual corporate governance report aligned to QSE or QFCRA standards',
-      'Full disclosure of ownership structure including beneficial ownership',
-      'Formal anti-bribery and corruption policy with annual compliance reporting',
-      'Investor relations programme with structured, regular communications',
+      'Governance reporting and sustainability disclosure',
+      'Full ownership structure and beneficial ownership disclosure',
+      'Disclosure quality and reporting reliability',
+      'Stakeholder communication and transparency systems',
     ],
   },
-  {
-    key: 'shareholder',
-    label: 'Shareholder Rights & Engagement',
-    icon: BarChart2,
-    color: '#2ECC71',
-    bullets: [
-      'Formal protection of minority shareholder rights in governance framework',
-      'Shareholder engagement and proxy voting policy',
-      'Transparent AGMs with adequate notice, access, and participation',
-      'Consistent dividend policy communicated clearly to all shareholders',
-    ],
-  },
+]
+
+const MATURITY_SCALE = [
+  { range: '0–20',   level: 'Critical Governance Risk',       color: '#EF4444', desc: 'Governance systems are highly inadequate — significant governance and operational risk exposure' },
+  { range: '21–40',  level: 'Weak Governance Performance',    color: '#F97316', desc: 'Governance practices remain weak and require substantial improvement' },
+  { range: '41–60',  level: 'Emerging Governance Structure',  color: '#F59E0B', desc: 'Governance systems exist but remain developing and inconsistently implemented' },
+  { range: '61–80',  level: 'Strong Governance Performance',  color: '#22C55E', desc: 'Governance structures are well established and generally aligned with recognised governance expectations' },
+  { range: '81–100', level: 'Leading Governance Practice',    color: '#10B981', desc: 'Advanced maturity, strong oversight, accountability, sustainability integration, and institutional resilience' },
+]
+
+const PRIORITY_DRIVERS = [
+  { area: 'Board Independence & Oversight',   importance: 'Foundation of effective governance' },
+  { area: 'Board Operations & Control',        importance: 'Largest governance influence (35% weight)' },
+  { area: 'Risk Governance Integration',       importance: 'Critical for organisational resilience' },
+  { area: 'Transparency & Disclosure',         importance: 'Builds trust and stakeholder credibility' },
+  { area: 'Ethical Leadership',                importance: 'Supports institutional integrity' },
+  { area: 'Accountability Systems',            importance: 'Enables effective oversight' },
+  { area: 'Sustainability Governance',         importance: 'Increasing investor and regulatory focus' },
 ]
 
 const OUTPUTS = [
-  'Governance Index score 0–100 across all five pillars',
-  'Pillar-by-pillar scores with maturity band',
-  'Qatar Corporate Governance Code (CGC) alignment gap analysis',
-  'Board composition improvement action list',
+  'Governance Index score 0–100 across all seven domains',
+  'Domain-by-domain scores with maturity band',
+  'Qatar CGC and QFCRA alignment gap analysis',
+  'Board composition and independence improvement action list',
   'Peer benchmark comparison against Qatar and GCC companies',
+  'Governance improvement roadmap with prioritised actions',
 ]
 
 const AUDIENCE = [
-  { icon: Users,      label: 'Board Members & Company Secretaries',          desc: 'Identify board composition gaps and governance code compliance issues.' },
-  { icon: Shield,     label: 'Audit & Risk Committees',                       desc: 'Benchmark internal controls and risk oversight against Qatar CGC requirements.' },
-  { icon: Building2,  label: 'QSE-listed Companies',                         desc: 'Assess alignment with QSE ESG ratings criteria tied to governance scores.' },
-  { icon: TrendingUp, label: 'Companies Preparing for QSE Listing',          desc: 'Establish a governance baseline and close gaps before the IPO process.' },
-  { icon: Briefcase,  label: 'Institutional Investors — Due Diligence',      desc: 'Screen governance maturity before allocating capital to Qatar-listed companies.' },
+  { icon: Users,      label: 'Board Members & Company Secretaries',    desc: 'Identify board composition gaps and governance code compliance issues.' },
+  { icon: Shield,     label: 'Audit & Risk Committees',                desc: 'Benchmark internal controls and risk oversight against Qatar CGC requirements.' },
+  { icon: Building2,  label: 'QSE-listed Companies',                   desc: 'Assess alignment with QSE ESG ratings criteria tied to governance scores.' },
+  { icon: TrendingUp, label: 'Companies Preparing for QSE Listing',    desc: 'Establish a governance baseline and close gaps before the IPO process.' },
+  { icon: Briefcase,  label: 'Institutional Investors',                desc: 'Screen governance maturity before allocating capital to Qatar-listed companies.' },
+  { icon: BarChart2,  label: 'Private Companies Seeking GCC Capital',  desc: 'Demonstrate governance maturity as a prerequisite for international institutional investors.' },
 ]
 
 const STATS = [
-  { value: 'Qatar CGC Aligned',    label: 'Assessment mapped to Qatar Corporate Governance Code requirements for listed and regulated companies' },
-  { value: '5 Dimensions',         label: 'Board, Executive Oversight, Risk & Controls, Transparency, and Shareholder Rights' },
-  { value: 'QSE ESG Linked',       label: 'Governance scores directly affect QSE ESG ratings and institutional investor capital allocation decisions' },
+  { value: 'Qatar CGC Aligned',  label: 'Assessment mapped to Qatar Corporate Governance Code requirements for listed and regulated companies' },
+  { value: '7 Domains',          label: 'Board, Shareholder Rights, Stakeholders, Ethics, Risk Management, and Transparency — with weighted scoring' },
+  { value: 'QSE ESG Linked',     label: 'Governance scores directly affect QSE ESG ratings and institutional investor capital allocation decisions' },
+]
+
+const STRATEGIC_BENEFITS = [
+  'Assess governance maturity against leading standards',
+  'Evaluate board effectiveness and independence',
+  'Strengthen accountability and risk governance',
+  'Improve transparency and disclosure quality',
+  'Increase investor and stakeholder confidence',
+  'Improve ESG and sustainability performance',
+  'Support regulatory compliance (QSE, QFCRA, CGC)',
+  'Strengthen organisational resilience',
 ]
 
 export default function CorporateGovernance() {
@@ -111,7 +177,7 @@ export default function CorporateGovernance() {
         </div>
         <div>
           <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>
-            CORPORATE GOVERNANCE <span style={{ color: ACCENT }}>INDEX</span>
+            SUSTAINABLE CORPORATE GOVERNANCE <span style={{ color: ACCENT }}>INDEX</span>
           </div>
           <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
         </div>
@@ -122,24 +188,23 @@ export default function CorporateGovernance() {
 
         {/* ── Hero ── */}
         <div style={{ textAlign: 'center', marginBottom: 64 }}>
-          {/* Platform badge */}
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 24, padding: '6px 16px', marginBottom: 24 }}>
             <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: ACCENT }} />
-            <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>via EcoGap</span>
+            <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>via EcoGap · Free · Instant results</span>
           </div>
 
           <h1 style={{ fontSize: 42, fontWeight: 900, color: WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
-            Index your governance against<br />
+            Measure your governance maturity against<br />
             <span style={{ color: ACCENT }}>Qatar and GCC best-practice standards</span>
           </h1>
 
-          <p style={{ fontSize: 17, color: MUTED, maxWidth: 640, margin: '0 auto 36px', lineHeight: 1.7 }}>
-            Qatar's Corporate Governance Code sets mandatory standards for listed companies and best-practice expectations for private ones. This free assessment scores your governance across five dimensions — board structure, executive oversight, risk management, transparency, and shareholder rights — and benchmarks you against QSE CGC requirements.
+          <p style={{ fontSize: 17, color: MUTED, maxWidth: 660, margin: '0 auto 36px', lineHeight: 1.7 }}>
+            The Sustainable Corporate Governance Index (SCGI) evaluates governance effectiveness, accountability, transparency, ethical leadership, sustainability integration, risk oversight, and institutional resilience — across seven weighted domains. Aligned to Qatar's Corporate Governance Code and QSE ESG rating criteria.
           </p>
 
           {/* Stat pills */}
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
-            {['~10 min', '25 questions', 'Free'].map(label => (
+            {['~10 min', '7 domains', 'Free', 'Qatar CGC aligned'].map(label => (
               <div key={label}
                 style={{ backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 24, padding: '8px 20px', fontSize: 13, color: WHITE, fontWeight: 600 }}>
                 {label}
@@ -164,29 +229,33 @@ export default function CorporateGovernance() {
           </a>
         </div>
 
-        {/* ── What it covers ── */}
+        {/* ── The seven domains ── */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>What it covers</h2>
+          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Seven governance domains</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>
-            Five governance pillars aligned to Qatar Corporate Governance Code and QSE ESG rating criteria.
+            Each domain is weighted by its strategic importance to governance effectiveness. Board Operations & Control carries the highest weight at 35.12% — because effective governance begins with an effective Board.
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
-            {DIMENSIONS.map(dim => {
-              const Icon = dim.icon
+            {DOMAINS.map(dom => {
+              const Icon = dom.icon
               return (
-                <div key={dim.key}
+                <div key={dom.key}
                   style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
-                  <div style={{ backgroundColor: dim.color + '15', borderBottom: `1px solid ${dim.color}30`, padding: '18px 24px', display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: dim.color + '25', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <Icon style={{ width: 18, height: 18, color: dim.color }} />
+                  <div style={{ backgroundColor: dom.color + '15', borderBottom: `1px solid ${dom.color}30`, padding: '18px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                      <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: dom.color + '25', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                        <Icon style={{ width: 18, height: 18, color: dom.color }} />
+                      </div>
+                      <span style={{ fontSize: 14, fontWeight: 700, color: dom.color }}>{dom.label}</span>
                     </div>
-                    <span style={{ fontSize: 14, fontWeight: 700, color: dim.color }}>{dim.label}</span>
+                    <span style={{ fontSize: 11, fontWeight: 800, color: dom.color, backgroundColor: dom.color + '20', padding: '3px 10px', borderRadius: 20, flexShrink: 0 }}>{dom.weight}</span>
                   </div>
                   <div style={{ padding: '20px 24px' }}>
-                    {dim.bullets.map((b, i) => (
-                      <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: i < dim.bullets.length - 1 ? 14 : 0 }}>
-                        <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: dim.color, marginTop: 6, flexShrink: 0 }} />
+                    {dom.desc && <p style={{ fontSize: 12.5, color: MUTED, margin: '0 0 12px', lineHeight: 1.6, fontStyle: 'italic' }}>{dom.desc}</p>}
+                    {dom.bullets.map((b, i) => (
+                      <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: i < dom.bullets.length - 1 ? 10 : 0 }}>
+                        <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: dom.color, marginTop: 6, flexShrink: 0 }} />
                         <span style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{b}</span>
                       </div>
                     ))}
@@ -197,19 +266,91 @@ export default function CorporateGovernance() {
           </div>
         </section>
 
-        {/* ── Why it matters ── */}
+        {/* ── Maturity scale ── */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Why it matters</h2>
-          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px', maxWidth: 700, lineHeight: 1.7 }}>
-            Qatar's Corporate Governance Code requires listed companies to adopt governance best practices and disclose their compliance annually. Governance scores are a direct input into QSE ESG ratings, which institutional investors use to screen and size positions. For private companies seeking GCC listings or international capital, a strong governance score sends the market signal that matters most: that the organisation is built to last.
+          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Governance Maturity Scale</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>
+            The SCGI measures governance quality, effectiveness, and institutional maturity on a 0–100 scale.
           </p>
+          <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
+            {MATURITY_SCALE.map((row, i) => (
+              <div key={i} style={{
+                display: 'grid', gridTemplateColumns: '110px 1fr', gap: 0,
+                borderBottom: i < MATURITY_SCALE.length - 1 ? `1px solid ${BORDER}` : 'none',
+                padding: '14px 24px', alignItems: 'center',
+              }}>
+                <div>
+                  <span style={{ fontSize: 12, fontWeight: 800, color: row.color, backgroundColor: row.color + '15', padding: '3px 10px', borderRadius: 20 }}>{row.range}</span>
+                </div>
+                <div style={{ paddingLeft: 16 }}>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, color: row.color, marginBottom: 2 }}>{row.level}</div>
+                  <div style={{ fontSize: 12, color: MUTED }}>{row.desc}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p style={{ fontSize: 12.5, color: MUTED, marginTop: 14, lineHeight: 1.6 }}>
+            Organisations seeking governance excellence should target 75+ for strong governance maturity. Scores below 50 indicate significant governance gaps that increase regulatory, investor, and reputational risk.
+          </p>
+        </section>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
+        {/* ── Why it matters + benefits ── */}
+        <section style={{ marginBottom: 64 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+            <div>
+              <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 16px' }}>Why it matters</h2>
+              <p style={{ fontSize: 14, color: MUTED, margin: '0 0 16px', lineHeight: 1.7 }}>
+                Qatar's Corporate Governance Code requires listed companies to adopt governance best practices and disclose their compliance annually. Governance scores are a direct input into QSE ESG ratings, which institutional investors use to screen and size positions.
+              </p>
+              <p style={{ fontSize: 14, color: MUTED, margin: '0 0 16px', lineHeight: 1.7 }}>
+                For private companies seeking GCC listings or international capital, a strong governance score sends the market signal that matters most: that the organisation is built to last.
+              </p>
+              <p style={{ fontSize: 14, color: MUTED, margin: 0, lineHeight: 1.7 }}>
+                Organisations with weak governance often face strategic failures, compliance breaches, poor accountability, and reduced stakeholder confidence. Effective governance has become one of the strongest indicators of long-term organisational success.
+              </p>
+            </div>
+            <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, padding: '28px 24px' }}>
+              <div style={{ fontSize: 13, fontWeight: 700, color: WHITE, marginBottom: 16 }}>Strategic benefits of the assessment:</div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                {STRATEGIC_BENEFITS.map((b, i) => (
+                  <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+                    <CheckCircle style={{ width: 14, height: 14, color: ACCENT, flexShrink: 0, marginTop: 2 }} />
+                    <span style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.5 }}>{b}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16, marginTop: 24 }}>
             {STATS.map((stat, i) => (
               <div key={i}
                 style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 14, padding: '24px 24px 20px' }}>
-                <div style={{ fontSize: 28, fontWeight: 900, color: ACCENT, marginBottom: 8 }}>{stat.value}</div>
+                <div style={{ fontSize: 24, fontWeight: 900, color: ACCENT, marginBottom: 8 }}>{stat.value}</div>
                 <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Priority drivers ── */}
+        <section style={{ marginBottom: 64 }}>
+          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Most critical governance drivers</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>
+            The assessment intentionally places greater weight on the areas most strongly linked to governance effectiveness.
+          </p>
+          <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
+            {PRIORITY_DRIVERS.map((d, i) => (
+              <div key={i} style={{
+                display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16,
+                padding: '14px 24px',
+                borderBottom: i < PRIORITY_DRIVERS.length - 1 ? `1px solid ${BORDER}` : 'none',
+              }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: ACCENT, flexShrink: 0 }} />
+                  <span style={{ fontSize: 14, fontWeight: 600, color: WHITE }}>{d.area}</span>
+                </div>
+                <span style={{ fontSize: 12.5, color: MUTED, flexShrink: 0, textAlign: 'right', maxWidth: 260 }}>{d.importance}</span>
               </div>
             ))}
           </div>
@@ -266,7 +407,7 @@ export default function CorporateGovernance() {
               Know your Corporate Governance Index score
             </h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              The EcoGap platform walks you through 25 questions across five governance pillars and delivers a scored, structured report with board-level action points — at no cost.
+              The EcoGap platform scores your governance across seven domains aligned to Qatar's Corporate Governance Code — delivering a structured report with board-level action points at no cost.
             </p>
             <a
               href={PLATFORM_URL}
@@ -279,7 +420,7 @@ export default function CorporateGovernance() {
                 color: '#000', fontSize: 16, fontWeight: 800,
                 textDecoration: 'none',
               }}>
-            Start Free Governance Assessment →
+              Start Free Governance Assessment →
             </a>
           </div>
         </section>
