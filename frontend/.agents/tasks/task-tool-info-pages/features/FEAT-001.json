@@ -1,0 +1,26 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Build the IFRS S1 & S2 Readiness info/marketing page. Rewrite IFRSReadiness.jsx from its current ESGPulseLayout placeholder into a standalone rich info page. This is the only Ecoreporting-branded tool in scope (emerald accent). Independent of FEAT-002.",
+  "status": "completed",
+  "steps": [
+    "1. Read frontend/src/pages/tools/ESGReadiness.jsx to study the mini-header pattern and page structure before writing a single line.",
+    "2. Read frontend/src/pages/tools/IFRSReadiness.jsx to understand the existing SECTIONS (s1, s2, rq) and question content — this content drives the 'What it covers' section copy.",
+    "3. Rewrite frontend/src/pages/tools/IFRSReadiness.jsx as a standalone info page. Remove the ESGPulseLayout import entirely. The page must include: (a) Mini tool header: FileText icon in emerald square + 'IFRS S1 & S2 READINESS' label + 'ECOVERITAS ADVISORY' sub-label. (b) Hero section: headline 'Assess your IFRS S1 & S2 disclosure readiness in 10 minutes', tagline about IFRS S1/S2 adoption timeline and Qatar/GCC relevance, platform badge 'via Ecoreporting', stat pills showing '~10 min', '18 questions', 'Free', prominent CTA button 'Start Free Assessment on Ecoreporting →' linking to https://ecoreporting.org. (c) What it covers: 3 dimension cards for S1 General Sustainability (governance, strategy, risk mgmt, metrics), S2 Climate Disclosures (physical/transition risks, Scope 1/2/3, net zero), Reporting Quality (assurance, comparatives, TCFD). Each card: icon, colored header, 3-4 bullet points drawn from the SECTIONS question array in the original file. (d) Why it matters: short narrative section — IFRS S2 becomes mandatory in Qatar for listed companies; early readiness assessment prevents last-minute compliance scramble; gap identification now saves reporting costs later. Include 2-3 stat callout boxes (e.g. '95% of FTSE 100 companies already report under climate disclosure frameworks', 'IFRS S2 effective for annual periods beginning 1 Jan 2024'). (e) What you get: bulleted output list — Readiness score 0-100, Maturity band (Leader/Advanced/Developing/Initial/Laggard), Pillar-by-pillar gap breakdown, Recommended next steps, Full written report emailed to you. (f) Who it's for: audience badges/cards — CFOs & Finance Directors, Sustainability Managers, IR & Compliance Teams, Companies preparing for IFRS S2 adoption. (g) Bottom CTA section: full-width dark card, 'Ready to know your IFRS readiness score?' headline, subtext about Ecoreporting platform, large 'Start Free Assessment →' button linking to https://ecoreporting.org target='_blank'.",
+    "4. Use these exact color constants: ACCENT='#2ECC71', BG='#0A0A0F', CARD='#111118', CARD2='#1A1A24', BORDER='#1E1E2E', MUTED='#8892A4', WHITE='#FFFFFF'. All styling via inline style={{}}.",
+    "5. Run npm run build from frontend/ and confirm zero errors."
+  ],
+  "acceptance_criteria": [
+    "IFRSReadiness.jsx no longer imports ESGPulseLayout",
+    "Navigating to /tools/ifrs-readiness shows the info page with hero, 3 dimension cards, why-it-matters section, what-you-get list, who-it's-for section, and CTA — NOT the 'Waiting for integration' placeholder",
+    "All CTA links point to https://ecoreporting.org with target='_blank' rel='noreferrer'",
+    "npm run build completes with zero errors",
+    "Page uses emerald (#2ECC71) accent color throughout"
+  ],
+  "verification": [
+    "cd c:\\Users\\HomePC\\Desktop\\projects\\ecoveritas-advisory\\frontend && npm run build",
+    "Build must exit 0 with no errors related to IFRSReadiness.jsx"
+  ],
+  "blocked_reason": null,
+  "findings": "Implemented as standalone info/marketing page. ESGPulseLayout import removed. Sections: mini header, hero (stat pills + CTA), 3 dimension cards (S1/S2/Reporting Quality), why-it-matters with 3 stat callouts, what-you-get checklist, who-it's-for audience cards, bottom full-width CTA. All CTAs link to https://ecoreporting.org target=_blank. Emerald (#2ECC71) accent used throughout. Build passed with zero errors (npm run build, 2023 modules transformed, exit 0)."
+}
