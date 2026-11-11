@@ -1,0 +1,25 @@
+{
+  "project_type": "React 19 SPA — Vite + Tailwind CSS v4, Django REST backend (not relevant for this task)",
+  "language": "JavaScript (JSX, no TypeScript)",
+  "build_system": "Vite 8 (vite.config.js at frontend/vite.config.js). No monorepo. All frontend work under frontend/. IMPORTANT: Run all commands from the frontend/ directory, not the repo root.",
+  "test_framework": "None configured. Verification is build success (npm run build) + visual inspection at npm run dev.",
+  "build_command": "npm run build (from frontend/ directory, i.e. cd c:\\Users\\HomePC\\Desktop\\projects\\ecoveritas-advisory\\frontend && npm run build)",
+  "test_command": "No test runner. Run: npm run build — must complete with zero errors.",
+  "verification_instructions": "1. cd c:\\Users\\HomePC\\Desktop\\projects\\ecoveritas-advisory\\frontend  2. npm run build — must exit 0 with no errors  3. npm run dev  4. Open each route in browser: /tools/ifrs-readiness, /tools/qnv2030, /tools/eia, /tools/corporate-governance, /tools/qse-esg  5. Confirm each page shows the info/marketing content (not the 'Waiting for integration' placeholder)",
+  "snapshot_or_generated_files": null,
+  "environment_constraints": "Windows PowerShell. Use && for command chaining. Paths use backslashes. Do NOT modify App.jsx (routes already exist). Do NOT modify ESGPulseLayout.jsx (kept as reference). Do NOT modify ESMSTool.jsx (awaiting client doc). Do NOT modify CarbonFootprint.jsx or ESGReadiness.jsx (already complete).",
+  "contribution_requirements": "No AGENTS.md found. Follow existing code style: inline styles (no Tailwind classes in tool pages), dark theme color constants defined at file top, functional components, no TypeScript.",
+  "key_patterns": "1. Color constants at top: EMERALD='#2ECC71', BG='#0A0A0F', CARD='#111118', CARD2='#1A1A24', BORDER='#1E1E2E', MUTED='#8892A4', WHITE='#FFFFFF'. Accent color '#2ECC71' for Ecoreporting tools, '#0FA3B1' for EcoGap tools.  2. Mini tool header pattern (from ESGReadiness.jsx): <div style={{ borderBottom: `1px solid ${BORDER}`, padding: '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}> with icon in colored square + tool name + 'ECOVERITAS ADVISORY' sub-label.  3. All styling via inline style={{ }} — no className for layout/color. Tailwind classes only appear in HomePage.jsx.  4. CTA links: <a href={PLATFORM_URL} target='_blank' rel='noreferrer'>. EcoGap tools link to 'https://eco-gap-analyzer-eo0e.onrender.com/'. Ecoreporting tools link to 'https://ecoreporting.org'.  5. Tool pages render inside AppLayout (which provides its own Navbar). Do NOT add a fixed/sticky nav inside tool pages — only the small mini tool-header bar (non-fixed, borderBottom separator style).  6. No backend API calls in these info pages (unlike ESGPulseLayout's toolSlug/handleLaunch pattern).",
+  "relevant_files": [
+    "frontend/src/pages/tools/ESGReadiness.jsx — STUDY: the gold-standard standalone page pattern with mini header",
+    "frontend/src/components/ui/ESGPulseLayout.jsx — STUDY: what is being replaced (placeholder content), and the section/question structures to inform copy",
+    "frontend/src/pages/tools/IFRSReadiness.jsx — MODIFY: rewrite, currently imports ESGPulseLayout",
+    "frontend/src/pages/tools/QNV2030Tool.jsx — MODIFY: rewrite, currently imports ESGPulseLayout",
+    "frontend/src/pages/tools/EIATool.jsx — MODIFY: rewrite, currently imports ESGPulseLayout",
+    "frontend/src/pages/tools/CorporateGovernance.jsx — MODIFY: rewrite, currently imports ESGPulseLayout",
+    "frontend/src/pages/tools/QSEAlignment.jsx — MODIFY: rewrite, currently imports ESGPulseLayout",
+    "frontend/src/App.jsx — READ ONLY: routes already registered, no changes needed",
+    "frontend/src/pages/HomePage.jsx — READ ONLY: FREE_TOOLS array shows path/name/via for each tool"
+  ],
+  "directory_structure": "frontend/src/pages/tools/ — all 9 tool page files. frontend/src/components/ui/ — ESGPulseLayout.jsx and other shared UI. frontend/src/components/layout/ — AppLayout.jsx, Navbar.jsx, Footer.jsx. frontend/src/pages/ — HomePage, ToolsPage, GuidesPage, ResourcesPage, ContactPage."
+}

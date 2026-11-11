@@ -1,0 +1,7 @@
+{
+  "task_id": "task-tool-info-pages",
+  "task_description": "Build 5 marketing/info landing pages for the EcoGap and Ecoreporting assessment tools on Ecoveritas Advisory. Each page replaces the current 'Waiting for integration' ESGPulseLayout placeholder with a rich standalone info/marketing page containing a hero, dimension cards, what-you-get section, who-it's-for, and a CTA linking to the target platform.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}
