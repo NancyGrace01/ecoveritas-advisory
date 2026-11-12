@@ -40,7 +40,6 @@ const NAV = [
       { label: 'Business & Startup',   url: 'https://ecostart-up.vercel.app/canvases?category=business',    icon: Target    },
       { label: 'Strategy & Analysis',  url: 'https://ecostart-up.vercel.app/canvases?category=strategy',    icon: TrendingUp },
       { label: 'ESG & Sustainability', url: 'https://ecostart-up.vercel.app/canvases?category=esg',         icon: Leaf      },
-      { label: 'Finance & Planning',   url: 'https://ecostart-up.vercel.app/canvases?category=finance',     icon: BarChart2  },
     ],
   },
   {

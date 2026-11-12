@@ -143,8 +143,8 @@ export default function HomePage() {
 
       {/* ── HERO — Hub positioning, ecosystem front and centre ── */}
       <section className="min-h-screen flex items-center pt-16 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(#2ECC71 1px,transparent 1px),linear-gradient(90deg,#2ECC71 1px,transparent 1px)', backgroundSize: '60px 60px' }} />
-        <div className="absolute top-1/4 right-1/3 w-96 h-96 rounded-full blur-3xl opacity-6" style={{ backgroundColor: '#2ECC71' }} />
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'linear-gradient(#2ECC71 1px,transparent 1px),linear-gradient(90deg,#2ECC71 1px,transparent 1px)', backgroundSize: '60px 60px' }} />
+        <div className="absolute top-1/4 right-1/3 w-96 h-96 rounded-full blur-3xl opacity-6 pointer-events-none" style={{ backgroundColor: '#2ECC71' }} />
 
         <div className="max-w-7xl mx-auto px-6 py-16 w-full">
           {/* Hub badge */}
