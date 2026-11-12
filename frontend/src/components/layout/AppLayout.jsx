@@ -34,8 +34,14 @@ const NAV = [
   {
     label: 'Strategic Canvases',
     icon: Layers,
-    single: true,
-    path: '/canvases',
+    canvases: true,
+    children: [
+      { label: 'All Canvases',         url: 'https://ecostart-up.vercel.app/canvases',                       icon: Layers    },
+      { label: 'Business & Startup',   url: 'https://ecostart-up.vercel.app/canvases?category=business',    icon: Target    },
+      { label: 'Strategy & Analysis',  url: 'https://ecostart-up.vercel.app/canvases?category=strategy',    icon: TrendingUp },
+      { label: 'ESG & Sustainability', url: 'https://ecostart-up.vercel.app/canvases?category=esg',         icon: Leaf      },
+      { label: 'Finance & Planning',   url: 'https://ecostart-up.vercel.app/canvases?category=finance',     icon: BarChart2  },
+    ],
   },
   {
     label: 'Guides & Learning',
@@ -66,7 +72,68 @@ function NavItem({ item, collapsed }) {
   const location = useLocation()
   const [open, setOpen] = useState(false)
 
-  // Handle grouped children (ESG Tools)
+  // ── Strategic Canvases dropdown (external links) ──
+  if (item.canvases) {
+    const Icon = item.icon
+    return (
+      <div>
+        <button
+          onClick={() => setOpen(v => !v)}
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all"
+          style={{ color: open ? '#FFF' : MUTED, backgroundColor: open ? 'rgba(255,255,255,0.04)' : 'transparent' }}
+          onMouseEnter={e => { e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.04)'; e.currentTarget.style.color = '#FFF' }}
+          onMouseLeave={e => { if (!open) { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = MUTED } }}>
+          <Icon style={{ width: 17, height: 17, flexShrink: 0 }} />
+          {!collapsed && (
+            <>
+              <span className="text-sm font-medium flex-1 text-left">{item.label}</span>
+              {open
+                ? <ChevronDown style={{ width: 13, height: 13 }} />
+                : <ChevronRight style={{ width: 13, height: 13 }} />}
+            </>
+          )}
+        </button>
+
+        {open && !collapsed && (
+          <div className="ml-4 mt-1 border-l pl-3" style={{ borderColor: BORDER }}>
+            {item.children.map((child, ci) => {
+              const ChildIcon = child.icon
+              const isFirst = ci === 0
+              return (
+                <a
+                  key={child.url}
+                  href={child.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2.5 px-2 py-2 rounded-lg text-xs font-medium transition-all"
+                  style={{
+                    color: isFirst ? EMERALD : MUTED,
+                    backgroundColor: isFirst ? 'rgba(46,204,113,0.08)' : 'transparent',
+                  }}
+                  onMouseEnter={e => {
+                    e.currentTarget.style.color = isFirst ? EMERALD : '#FFF'
+                    e.currentTarget.style.backgroundColor = isFirst ? 'rgba(46,204,113,0.08)' : 'rgba(255,255,255,0.04)'
+                  }}
+                  onMouseLeave={e => {
+                    e.currentTarget.style.color = isFirst ? EMERALD : MUTED
+                    e.currentTarget.style.backgroundColor = isFirst ? 'rgba(46,204,113,0.08)' : 'transparent'
+                  }}>
+                  {isFirst && (
+                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-4 rounded-full" style={{ backgroundColor: EMERALD }} />
+                  )}
+                  <ChildIcon style={{ width: 13, height: 13, flexShrink: 0 }} />
+                  <span className="flex-1">{child.label}</span>
+                  <ExternalLink style={{ width: 10, height: 10, opacity: 0.5 }} />
+                </a>
+              )
+            })}
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  // ── ESG Tools grouped dropdown ──
   if (item.children && item.children[0]?.groupLabel) {
     const isActive = item.children.some(g => g.items?.some(i => location.pathname === i.path))
     const Icon = item.icon

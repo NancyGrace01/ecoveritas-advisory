@@ -174,15 +174,25 @@ export default function HomePage() {
               const Icon = p.icon
               return (
                 <a key={i} href={p.url} target="_blank" rel="noreferrer"
-                  className="group rounded-2xl border p-6 transition-all duration-200 flex flex-col"
-                  style={{ backgroundColor: '#0F0F17', borderColor: '#1E1E2E' }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = p.color; e.currentTarget.style.backgroundColor = '#111118' }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = '#1E1E2E'; e.currentTarget.style.backgroundColor = '#0F0F17' }}>
+                  className="rounded-2xl border p-6 transition-all duration-200 flex flex-col"
+                  style={{ backgroundColor: '#0F0F17', borderColor: '#1E1E2E', textDecoration: 'none', cursor: 'pointer' }}
+                  onMouseEnter={e => {
+                    e.currentTarget.style.borderColor = p.color
+                    e.currentTarget.style.backgroundColor = '#111118'
+                    const icon = e.currentTarget.querySelector('[data-ext-icon]')
+                    if (icon) icon.style.color = '#FFF'
+                  }}
+                  onMouseLeave={e => {
+                    e.currentTarget.style.borderColor = '#1E1E2E'
+                    e.currentTarget.style.backgroundColor = '#0F0F17'
+                    const icon = e.currentTarget.querySelector('[data-ext-icon]')
+                    if (icon) icon.style.color = '#4B5563'
+                  }}>
                   <div className="flex items-start justify-between mb-4">
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: p.color + '20' }}>
                       <Icon style={{ width: 20, height: 20, color: p.color }} />
                     </div>
-                    <ExternalLink style={{ width: 14, height: 14, color: '#374151' }} className="group-hover:text-white transition-colors" />
+                    <ExternalLink data-ext-icon="1" style={{ width: 14, height: 14, color: '#4B5563', transition: 'color 0.15s' }} />
                   </div>
                   <h3 className="font-black text-white mb-2">{p.name}</h3>
                   <p className="text-sm leading-relaxed mb-4 flex-1" style={{ color: '#8892A4' }}>{p.desc}</p>
