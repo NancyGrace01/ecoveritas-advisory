@@ -19,6 +19,10 @@ import ESMSTool from './pages/tools/ESMSTool'
 import GuidesPage from './pages/GuidesPage'
 import ResourcesPage from './pages/ResourcesPage'
 import ContactPage from './pages/ContactPage'
+import AdminLogin from './pages/admin/AdminLogin'
+import AdminLayout from './pages/admin/AdminLayout'
+import ResourcesAdmin from './pages/admin/ResourcesAdmin'
+import GuidesAdmin from './pages/admin/GuidesAdmin'
 
 // Canvases redirect to EcoStart-up
 function CanvasRedirect() {
@@ -61,6 +65,14 @@ export default function App() {
             {/* Remove dashboard — no auth required on this hub */}
             <Route path="/dashboard" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFoundPage />} />
+
+            {/* Admin panel — standalone, no AppLayout */}
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route element={<AdminLayout />}>
+              <Route path="/admin" element={<Navigate to="/admin/resources" replace />} />
+              <Route path="/admin/resources" element={<ResourcesAdmin />} />
+              <Route path="/admin/guides" element={<GuidesAdmin />} />
+            </Route>
           </Routes>
         </AuthProvider>
       </ToastProvider>

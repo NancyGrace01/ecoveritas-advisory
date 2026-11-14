@@ -5,6 +5,7 @@ import json
 import time
 
 from django.test import TestCase, override_settings
+from rest_framework.test import APIClient
 
 from .ecogap import generate_ecogap_launch_url
 
@@ -93,3 +94,51 @@ class EcoGapLaunchUrlTests(TestCase):
         """Empty PARTNER_LAUNCH_SECRET must raise ValueError."""
         with self.assertRaises(ValueError):
             generate_ecogap_launch_url('user@example.com', 'ACME', 'upload')
+
+
+class EcoGapLaunchUrlViewTests(TestCase):
+    """View-layer tests for EcoGapLaunchUrlView (GET /api/tools/launch-url/)."""
+
+    def setUp(self):
+        self.client = APIClient()
+
+    @override_settings(PARTNER_LAUNCH_SECRET=SECRET)
+    def test_guest_gets_url(self):
+        """Unauthenticated request returns a 200 with a url key."""
+        response = self.client.get('/api/tools/launch-url/?tool=esms')
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertIn('url', data)
+        self.assertTrue(data['url'].startswith(ECOGAP_BASE))
+
+    @override_settings(PARTNER_LAUNCH_SECRET=SECRET)
+    def test_authenticated_user_email_in_payload(self):
+        """Authenticated user email and organisation appear in the token payload."""
+        from django.contrib.auth import get_user_model
+        User = get_user_model()
+        user = User.objects.create_user(
+            username='teststaff',
+            email='staff@example.com',
+            password='testpass123',
+            organisation='Test Corp',
+        )
+        self.client.force_authenticate(user=user)
+        response = self.client.get('/api/tools/launch-url/?tool=esms')
+        self.assertEqual(response.status_code, 200)
+        url = response.json()['url']
+        token = url.split('?token=')[1].split('&')[0]
+        _, payload_b64, _ = token.split('.')
+        # Decode payload
+        padding = 4 - len(payload_b64) % 4
+        if padding != 4:
+            payload_b64 += '=' * padding
+        payload = json.loads(base64.urlsafe_b64decode(payload_b64))
+        self.assertEqual(payload['email'], 'staff@example.com')
+        self.assertEqual(payload['company'], 'Test Corp')
+
+    @override_settings(PARTNER_LAUNCH_SECRET='')
+    def test_missing_secret_returns_500(self):
+        """Missing PARTNER_LAUNCH_SECRET must return HTTP 500."""
+        response = self.client.get('/api/tools/launch-url/?tool=esms')
+        self.assertEqual(response.status_code, 500)
+        self.assertIn('error', response.json())

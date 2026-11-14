@@ -1,3 +1,5 @@
+import logging
+
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated, AllowAny
@@ -6,6 +8,8 @@ from .models import ToolResult, CanvasResult
 from .serializers import ToolResultSerializer, CanvasResultSerializer
 from . import scoring
 from .ecogap import generate_ecogap_launch_url
+
+logger = logging.getLogger(__name__)
 
 FREE_TOOLS = ['esg_readiness', 'ifrs_readiness', 'qnv2030', 'carbon_footprint', 'eia']
 FREE_CANVASES = ['startup_canvas', 'lean_canvas', 'business_model_canvas', 'value_proposition', 'tows_matrix',
@@ -233,6 +237,10 @@ class EcoGapLaunchUrlView(APIView):
         try:
             launch_url = generate_ecogap_launch_url(email, company, tool_type)
         except ValueError:
+            logger.error(
+                'EcoGap launch failed: PARTNER_LAUNCH_SECRET is not configured. '
+                'Set this environment variable before the integration can be used.'
+            )
             return Response({'error': 'Integration not configured.'}, status=500)
 
         return Response({'url': launch_url})

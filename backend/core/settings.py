@@ -21,6 +21,7 @@ INSTALLED_APPS = [
     'accounts',
     'tools',
     'uploads',
+    'content',
 ]
 
 MIDDLEWARE = [
