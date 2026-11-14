@@ -36,8 +36,8 @@ export default function ResourcesPage() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000'
-    fetch(`${apiUrl}/api/content/resources/`)
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
+    fetch(`${apiUrl}/content/resources/`)
       .then(res => {
         if (!res.ok) throw new Error('API error')
         return res.json()

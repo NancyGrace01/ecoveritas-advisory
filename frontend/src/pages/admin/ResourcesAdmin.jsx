@@ -35,7 +35,7 @@ function authHeaders() {
   }
 }
 
-const API = (import.meta.env.VITE_API_URL || 'http://localhost:8000') + '/api/content/admin/resources'
+const API = (import.meta.env.VITE_API_URL || 'http://localhost:8000/api') + '/content/admin/resources'
 
 export default function ResourcesAdmin() {
   const [items, setItems] = useState([])

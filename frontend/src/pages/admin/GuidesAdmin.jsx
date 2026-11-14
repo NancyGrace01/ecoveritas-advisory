@@ -35,7 +35,7 @@ function authHeaders() {
   }
 }
 
-const API = (import.meta.env.VITE_API_URL || 'http://localhost:8000') + '/api/content/admin/guides'
+const API = (import.meta.env.VITE_API_URL || 'http://localhost:8000/api') + '/content/admin/guides'
 
 export default function GuidesAdmin() {
   const [items, setItems] = useState([])

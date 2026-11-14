@@ -25,8 +25,8 @@ export default function GuidesPage() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000'
-    fetch(`${apiUrl}/api/content/guides/`)
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
+    fetch(`${apiUrl}/content/guides/`)
       .then(res => {
         if (!res.ok) throw new Error('API error')
         return res.json()
