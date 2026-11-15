@@ -145,11 +145,11 @@ function getMaturity(score) {
  * ───────────────────────────────────────────── */
 function ESMSLandingPage({ onStart }) {
   const MATURITY_SCALE = [
-    { range: '0–20',   level: 'Critical Deficiency', color: '#EF4444', desc: 'ESMS is largely absent — urgent attention required across all nine elements' },
+    { range: '0–20',   level: 'Critical Deficiency', color: '#EF4444', desc: 'ESMS is largely absent; urgent attention required across all nine elements' },
     { range: '21–40',  level: 'Early Stage',          color: '#F97316', desc: 'Basic ESMS elements exist but remain fragmented and informally managed' },
     { range: '41–60',  level: 'Developing',           color: '#F59E0B', desc: 'Moderate ESMS maturity with key gaps requiring structured improvement' },
     { range: '61–80',  level: 'Operational',          color: '#84CC16', desc: 'ESMS is functional, documented, and generally aligned with IFC PS1' },
-    { range: '81–100', level: 'Advanced',             color: '#2ECC71', desc: 'Leading ESMS maturity — comprehensive, integrated, and continuously improving' },
+    { range: '81–100', level: 'Advanced',             color: '#2ECC71', desc: 'Leading ESMS maturity; comprehensive, integrated, and continuously improving' },
   ]
 
   const AUDIENCE = [
@@ -187,7 +187,7 @@ function ESMSLandingPage({ onStart }) {
           </h1>
 
           <p style={{ fontSize: 17, color: MUTED, maxWidth: 680, margin: '0 auto 36px', lineHeight: 1.7 }}>
-            An Environmental and Social Management System (ESMS) helps your business anticipate and address issues before they become significant problems. This free self-assessment tool, aligned to IFC Performance Standard 1, evaluates the maturity of your ESMS across all nine elements — from Policy through Monitoring & Review.
+            An Environmental and Social Management System (ESMS) helps your business anticipate and address issues before they become significant problems. This free self-assessment tool, aligned to IFC Performance Standard 1, evaluates the maturity of your ESMS across all nine elements; from Policy through Monitoring & Review.
           </p>
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
@@ -247,7 +247,7 @@ function ESMSLandingPage({ onStart }) {
                 IFC Performance Standard 1 is the foundation for environmental and social risk management required by all IFC, QDB, and development finance institution lending. Lenders expect borrowers to have a functioning ESMS before approving financing.
               </p>
               <p style={{ fontSize: 14, color: MUTED, lineHeight: 1.7 }}>
-                A strong ESMS score demonstrates to QDB and international lenders that your organisation can identify, manage, and disclose environmental and social risks — a prerequisite for sustainable finance eligibility.
+                A strong ESMS score demonstrates to QDB and international lenders that your organisation can identify, manage, and disclose environmental and social risks; a prerequisite for sustainable finance eligibility.
               </p>
             </div>
             <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, padding: '28px 24px' }}>
@@ -295,7 +295,7 @@ function ESMSLandingPage({ onStart }) {
             <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>FREE · IFC PS1 ALIGNED · 50 QUESTIONS · INSTANT RESULTS</div>
             <h2 style={{ fontSize: 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>Know your ESMS maturity score</h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              Answer 50 questions across all nine IFC PS1 elements and receive your weighted ESMS maturity score with element breakdown and recommended next steps — entirely free.
+              Answer 50 questions across all nine IFC PS1 elements and receive your weighted ESMS maturity score with element breakdown and recommended next steps; entirely free.
             </p>
             <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '18px 40px', borderRadius: 12, border: 'none', background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer' }}>
               Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />

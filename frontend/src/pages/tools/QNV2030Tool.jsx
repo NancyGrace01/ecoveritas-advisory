@@ -212,7 +212,7 @@ function QNV2030LandingPage({ onStart }) {
   ]
 
   const STATS = [
-    { value: '4 Pillars',   label: "Human, Social, Economic, and Environmental Development — the four equally weighted dimensions of Qatar's national vision" },
+    { value: '4 Pillars',   label: "Human, Social, Economic, and Environmental Development; the four equally weighted dimensions of Qatar's national vision" },
     { value: '2030',         label: "Target year for Qatar's transformation to a knowledge-based, diversified, and sustainable economy" },
     { value: 'QDB Aligned', label: 'Qatar Development Bank financing increasingly conditions funding on demonstrable QNV 2030 alignment' },
   ]
@@ -248,7 +248,7 @@ function QNV2030LandingPage({ onStart }) {
             Measure your alignment with<br /><span style={{ color: ACCENT }}>Qatar National Vision 2030</span>
           </h1>
           <p style={{ fontSize: 17, color: MUTED, maxWidth: 660, margin: '0 auto 36px', lineHeight: 1.7 }}>
-            Qatar National Vision 2030 defines the country's long-term development path across four equally weighted pillars — Human, Social, Economic, and Environmental. This free assessment scores your organisation's contribution to each pillar, identifies alignment gaps, and benchmarks you against Qatar's national development priorities.
+            Qatar National Vision 2030 defines the country's long-term development path across four equally weighted pillars; Human, Social, Economic, and Environmental. This free assessment scores your organisation's contribution to each pillar, identifies alignment gaps, and benchmarks you against Qatar's national development priorities.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
             {['~20 min', '114 questions', 'Free', '4 pillars'].map(label => (
@@ -318,7 +318,7 @@ function QNV2030LandingPage({ onStart }) {
                 Qatar National Vision 2030 is the overarching framework guiding every aspect of the country's development. Government contracts, QDB financing, and regulatory licences are increasingly tied to demonstrable alignment with QNV pillars.
               </p>
               <p style={{ fontSize: 14, color: MUTED, margin: 0, lineHeight: 1.7 }}>
-                Companies that can evidence their contribution — with scored data rather than narrative claims — are better positioned for public-sector partnerships, government approvals, and institutional capital.
+                Companies that can evidence their contribution; with scored data rather than narrative claims; are better positioned for public-sector partnerships, government approvals, and institutional capital.
               </p>
             </div>
             <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, padding: '28px 24px' }}>
@@ -385,7 +385,7 @@ function QNV2030LandingPage({ onStart }) {
             <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>FREE · NO SIGN-UP REQUIRED · INSTANT RESULTS</div>
             <h2 style={{ fontSize: 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>Know your QNV 2030 alignment score</h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              Answer 114 questions across the four national vision pillars and receive a scored, structured report with actionable next steps — at no cost.
+              Answer 114 questions across the four national vision pillars and receive a scored, structured report with actionable next steps; at no cost.
             </p>
             <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '18px 40px', borderRadius: 12, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer' }}>
               Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />

@@ -110,7 +110,7 @@ function CarbonLandingPage({ onStart }) {
           </h1>
 
           <p style={{ fontSize: 17, color: CF_MUTED, maxWidth: 660, margin: '0 auto 36px', lineHeight: 1.7 }}>
-            Every business creates environmental impacts through energy use, transportation, supply chains, and waste. Understanding your emissions is no longer optional — it's a business necessity. The EcoCarbon Free Business Carbon Footprint Calculator estimates your Scope 1, 2, and 3 greenhouse gas emissions using internationally recognised carbon accounting principles.
+            Every business creates environmental impacts through energy use, transportation, supply chains, and waste. Understanding your emissions is no longer optional; it's a business necessity. The EcoCarbon Free Business Carbon Footprint Calculator estimates your Scope 1, 2, and 3 greenhouse gas emissions using internationally recognised carbon accounting principles.
           </p>
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
@@ -135,7 +135,7 @@ function CarbonLandingPage({ onStart }) {
         <section style={{ marginBottom: 64 }}>
           <h2 style={{ fontSize: 26, fontWeight: 800, color: CF_WHITE, margin: '0 0 8px' }}>What it measures</h2>
           <p style={{ fontSize: 14, color: CF_MUTED, margin: '0 0 32px' }}>
-            Full Scope 1, 2, and 3 coverage — all 15 GHG Protocol Scope 3 categories — using DEFRA 2025 conversion factors.
+            Full Scope 1, 2, and 3 coverage; all 15 GHG Protocol Scope 3 categories; using DEFRA 2025 conversion factors.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
             {SCOPE_ITEMS.map((s, i) => (
@@ -203,7 +203,7 @@ function CarbonLandingPage({ onStart }) {
         <section style={{ marginBottom: 64 }}>
           <h2 style={{ fontSize: 26, fontWeight: 800, color: CF_WHITE, margin: '0 0 8px' }}>Who it's for</h2>
           <p style={{ fontSize: 14, color: CF_MUTED, margin: '0 0 28px' }}>
-            Any business wanting to understand and baseline its carbon impact — from startups to multinationals.
+            Any business wanting to understand and baseline its carbon impact; from startups to multinationals.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
             {CF_AUDIENCE.map((aud, i) => {
@@ -231,7 +231,7 @@ function CarbonLandingPage({ onStart }) {
               You cannot manage what you do not measure
             </h2>
             <p style={{ fontSize: 15, color: CF_MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              Start with the Free Carbon Footprint Calculator to establish your baseline — then use EcoGap Analysis and EcoReporting to build your decarbonisation roadmap and sustainability report.
+              Start with the Free Carbon Footprint Calculator to establish your baseline; then take the next step to build your decarbonisation roadmap and sustainability report.
             </p>
             <button
               onClick={onStart}

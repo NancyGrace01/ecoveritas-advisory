@@ -5,7 +5,7 @@
  */
 import { useState } from 'react'
 import { ExternalLink, RefreshCw } from 'lucide-react'
-import api from '../../utils/api'
+import { useNavigate } from 'react-router-dom'
 
 const EMERALD = '#2ECC71'
 const BG      = '#0A0A0F'
@@ -48,25 +48,17 @@ export default function ESGPulseLayout({
   sections,
   ctaUrl,
   ctaLabel = 'Start Free Trial',
-  platform = 'Ecoreporting',
+  platform = 'Ecoveritas',
   accentColor = EMERALD,
   logoIcon: LogoIcon,
   toolSlug = null,
 }) {
   const [answers,   setAnswers]   = useState({})
   const [submitted, setSubmitted] = useState(false)
-  const [launching, setLaunching] = useState(false)
+  const navigate = useNavigate()
 
-  async function handleLaunch() {
-    setLaunching(true)
-    try {
-      const res = await api.get(`/tools/launch-url/?tool=${toolSlug}`)
-      window.location.href = res.data.url
-    } catch {
-      window.location.href = ctaUrl
-    } finally {
-      setLaunching(false)
-    }
+  function handleLaunch() {
+    navigate(ctaUrl)
   }
 
   const TOTAL_Q = sections.reduce((s, sec) => s + sec.questions.length, 0)
@@ -126,26 +118,22 @@ export default function ESGPulseLayout({
           <span style={{ fontSize: 14, fontWeight: 700, color: WHITE }}>Waiting for {platform} integration</span>
         </div>
         <p style={{ color: MUTED, fontSize: 14, lineHeight: 1.6, margin: 0 }}>{description}</p>
-        {toolSlug && (
-          <button
-            onClick={handleLaunch}
-            disabled={launching}
-            style={{
-              marginTop: 24,
-              padding: '14px 32px',
-              borderRadius: 12,
-              background: `linear-gradient(135deg, ${accentColor}, ${accentColor}CC)`,
-              border: 'none',
-              color: '#000',
-              fontSize: 15,
-              fontWeight: 800,
-              cursor: launching ? 'not-allowed' : 'pointer',
-              opacity: launching ? 0.7 : 1,
-            }}
-          >
-            {launching ? 'Opening EcoGap…' : `Start free on ${platform} →`}
-          </button>
-        )}
+        <button
+          onClick={handleLaunch}
+          style={{
+            marginTop: 24,
+            padding: '14px 32px',
+            borderRadius: 12,
+            background: `linear-gradient(135deg, ${accentColor}, ${accentColor}CC)`,
+            border: 'none',
+            color: '#000',
+            fontSize: 15,
+            fontWeight: 800,
+            cursor: 'pointer',
+          }}
+        >
+          {ctaLabel}
+        </button>
       </div>
 
       {false && (

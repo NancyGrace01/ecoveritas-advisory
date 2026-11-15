@@ -205,7 +205,7 @@ function ESGLandingPage({ onStart }) {
           </h1>
 
           <p style={{ fontSize: 17, color: MUTED, maxWidth: 660, margin: '0 auto 36px', lineHeight: 1.7 }}>
-            The ESG Readiness Score (ESGRS) evaluates how prepared your organisation is to integrate Environmental, Social, and Governance principles — across governance, strategy, operations, data, and reporting. It answers the question investors and regulators are asking: not just what your ESG performance is, but whether you have the systems to sustain it.
+            The ESG Readiness Score (ESGRS) evaluates how prepared your organisation is to integrate Environmental, Social, and Governance principles; across governance, strategy, operations, data, and reporting. It answers the question investors and regulators are asking: not just what your ESG performance is, but whether you have the systems to sustain it.
           </p>
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
@@ -262,7 +262,7 @@ function ESGLandingPage({ onStart }) {
         <section style={{ marginBottom: 64 }}>
           <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>ESG Readiness Maturity Scale</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>
-            The scoring model communicates organisational reality and strategic direction — not just a number.
+            The scoring model communicates organisational reality and strategic direction; not just a number.
           </p>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
             {ESG_MATURITY.map((row, i) => (
@@ -312,7 +312,7 @@ function ESGLandingPage({ onStart }) {
         <section style={{ marginBottom: 64 }}>
           <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Who it's for</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>
-            Any organisation that needs to understand, benchmark, or improve its ESG capability — from startups to large enterprises.
+            Any organisation that needs to understand, benchmark, or improve its ESG capability; from startups to large enterprises.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
             {ESG_AUDIENCE.map((aud, i) => {
@@ -340,7 +340,7 @@ function ESGLandingPage({ onStart }) {
               Know your ESG Readiness Score
             </h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              Answer 21 questions across five domains and get your weighted ESG Readiness Score with maturity level, domain breakdown, and recommended next steps — entirely free.
+              Answer 21 questions across five domains and get your weighted ESG Readiness Score with maturity level, domain breakdown, and recommended next steps; entirely free.
             </p>
             <button
               onClick={onStart}
@@ -684,7 +684,7 @@ function ESGReadinessTool() {
                     email: lead.email,
                     name: `${lead.firstName} ${lead.lastName}`,
                     _replyto: lead.email,
-                    _autoresponse: `Hi ${lead.firstName},\n\nThank you for completing the Ecoveritas ESG Readiness Assessment.\n\nYour Score: ${totalScore}/100\nMaturity Level: ${maturity.label}\n\n${scoreText}\n\n${maturity.desc}\n\nTo get the full report with recommendations and next steps, visit Ecoreporting:\nhttps://ecoreporting.org\n\nBest regards,\nEcoveritas Advisory Team`,
+                    _autoresponse: `Hi ${lead.firstName},\n\nThank you for completing the Ecoveritas ESG Readiness Assessment.\n\nYour Score: ${totalScore}/100\nMaturity Level: ${maturity.label}\n\n${scoreText}\n\n${maturity.desc}\n\nTo get the full report with recommendations and next steps, visit Ecoveritas Advisory:\nhttps://ecoveritas-advisory.vercel.app\n\nBest regards,\nEcoveritas Advisory Team`,
                   }),
                   })
                 } catch(e) { /* best effort */ }
@@ -761,15 +761,6 @@ function ESGReadinessTool() {
               ✓ Your full report has been sent to <strong style={{ color: WHITE }}>{lead.email}</strong>
             </div>
 
-            {/* <a href="https://ecoreporting.org" target="_blank" rel="noreferrer"
-              style={{
-                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                padding: '15px 0', borderRadius: 12, marginBottom: 12,
-                background: `linear-gradient(135deg, ${EMERALD}, #1ABC9C)`,
-                color: '#000', fontWeight: 800, fontSize: 15, textDecoration: 'none',
-              }}>
-              Start Free Trial on Ecoreporting <ExternalLink style={{ width: 15, height: 15 }} />
-            </a> */}
             <button onClick={() => { setSubmitted(false); reset() }}
               style={{ fontSize: 13, color: MUTED, background: 'none', border: 'none', cursor: 'pointer' }}>
               ← Take assessment again

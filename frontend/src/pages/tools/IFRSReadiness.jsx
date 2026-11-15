@@ -193,7 +193,7 @@ const AUDIENCE = [
 
 const STATS = [
   { value: '1 Jan 2024', label: 'IFRS S2 effective date for annual periods starting on or after this date' },
-  { value: '5 Domains',  label: 'Governance, Strategy, Risk, Climate Metrics & Targets, and Quality Assessment — with weighted scoring' },
+  { value: '5 Domains',  label: 'Governance, Strategy, Risk, Climate Metrics & Targets, and Quality Assessment; with weighted scoring' },
   { value: 'Mandatory',  label: 'For listed companies in Qatar and GCC jurisdictions adopting IFRS Sustainability Standards' },
 ]
 
@@ -224,7 +224,7 @@ function IFRSLandingPage({ onStart }) {
             <span style={{ color: ACCENT }}>readiness in 10 minutes</span>
           </h1>
           <p style={{ fontSize: 17, color: MUTED, maxWidth: 660, margin: '0 auto 36px', lineHeight: 1.7 }}>
-            IFRS Sustainability Disclosure Standards are being adopted across Qatar and the GCC. Whether you are a listed company preparing for mandatory compliance or simply want to benchmark your current state, this free assessment gives you a clear, scored baseline across all five IFRS domains — in a single session.
+            IFRS Sustainability Disclosure Standards are being adopted across Qatar and the GCC. Whether you are a listed company preparing for mandatory compliance or simply want to benchmark your current state, this free assessment gives you a clear, scored baseline across all five IFRS domains; in a single session.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
             {['~15 min', '53 questions', 'Free', 'IFRS S1 & S2'].map(label => (
@@ -240,7 +240,7 @@ function IFRSLandingPage({ onStart }) {
         <section style={{ marginBottom: 64 }}>
           <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>What it covers</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>
-            Five weighted domains aligned to the full IFRS S1 & S2 framework — Governance (20%), Strategy (30%), Risk Management (15%), Climate Metrics & Targets (25%), and Quality Assessment (10%).
+            Five weighted domains aligned to the full IFRS S1 & S2 framework; Governance (20%), Strategy (30%), Risk Management (15%), Climate Metrics & Targets (25%), and Quality Assessment (10%).
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
             {DIMENSIONS.map(dim => {
@@ -288,7 +288,7 @@ function IFRSLandingPage({ onStart }) {
         <section style={{ marginBottom: 64 }}>
           <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Why it matters</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px', maxWidth: 700, lineHeight: 1.7 }}>
-            IFRS S2 is effective for annual periods beginning 1 January 2024, with Qatar-listed companies and GCC regulators progressively making adoption mandatory. Early readiness assessment prevents a last-minute compliance scramble — identifying gaps now saves significant reporting costs, investor pressure, and reputational risk later.
+            IFRS S2 is effective for annual periods beginning 1 January 2024, with Qatar-listed companies and GCC regulators progressively making adoption mandatory. Early readiness assessment prevents a last-minute compliance scramble; identifying gaps now saves significant reporting costs, investor pressure, and reputational risk later.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
             {STATS.map((stat, i) => (
@@ -342,7 +342,7 @@ function IFRSLandingPage({ onStart }) {
             <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>FREE · 53 QUESTIONS · INSTANT RESULTS</div>
             <h2 style={{ fontSize: 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>Ready to know your IFRS readiness score?</h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              Answer 53 questions across five IFRS domains and get a weighted readiness score, domain breakdown, and prioritised improvement roadmap — entirely free.
+              Answer 53 questions across five IFRS domains and get a weighted readiness score, domain breakdown, and prioritised improvement roadmap; entirely free.
             </p>
             <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '18px 40px', borderRadius: 12, border: 'none', background: `linear-gradient(135deg, ${ACCENT}, #1ABC9C)`, color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer' }}>
               Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />

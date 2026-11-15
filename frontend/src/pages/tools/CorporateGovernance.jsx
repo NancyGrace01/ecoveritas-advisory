@@ -142,7 +142,7 @@ function CGLandingPage({ onStart }) {
     { key: 'foundation', label: 'Governance Foundation', weight: '6.48%', icon: Building2, color: ACCENT,
       bullets: ['Governance structure and documented governance philosophy', 'Strategic oversight and leadership accountability', 'Sustainability governance orientation', 'Governance policies and framework documentation'] },
     { key: 'board', label: 'Board Operations & Control', weight: '35.12%', icon: Users, color: '#8B5CF6',
-      desc: 'The highest-weighted domain — effective governance begins with an effective Board.',
+      desc: 'The highest-weighted domain; effective governance begins with an effective Board.',
       bullets: ['Board independence and director competence', 'Board effectiveness evaluation and succession planning', 'Dedicated audit and sustainability oversight committees', 'Executive oversight and compliance accountability'] },
     { key: 'shareholders', label: 'Rights of Shareholders', weight: '6.53%', icon: Scale, color: '#3B82F6',
       bullets: ['Minority shareholder protection and fair treatment', 'Shareholder participation and voting rights', 'Governance transparency and access to information', 'Transparent AGMs with adequate notice and access'] },
@@ -157,7 +157,7 @@ function CGLandingPage({ onStart }) {
   ]
 
   const MATURITY_SCALE = [
-    { range: '0–20',   level: 'Critical Governance Risk',       color: '#EF4444', desc: 'Governance systems are highly inadequate — significant governance and operational risk exposure' },
+    { range: '0–20',   level: 'Critical Governance Risk',       color: '#EF4444', desc: 'Governance systems are highly inadequate; significant governance and operational risk exposure' },
     { range: '21–40',  level: 'Weak Governance Performance',    color: '#F97316', desc: 'Governance practices remain weak and require substantial improvement' },
     { range: '41–60',  level: 'Emerging Governance Structure',  color: '#F59E0B', desc: 'Governance systems exist but remain developing and inconsistently implemented' },
     { range: '61–80',  level: 'Strong Governance Performance',  color: '#22C55E', desc: 'Governance structures are well established and generally aligned with recognised governance expectations' },
@@ -194,7 +194,7 @@ function CGLandingPage({ onStart }) {
 
   const STATS = [
     { value: 'Qatar CGC Aligned',  label: 'Assessment mapped to Qatar Corporate Governance Code requirements for listed and regulated companies' },
-    { value: '7 Domains',          label: 'Board, Shareholder Rights, Stakeholders, Ethics, Risk Management, and Transparency — with weighted scoring' },
+    { value: '7 Domains',          label: 'Board, Shareholder Rights, Stakeholders, Ethics, Risk Management, and Transparency; with weighted scoring' },
     { value: 'QSE ESG Linked',     label: 'Governance scores directly affect QSE ESG ratings and institutional investor capital allocation decisions' },
   ]
 
@@ -228,7 +228,7 @@ function CGLandingPage({ onStart }) {
             Measure your governance maturity against<br /><span style={{ color: ACCENT }}>Qatar and GCC best-practice standards</span>
           </h1>
           <p style={{ fontSize: 17, color: MUTED, maxWidth: 660, margin: '0 auto 36px', lineHeight: 1.7 }}>
-            The Sustainable Corporate Governance Index (SCGI) evaluates governance effectiveness, accountability, transparency, ethical leadership, sustainability integration, risk oversight, and institutional resilience — across seven weighted domains. Aligned to Qatar's Corporate Governance Code and QSE ESG rating criteria.
+            The Sustainable Corporate Governance Index (SCGI) evaluates governance effectiveness, accountability, transparency, ethical leadership, sustainability integration, risk oversight, and institutional resilience; across seven weighted domains. Aligned to Qatar's Corporate Governance Code and QSE ESG rating criteria.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
             {['~15 min', '60 questions', 'Free', 'Qatar CGC aligned'].map(label => (
@@ -243,7 +243,7 @@ function CGLandingPage({ onStart }) {
         {/* Seven domains */}
         <section style={{ marginBottom: 64 }}>
           <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Seven governance domains</h2>
-          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>Each domain is weighted by its strategic importance. Board Operations & Control carries the highest weight at 35.12% — because effective governance begins with an effective Board.</p>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>Each domain is weighted by its strategic importance. Board Operations & Control carries the highest weight at 35.12%; because effective governance begins with an effective Board.</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
             {DOMAINS.map(dom => {
               const Icon = dom.icon
@@ -383,7 +383,7 @@ function CGLandingPage({ onStart }) {
             <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>FREE · NO SIGN-UP REQUIRED · INSTANT RESULTS</div>
             <h2 style={{ fontSize: 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>Know your Corporate Governance Index score</h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              Score your governance across seven domains aligned to Qatar's Corporate Governance Code — delivering a structured report with board-level action points at no cost.
+              Score your governance across seven domains aligned to Qatar's Corporate Governance Code; delivering a structured report with board-level action points at no cost.
             </p>
             <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '18px 40px', borderRadius: 12, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer' }}>
               Start Free Governance Assessment <ArrowRight style={{ width: 16, height: 16 }} />

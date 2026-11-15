@@ -130,11 +130,11 @@ const DIMENSIONS = [
 ]
 
 const MATURITY_SCALE = [
-  { range: '0–20%',  level: 'Critical Deficiency',  color: '#EF4444', desc: 'Minimal ESG disclosure — non-compliant with QSE mandatory requirements' },
-  { range: '21–40%', level: 'Early Stage',           color: '#F97316', desc: 'Limited ESG disclosure in place — significant gaps across all pillars' },
-  { range: '41–60%', level: 'Developing',            color: '#F59E0B', desc: 'Partial QSE compliance — key metrics missing in one or more pillars' },
+  { range: '0–20%',  level: 'Critical Deficiency',  color: '#EF4444', desc: 'Minimal ESG disclosure; non-compliant with QSE mandatory requirements' },
+  { range: '21–40%', level: 'Early Stage',           color: '#F97316', desc: 'Limited ESG disclosure in place; significant gaps across all pillars' },
+  { range: '41–60%', level: 'Developing',            color: '#F59E0B', desc: 'Partial QSE compliance; key metrics missing in one or more pillars' },
   { range: '61–80%', level: 'Compliant',             color: '#22C55E', desc: 'Meets core QSE ESG disclosure requirements across Environmental, Social, and Governance' },
-  { range: '81–100%',level: 'Leading Disclosure',    color: '#10B981', desc: 'Exceeds QSE requirements — strong E/S/G integration and investor-grade transparency' },
+  { range: '81–100%',level: 'Leading Disclosure',    color: '#10B981', desc: 'Exceeds QSE requirements; strong E/S/G integration and investor-grade transparency' },
 ]
 
 const OUTPUTS = [
@@ -156,7 +156,7 @@ const AUDIENCE = [
 const STATS = [
   { value: 'QSE Mandatory',      label: 'QSE ESG Disclosure Guidelines are mandatory for all Qatar Stock Exchange-listed companies' },
   { value: 'IFRS & GRI Aligned', label: 'Assessment criteria mapped to IFRS Sustainability Standards and GRI framework disclosure requirements' },
-  { value: '3 Pillars',          label: 'Environmental (35%), Social (35%), Governance (30%) — the full QSE ESG reporting scope with exact QSE weights' },
+  { value: '3 Pillars',          label: 'Environmental (35%), Social (35%), Governance (30%); the full QSE ESG reporting scope with exact QSE weights' },
 ]
 
 function QSELandingPage({ onStart }) {
@@ -186,7 +186,7 @@ function QSELandingPage({ onStart }) {
             <span style={{ color: ACCENT }}>QSE ESG Disclosure Guidelines</span>
           </h1>
           <p style={{ fontSize: 17, color: MUTED, maxWidth: 660, margin: '0 auto 36px', lineHeight: 1.7 }}>
-            Qatar Stock Exchange ESG Disclosure Guidelines are now mandatory for listed companies. This free assessment scores your organisation's ESG disclosure readiness across all three reporting pillars — Environmental (35%), Social (35%), and Governance (30%) — and shows exactly what is missing before your next annual submission.
+            Qatar Stock Exchange ESG Disclosure Guidelines are now mandatory for listed companies. This free assessment scores your organisation's ESG disclosure readiness across all three reporting pillars; Environmental (35%), Social (35%), and Governance (30%); and shows exactly what is missing before your next annual submission.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
             {['~10 min', '32 questions', 'Free', 'QSE aligned'].map(label => (
@@ -201,7 +201,7 @@ function QSELandingPage({ onStart }) {
         {/* What it covers */}
         <section style={{ marginBottom: 64 }}>
           <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>What it covers</h2>
-          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>Three disclosure pillars covering the full scope of QSE ESG mandatory guidelines — with QSE-exact pillar weights.</p>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>Three disclosure pillars covering the full scope of QSE ESG mandatory guidelines; with QSE-exact pillar weights.</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
             {DIMENSIONS.map(dim => {
               const Icon = dim.icon
@@ -305,7 +305,7 @@ function QSELandingPage({ onStart }) {
             <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>FREE · 32 QUESTIONS · INSTANT RESULTS</div>
             <h2 style={{ fontSize: 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>Know your QSE ESG readiness score</h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              Answer 32 questions across Environmental, Social, and Governance pillars and get your weighted QSE ESG readiness score with maturity level, pillar breakdown, and a prioritised improvement roadmap — entirely free.
+              Answer 32 questions across Environmental, Social, and Governance pillars and get your weighted QSE ESG readiness score with maturity level, pillar breakdown, and a prioritised improvement roadmap; entirely free.
             </p>
             <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '18px 40px', borderRadius: 12, border: 'none', background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer' }}>
               Start Free QSE ESG Assessment <ArrowRight style={{ width: 16, height: 16 }} />

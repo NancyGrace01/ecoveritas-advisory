@@ -3,7 +3,8 @@
  * Environmental Impact Assessment Score info/marketing page.
  * Standalone page — no ESGPulseLayout dependency.
  */
-import { Leaf, ExternalLink, CheckCircle, Shield, Users, BarChart2, Briefcase, Building2, TrendingUp } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Leaf, CheckCircle, Shield, Users, BarChart2, Briefcase, Building2, TrendingUp } from 'lucide-react'
 
 const ACCENT       = '#0FA3B1'
 const BG           = '#0A0A0F'
@@ -13,7 +14,6 @@ const BORDER       = '#1E1E2E'
 const MUTED        = '#8892A4'
 const WHITE        = '#FFFFFF'
 
-const PLATFORM_URL = 'https://eco-gap-analyzer-eo0e.onrender.com/'
 
 const DIMENSIONS = [
   {
@@ -113,7 +113,7 @@ export default function EIATool() {
           {/* Platform badge */}
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 24, padding: '6px 16px', marginBottom: 24 }}>
             <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: ACCENT }} />
-            <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>via EcoGap</span>
+            <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>via Ecoveritas</span>
           </div>
 
           <h1 style={{ fontSize: 42, fontWeight: 900, color: WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
@@ -122,7 +122,7 @@ export default function EIATool() {
           </h1>
 
           <p style={{ fontSize: 17, color: MUTED, maxWidth: 640, margin: '0 auto 36px', lineHeight: 1.7 }}>
-            Qatar Law No. 30/2002 makes Environmental Impact Assessment mandatory for projects above defined thresholds. This free assessment scores your EIA process across governance, stakeholder consultation, mitigation, and monitoring — and tells you exactly where you stand before MoE submission.
+            Qatar Law No. 30/2002 makes Environmental Impact Assessment mandatory for projects above defined thresholds. This free assessment scores your EIA process across governance, stakeholder consultation, mitigation, and monitoring; and tells you exactly where you stand before MoE submission.
           </p>
 
           {/* Stat pills */}
@@ -136,10 +136,8 @@ export default function EIATool() {
           </div>
 
           {/* Primary CTA */}
-          <a
-            href={PLATFORM_URL}
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            to="/tools/eia"
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 10,
               padding: '16px 36px', borderRadius: 12,
@@ -147,9 +145,8 @@ export default function EIATool() {
               color: '#000', fontSize: 16, fontWeight: 800,
               textDecoration: 'none',
             }}>
-            Start Free EIA Assessment on EcoGap →
-            <ExternalLink style={{ width: 16, height: 16 }} />
-          </a>
+            Start Free EIA Assessment
+          </Link>
         </div>
 
         {/* ── What it covers ── */}
@@ -189,7 +186,7 @@ export default function EIATool() {
         <section style={{ marginBottom: 64 }}>
           <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Why it matters</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px', maxWidth: 700, lineHeight: 1.7 }}>
-            Qatar Law No. 30/2002 requires EIA for any project likely to have a significant environmental impact. Non-compliance risks project delays, permit rejections, and regulatory penalties. Beyond regulatory compliance, project finance lenders — including international banks and development finance institutions active in Qatar — require EIA compliance as a condition of financing, following IFC Performance Standards and Equator Principles.
+            Qatar Law No. 30/2002 requires EIA for any project likely to have a significant environmental impact. Non-compliance risks project delays, permit rejections, and regulatory penalties. Beyond regulatory compliance, project finance lenders; including international banks and development finance institutions active in Qatar; require EIA compliance as a condition of financing, following IFC Performance Standards and Equator Principles.
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
@@ -254,12 +251,10 @@ export default function EIATool() {
               Ready to score your EIA process?
             </h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              The EcoGap platform walks you through 16 questions mapped to Qatar MoE requirements and delivers a scored compliance report with prioritised next steps — at no cost.
+              This assessment walks you through 16 questions mapped to Qatar MoE requirements and delivers a scored compliance report with prioritised next steps; at no cost.
             </p>
-            <a
-              href={PLATFORM_URL}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/tools/eia"
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: 10,
                 padding: '18px 40px', borderRadius: 12,
@@ -267,8 +262,8 @@ export default function EIATool() {
                 color: '#000', fontSize: 16, fontWeight: 800,
                 textDecoration: 'none',
               }}>
-              Start Free EIA Assessment →
-            </a>
+              Start Free EIA Assessment
+            </Link>
           </div>
         </section>
 
