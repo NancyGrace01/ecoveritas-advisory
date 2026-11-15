@@ -77,14 +77,14 @@ const PLATFORMS = [
 ]
 
 const FREE_TOOLS = [
-  { path:'/tools/esg-readiness',        name:'ESG Readiness Score',            time:'8 min',  color:'#2ECC71', via:'Ecoreporting' },
-  { path:'/tools/ifrs-readiness',       name:'IFRS S1 & S2 Readiness',         time:'10 min', color:'#2ECC71', via:'Ecoreporting' },
-  { path:'/tools/carbon-footprint',     name:'Carbon Footprint Calculator',     time:'5 min',  color:'#2ECC71', via:'Ecoreporting' },
-  { path:'/tools/qnv2030',              name:'QNV 2030 Alignment Score',        time:'6 min',  color:'#0FA3B1', via:'EcoGap'       },
-  { path:'/tools/eia',                  name:'Environmental Impact Score',      time:'8 min',  color:'#0FA3B1', via:'EcoGap'       },
-  { path:'/tools/corporate-governance', name:'Corporate Governance Index',      time:'10 min', color:'#0FA3B1', via:'EcoGap'       },
-  { path:'/tools/qse-esg',              name:'QSE ESG Alignment & Readiness',   time:'10 min', color:'#0FA3B1', via:'EcoGap'       },
-  { path:'/tools/esms',                 name:'ESMS Self Assessment',            time:'12 min', color:'#0FA3B1', via:'EcoGap'       },
+  { path:'/tools/esg-readiness',        name:'ESG Readiness Score',            time:'8 min',  color:'#2ECC71' },
+  { path:'/tools/ifrs-readiness',       name:'IFRS S1 & S2 Readiness',         time:'10 min', color:'#2ECC71' },
+  { path:'/tools/carbon-footprint',     name:'Carbon Footprint Calculator',     time:'5 min',  color:'#2ECC71' },
+  { path:'/tools/qnv2030',              name:'QNV 2030 Alignment Score',        time:'6 min',  color:'#0FA3B1' },
+  { path:'/tools/eia',                  name:'Environmental Impact Score',      time:'8 min',  color:'#0FA3B1' },
+  { path:'/tools/corporate-governance', name:'Corporate Governance Index',      time:'10 min', color:'#0FA3B1' },
+  { path:'/tools/qse-esg',              name:'QSE ESG Alignment & Readiness',   time:'10 min', color:'#0FA3B1' },
+  { path:'/tools/esms',                 name:'ESMS Self Assessment',            time:'12 min', color:'#0FA3B1' },
 ]
 
 export default function HomePage() {
@@ -238,10 +238,6 @@ export default function HomePage() {
                 style={{ backgroundColor: '#0F0F17', borderColor: '#1E1E2E' }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = tool.color; e.currentTarget.style.backgroundColor = '#111118' }}
                 onMouseLeave={e => { e.currentTarget.style.borderColor = '#1E1E2E'; e.currentTarget.style.backgroundColor = '#0F0F17' }}>
-                <div className="flex items-center gap-1.5 mb-2">
-                  <span className="text-xs px-2 py-0.5 rounded-full font-semibold"
-                    style={{ backgroundColor: tool.color + '15', color: tool.color }}>via {tool.via}</span>
-                </div>
                 <p className="text-sm font-bold text-white mb-1 leading-snug">{tool.name}</p>
                 <div className="flex items-center justify-between">
                   <span className="text-xs" style={{ color: '#4B5563' }}>~{tool.time}</span>
