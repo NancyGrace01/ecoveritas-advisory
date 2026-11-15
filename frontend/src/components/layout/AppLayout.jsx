@@ -27,6 +27,7 @@ const NAV = [
           { label: 'Corporate Governance',     path: '/tools/corporate-governance',icon: BarChart2  },
           { label: 'QSE ESG Alignment',        path: '/tools/qse-esg',            icon: Target     },
           { label: 'ESMS Self Assessment',     path: '/tools/esms',               icon: FileText   },
+          { label: 'ESIA Quality Assessment', path: '/tools/esia-quality',       icon: FileText   },
         ]
       },
     ]

@@ -16,6 +16,7 @@ import EIATool from './pages/tools/EIATool'
 import CorporateGovernance from './pages/tools/CorporateGovernance'
 import QSEAlignment from './pages/tools/QSEAlignment'
 import ESMSTool from './pages/tools/ESMSTool'
+import ESIATool from './pages/tools/ESIATool'
 import GuidesPage from './pages/GuidesPage'
 import ResourcesPage from './pages/ResourcesPage'
 import ContactPage from './pages/ContactPage'
@@ -54,6 +55,7 @@ export default function App() {
               <Route path="/tools/corporate-governance"   element={<CorporateGovernance />} />
               <Route path="/tools/qse-esg"                element={<QSEAlignment />} />
               <Route path="/tools/esms"                   element={<ESMSTool />} />
+              <Route path="/tools/esia-quality"          element={<ESIATool />} />
               <Route path="/guides"                       element={<GuidesPage />} />
               <Route path="/resources"                    element={<ResourcesPage />} />
               <Route path="/contact"                       element={<ContactPage />} />
