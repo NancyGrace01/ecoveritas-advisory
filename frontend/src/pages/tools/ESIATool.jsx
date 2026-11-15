@@ -1,6 +1,6 @@
 ﻿/**
  * ESIATool.jsx -- Ecoveritas Advisory
- * ESIA Quality Assessment (76 questions, 8 domains, weighted scoring)
+ * ESIA Quality Assessment (81 questions, 8 domains, weighted scoring)
  * Landing page -> interactive assessment tool.
  */
 import { useState } from 'react'
@@ -302,7 +302,7 @@ function ESIALandingPage({ onStart }) {
             The <span style={{ color: ACCENT }}>ESIA Quality Assessment</span> tool evaluates the quality of Environmental and Social Impact Assessment reports against international best practice standards including IFC Performance Standards, Equator Principles, and World Bank OP 4.01. It provides a structured, evidence-based quality score across eight assessment domains; helping project developers, lenders, consultants, and regulators understand where an ESIA report meets international expectations and where it falls short.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
-            {['~20 min', '76 questions', 'Free', 'Instant score'].map(label => (
+            {['~25 min', '81 questions', 'Free', 'Instant score'].map(label => (
               <div key={label} style={{ backgroundColor: CARD2, border: '1px solid ' + BORDER, borderRadius: 24, padding: '8px 20px', fontSize: 13, color: WHITE, fontWeight: 600 }}>{label}</div>
             ))}
           </div>
@@ -412,10 +412,10 @@ function ESIALandingPage({ onStart }) {
 
         <section>
           <div style={{ backgroundColor: CARD, border: '1px solid ' + BORDER, borderRadius: 20, padding: '48px 40px', textAlign: 'center' }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>FREE · 76 QUESTIONS · INSTANT SCORE</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>FREE · 81 QUESTIONS · INSTANT SCORE</div>
             <h2 style={{ fontSize: 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>Assess your ESIA report quality</h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 560, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              Answer 76 questions across eight assessment domains and receive a weighted ESIA Quality Score aligned to IFC Performance Standards, Equator Principles, and World Bank OP 4.01; free and instant.
+              Answer 81 questions across eight assessment domains and receive a weighted ESIA Quality Score aligned to IFC Performance Standards, Equator Principles, and World Bank OP 4.01; free and instant.
             </p>
             <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '18px 40px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, ' + ACCENT + ', #0D7A85)', color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer' }}>
               Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />
