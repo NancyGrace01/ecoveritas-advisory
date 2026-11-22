@@ -81,11 +81,10 @@ const FREE_TOOLS = [
   { path:'/tools/ifrs-readiness',       name:'IFRS S1 & S2 Readiness',         time:'10 min', color:'#2ECC71' },
   { path:'/tools/carbon-footprint',     name:'Carbon Footprint Calculator',     time:'5 min',  color:'#2ECC71' },
   { path:'/tools/qnv2030',              name:'QNV 2030 Alignment Score',        time:'6 min',  color:'#0FA3B1' },
-  { path:'/tools/eia',                  name:'Environmental Impact Score',      time:'8 min',  color:'#0FA3B1' },
+  { path:'/tools/eia',                  name:'Environmental Impact Score',      time:'25 min', color:'#0FA3B1' },
   { path:'/tools/corporate-governance', name:'Corporate Governance Index',      time:'10 min', color:'#0FA3B1' },
   { path:'/tools/qse-esg',              name:'QSE ESG Alignment & Readiness',   time:'10 min', color:'#0FA3B1' },
   { path:'/tools/esms',                 name:'ESMS Self Assessment',            time:'12 min', color:'#0FA3B1' },
-  { path:'/tools/esia-quality',         name:'ESIA Quality Assessment',         time:'20 min', color:'#0FA3B1' },
 ]
 
 export default function HomePage() {
@@ -165,7 +164,7 @@ export default function HomePage() {
               Complete ESG Coverage.
             </h1>
             <p className="text-lg leading-relaxed max-w-2xl mx-auto" style={{ color: '#8892A4' }}>
-              Ecoveritas Advisory connects Qatar's most comprehensive ESG ecosystem — Ecoreporting for compliance reporting, EcoGap for gap analysis, and EcoStart-up for startup planning. Plus 9 free assessment tools you can use right now.
+              Ecoveritas Advisory connects Qatar's most comprehensive ESG ecosystem — Ecoreporting for compliance reporting, EcoGap for gap analysis, and EcoStart-up for startup planning. Plus 8 free assessment tools you can use right now.
             </p>
           </div>
 
@@ -223,7 +222,7 @@ export default function HomePage() {
               <div className="inline-block text-xs font-bold tracking-widest uppercase mb-2 px-3 py-1 rounded-full" style={{ color: '#2ECC71', backgroundColor: 'rgba(46,204,113,0.08)' }}>
                 Free Assessment Tools
               </div>
-              <h2 className="text-3xl font-black">9 Free ESG Assessments</h2>
+              <h2 className="text-3xl font-black">8 Free ESG Assessments</h2>
               <p className="text-sm mt-1" style={{ color: '#8892A4' }}>Complete any tool for an instant score. No account required.</p>
             </div>
             <Link to="/tools" className="hidden sm:flex items-center gap-2 text-sm font-bold px-4 py-2 rounded-xl border"
@@ -250,7 +249,7 @@ export default function HomePage() {
 
           <div className="text-center mt-6">
             <Link to="/tools" className="text-sm font-bold" style={{ color: '#2ECC71' }}>
-              View all 9 tools + Strategic Canvases →
+              View all 8 tools + Strategic Canvases →
             </Link>
           </div>
         </div>
@@ -316,7 +315,7 @@ export default function HomePage() {
           <div className="grid grid-cols-3 gap-6">
             {[
               { value:'3', label:'Connected Platforms' },
-              { value:'9', label:'Free Assessment Tools' },
+              { value:'8', label:'Free Assessment Tools' },
               { value:'100%', label:'Qatar-Focused' },
             ].map((s, i) => (
               <div key={i}>
