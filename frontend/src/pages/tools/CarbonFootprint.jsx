@@ -565,6 +565,7 @@ export default function CarbonFootprint() {
 }
 
 function CarbonFootprintTool() {
+  const isMobile = useIsMobile()
   const [loaded, setLoaded] = useState(false)
   const [sampleMode, setSampleMode] = useState(true)
   const [dismissedSampleBanner, setDismissedSampleBanner] = useState(false)
@@ -964,7 +965,7 @@ function CarbonFootprintTool() {
             <div style={{ fontSize: 15, fontWeight: 800, color: WHITE, marginBottom: 2 }}>Your organisation</div>
             <div style={{ fontSize: 12, color: MUTED, marginBottom: 18 }}>Tell us a little about you — this calibrates defaults and benchmarks.</div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 16, marginBottom: 16 }}>
               <div>
                 <label style={{ fontSize: 11, fontWeight: 700, color: MUTED, display: 'block', marginBottom: 6 }}>SECTOR</label>
                 <select value={sector} onChange={e => setSector(e.target.value)}
@@ -1379,7 +1380,7 @@ function CarbonFootprintTool() {
                   </button>
                 ))}
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 10 }}>
                 <div style={{ backgroundColor: CARD2, borderRadius: 10, padding: 12 }}>
                   <div style={{ fontSize: 18, fontWeight: 800, color: WHITE }}>{denomValue > 0 ? fmt(intensity) : '—'}</div>
                   <div style={{ fontSize: 10.5, color: MUTED, marginTop: 2 }}>{DENOM_KEYS.find(d => d.key === intensityDenom)?.suffix}</div>
