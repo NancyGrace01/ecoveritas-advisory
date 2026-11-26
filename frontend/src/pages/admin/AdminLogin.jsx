@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { Shield, ArrowRight } from 'lucide-react'
+import { useIsMobile } from '../../hooks/useIsMobile'
 
 const BG     = '#0A0A0F'
 const CARD   = '#111118'
@@ -14,6 +15,7 @@ export default function AdminLogin() {
   const [form, setForm] = useState({ email: '', password: '' })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const isMobile = useIsMobile()
 
   const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
 
@@ -66,7 +68,7 @@ export default function AdminLogin() {
       </div>
 
       {/* Card */}
-      <div style={{ width: '100%', maxWidth: 420, backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 20, padding: '40px 36px' }}>
+      <div style={{ width: '100%', maxWidth: 420, backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 20, padding: isMobile ? '28px 20px' : '40px 36px' }}>
         <h1 style={{ fontSize: 24, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Sign in</h1>
         <p style={{ fontSize: 13, color: MUTED, margin: '0 0 32px' }}>Staff accounts only</p>
 

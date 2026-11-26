@@ -20,6 +20,7 @@ import {
   Flame, Zap, Globe2, RotateCcw, CheckCircle, ArrowRight, TrendingDown,
   Building2, Briefcase, Users, Globe, BarChart3,
 } from 'lucide-react'
+import { useIsMobile } from '../../hooks/useIsMobile'
 
 /* ─────────────────────────────────────────────
  * Carbon Footprint Landing Page
@@ -82,10 +83,11 @@ const CF_OUTPUTS = [
 ]
 
 function CarbonLandingPage({ onStart }) {
+  const isMobile = useIsMobile()
   return (
     <div style={{ minHeight: '100vh', backgroundColor: CF_BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
       {/* Header */}
-      <div style={{ borderBottom: `1px solid ${CF_BORDER}`, padding: '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
+      <div style={{ borderBottom: `1px solid ${CF_BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: CARBON_ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <Leaf style={{ width: 18, height: 18, color: '#000' }} />
         </div>
@@ -95,7 +97,7 @@ function CarbonLandingPage({ onStart }) {
         </div>
       </div>
 
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '48px 32px 80px' }}>
+      <div style={{ maxWidth: 1100, margin: '0 auto', padding: isMobile ? '32px 16px 60px' : '48px 32px 80px' }}>
 
         {/* Hero */}
         <div style={{ textAlign: 'center', marginBottom: 64 }}>
@@ -104,7 +106,7 @@ function CarbonLandingPage({ onStart }) {
             <span style={{ fontSize: 12, color: CF_MUTED, letterSpacing: '0.08em' }}>DEFRA 2025 · GHG Protocol · ISO 14064</span>
           </div>
 
-          <h1 style={{ fontSize: 42, fontWeight: 900, color: CF_WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
+          <h1 style={{ fontSize: isMobile ? 28 : 42, fontWeight: 900, color: CF_WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
             Understand your business<br />
             <span style={{ color: CARBON_ACCENT }}>carbon footprint in minutes</span>
           </h1>
@@ -126,6 +128,7 @@ function CarbonLandingPage({ onStart }) {
               padding: '16px 40px', borderRadius: 12, border: 'none',
               background: `linear-gradient(135deg, ${CARBON_ACCENT}, #1ABC9C)`,
               color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer',
+              width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined,
             }}>
             Calculate My Carbon Footprint <ArrowRight style={{ width: 16, height: 16 }} />
           </button>
@@ -133,11 +136,11 @@ function CarbonLandingPage({ onStart }) {
 
         {/* What it measures */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: CF_WHITE, margin: '0 0 8px' }}>What it measures</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: CF_WHITE, margin: '0 0 8px' }}>What it measures</h2>
           <p style={{ fontSize: 14, color: CF_MUTED, margin: '0 0 32px' }}>
             Full Scope 1, 2, and 3 coverage; all 15 GHG Protocol Scope 3 categories; using DEFRA 2025 conversion factors.
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
             {SCOPE_ITEMS.map((s, i) => (
               <div key={i} style={{ backgroundColor: CF_CARD, border: `1px solid ${CF_BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
                 <div style={{ backgroundColor: s.color + '15', borderBottom: `1px solid ${s.color}30`, padding: '18px 24px' }}>
@@ -162,11 +165,11 @@ function CarbonLandingPage({ onStart }) {
 
         {/* Methodology */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: CF_WHITE, margin: '0 0 8px' }}>Methodology & standards</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: CF_WHITE, margin: '0 0 8px' }}>Methodology & standards</h2>
           <p style={{ fontSize: 14, color: CF_MUTED, margin: '0 0 28px', lineHeight: 1.7 }}>
             Emissions are calculated using the formula: <strong style={{ color: CF_WHITE }}>Activity Data × Emission Factor = Carbon Emissions (kg CO₂e)</strong>. All results are expressed in kilograms of carbon dioxide equivalent, allowing different greenhouse gases to be converted into a common metric.
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
             {CF_STANDARDS.map((s, i) => (
               <div key={i} style={{ backgroundColor: CF_CARD, border: `1px solid ${CF_BORDER}`, borderRadius: 14, padding: '22px 20px' }}>
                 <div style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: CARBON_ACCENT, marginBottom: 12 }} />
@@ -185,10 +188,10 @@ function CarbonLandingPage({ onStart }) {
 
         {/* What you get */}
         <section style={{ marginBottom: 64 }}>
-          <div style={{ backgroundColor: CF_CARD, border: `1px solid ${CF_BORDER}`, borderRadius: 16, padding: '36px 40px' }}>
-            <h2 style={{ fontSize: 26, fontWeight: 800, color: CF_WHITE, margin: '0 0 8px' }}>What you get</h2>
+          <div style={{ backgroundColor: CF_CARD, border: `1px solid ${CF_BORDER}`, borderRadius: 16, padding: isMobile ? '28px 24px' : '36px 40px' }}>
+            <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: CF_WHITE, margin: '0 0 8px' }}>What you get</h2>
             <p style={{ fontSize: 14, color: CF_MUTED, margin: '0 0 28px' }}>After completing the calculator you receive:</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
               {CF_OUTPUTS.map((item, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                   <CheckCircle style={{ width: 18, height: 18, color: CARBON_ACCENT, flexShrink: 0, marginTop: 1 }} />
@@ -201,11 +204,11 @@ function CarbonLandingPage({ onStart }) {
 
         {/* Who it's for */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: CF_WHITE, margin: '0 0 8px' }}>Who it's for</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: CF_WHITE, margin: '0 0 8px' }}>Who it's for</h2>
           <p style={{ fontSize: 14, color: CF_MUTED, margin: '0 0 28px' }}>
             Any business wanting to understand and baseline its carbon impact; from startups to multinationals.
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
             {CF_AUDIENCE.map((aud, i) => {
               const Icon = aud.icon
               return (
@@ -223,11 +226,11 @@ function CarbonLandingPage({ onStart }) {
 
         {/* Bottom CTA */}
         <section>
-          <div style={{ backgroundColor: CF_CARD, border: `1px solid ${CF_BORDER}`, borderRadius: 20, padding: '48px 40px', textAlign: 'center' }}>
+          <div style={{ backgroundColor: CF_CARD, border: `1px solid ${CF_BORDER}`, borderRadius: 20, padding: isMobile ? '32px 20px' : '48px 40px', textAlign: 'center' }}>
             <div style={{ fontSize: 11, fontWeight: 700, color: CARBON_ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>
               FREE · SCOPE 1, 2 & 3 · DEFRA 2025 FACTORS
             </div>
-            <h2 style={{ fontSize: 32, fontWeight: 900, color: CF_WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>
+            <h2 style={{ fontSize: isMobile ? 22 : 32, fontWeight: 900, color: CF_WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>
               You cannot manage what you do not measure
             </h2>
             <p style={{ fontSize: 15, color: CF_MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
@@ -240,6 +243,7 @@ function CarbonLandingPage({ onStart }) {
                 padding: '18px 40px', borderRadius: 12, border: 'none',
                 background: `linear-gradient(135deg, ${CARBON_ACCENT}, #1ABC9C)`,
                 color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer',
+                width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined,
               }}>
               Calculate My Footprint <ArrowRight style={{ width: 16, height: 16 }} />
             </button>

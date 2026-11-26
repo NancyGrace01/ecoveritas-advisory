@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Plus, Edit2, Trash2, ChevronUp, ChevronDown, X, Check } from 'lucide-react'
+import { useIsMobile } from '../../hooks/useIsMobile'
 
 const BG     = '#0A0A0F'
 const CARD   = '#111118'
@@ -45,6 +46,7 @@ export default function GuidesAdmin() {
   const [form, setForm] = useState(EMPTY_FORM)
   const [editingId, setEditingId] = useState(null)
   const [saving, setSaving] = useState(false)
+  const isMobile = useIsMobile()
 
   const fetchItems = () => {
     setLoading(true)
@@ -114,7 +116,7 @@ export default function GuidesAdmin() {
   }
 
   return (
-    <div style={{ padding: '32px 40px', maxWidth: 1100 }}>
+    <div style={{ padding: isMobile ? '20px 16px' : '32px 40px', maxWidth: 1100 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 32 }}>
         <div>
           <h1 style={{ fontSize: 24, fontWeight: 800, color: WHITE, margin: 0 }}>Guides</h1>
@@ -189,6 +191,7 @@ export default function GuidesAdmin() {
 
       {/* Table */}
       {!loading && !error && (
+        <div style={{ overflowX: 'auto' }}>
         <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
@@ -237,6 +240,7 @@ export default function GuidesAdmin() {
               )}
             </tbody>
           </table>
+        </div>
         </div>
       )}
     </div>

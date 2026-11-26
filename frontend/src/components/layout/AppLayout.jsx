@@ -5,6 +5,7 @@ import {
   BookOpen, Library, ChevronDown, ChevronRight, Menu, LogOut,
   Leaf, Bell, Search, Settings, Layers, ExternalLink, Mail
 } from 'lucide-react'
+import { useIsMobile } from '../../hooks/useIsMobile'
 
 const NAV = [
   {
@@ -67,7 +68,7 @@ const BG_SIDEBAR = '#0D0D15'
 const BORDER = '#1A1A24'
 const MUTED = '#8892A4'
 
-function NavItem({ item, collapsed }) {
+function NavItem({ item, collapsed, onClose }) {
   const location = useLocation()
   const [open, setOpen] = useState(false)
 
@@ -163,6 +164,7 @@ function NavItem({ item, collapsed }) {
                   const ChildIcon = child.icon
                   return (
                     <Link key={child.path} to={child.path}
+                      onClick={() => onClose && onClose()}
                       className="flex items-center gap-2.5 px-2 py-2 rounded-lg text-xs font-medium transition-all"
                       style={{ color: isChildActive ? EMERALD : MUTED, backgroundColor: isChildActive ? 'rgba(46,204,113,0.08)' : 'transparent' }}
                       onMouseEnter={e => { if (!isChildActive) { e.currentTarget.style.color = '#FFF'; e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.04)' } }}
@@ -187,6 +189,7 @@ function NavItem({ item, collapsed }) {
     return (
       <Link to={item.path} title={collapsed ? item.label : ''}
         className="flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all relative"
+        onClick={() => onClose && onClose()}
         style={{ backgroundColor: isActive ? 'rgba(46,204,113,0.1)' : 'transparent', color: isActive ? EMERALD : MUTED }}
         onMouseEnter={e => { if (!isActive) { e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.04)'; e.currentTarget.style.color = '#FFF' } }}
         onMouseLeave={e => { if (!isActive) { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = MUTED } }}>
@@ -203,6 +206,7 @@ function NavItem({ item, collapsed }) {
 export default function AppLayout() {
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const isMobile = useIsMobile()
   const sidebarW = collapsed ? '72px' : '256px'
 
   return (
@@ -240,7 +244,7 @@ export default function AppLayout() {
 
         {/* Nav */}
         <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-0.5">
-          {NAV.map((item, i) => <NavItem key={i} item={item} collapsed={collapsed} />)}
+          {NAV.map((item, i) => <NavItem key={i} item={item} collapsed={collapsed} onClose={() => setMobileOpen(false)} />)}
 
           {/* Eco Ecosystem quick links */}
           {!collapsed && (
@@ -276,7 +280,7 @@ export default function AppLayout() {
       </aside>
 
       {/* Main */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden" style={{ width: isMobile ? '100%' : undefined }}>
         {/* Top bar */}
         <header className="h-16 flex items-center justify-between px-6 border-b flex-shrink-0"
           style={{ backgroundColor: BG_SIDEBAR, borderColor: BORDER }}>
@@ -284,10 +288,12 @@ export default function AppLayout() {
             <button onClick={() => setMobileOpen(v => !v)} className="lg:hidden p-2 rounded-lg" style={{ color: MUTED }}>
               <Menu style={{ width: 20, height: 20 }} />
             </button>
-            <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl border" style={{ borderColor: BORDER, backgroundColor: '#111118' }}>
-              <Search style={{ width: 14, height: 14, color: MUTED }} />
-              <input placeholder="Search tools, guides..." className="bg-transparent text-sm outline-none w-44" style={{ color: '#FFF' }} />
-            </div>
+            {!isMobile && (
+              <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl border" style={{ borderColor: BORDER, backgroundColor: '#111118' }}>
+                <Search style={{ width: 14, height: 14, color: MUTED }} />
+                <input placeholder="Search tools, guides..." className="bg-transparent text-sm outline-none w-44" style={{ color: '#FFF' }} />
+              </div>
+            )}
           </div>
           <div className="flex items-center gap-3">
             <a href="https://ecoreporting.org" target="_blank" rel="noreferrer"

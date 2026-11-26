@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useSEO } from '../hooks/useSEO'
+import { useIsMobile } from '../hooks/useIsMobile'
 import {
   ArrowRight, CheckCircle, FileText, Leaf, BarChart2,
   Target, TrendingUp, Shield, ExternalLink, Award, Layers,
   Globe, ChevronRight, Map, Wind, Building2, Search,
-  Rocket, BookOpen, DollarSign, Users, GraduationCap
+  Rocket, BookOpen, DollarSign, Users, GraduationCap, Menu, X
 } from 'lucide-react'
 
 // Animated ESG score ring
@@ -81,7 +82,7 @@ const FREE_TOOLS = [
   { path:'/tools/ifrs-readiness',       name:'IFRS S1 & S2 Readiness',         time:'10 min', color:'#2ECC71' },
   { path:'/tools/carbon-footprint',     name:'Carbon Footprint Calculator',     time:'5 min',  color:'#2ECC71' },
   { path:'/tools/qnv2030',              name:'QNV 2030 Alignment Score',        time:'6 min',  color:'#0FA3B1' },
-  { path:'/tools/eia',                  name:'Environmental Impact Score',      time:'25 min', color:'#0FA3B1' },
+  { path:'/tools/eia',                  name:'Environmental Impact Assessment Score', time:'25 min', color:'#0FA3B1' },
   { path:'/tools/corporate-governance', name:'Corporate Governance Index',      time:'10 min', color:'#0FA3B1' },
   { path:'/tools/qse-esg',              name:'QSE ESG Alignment & Readiness',   time:'10 min', color:'#0FA3B1' },
   { path:'/tools/esms',                 name:'ESMS Self Assessment',            time:'12 min', color:'#0FA3B1' },
@@ -89,6 +90,8 @@ const FREE_TOOLS = [
 
 export default function HomePage() {
   const [scrolled, setScrolled] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const isMobile = useIsMobile()
 
   useSEO({
     title: 'Ecoveritas Advisory — Qatar ESG Hub | Ecoreporting, EcoGap & EcoStart-up',
@@ -137,8 +140,22 @@ export default function HomePage() {
               style={{ backgroundColor: '#2ECC71', color: '#000' }}>
               Free Tools
             </Link>
+            <button onClick={() => setMobileMenuOpen(v => !v)} className="md:hidden p-2 rounded-lg" style={{ color: '#8892A4' }}>
+              {mobileMenuOpen ? <X style={{ width: 20, height: 20 }} /> : <Menu style={{ width: 20, height: 20 }} />}
+            </button>
           </div>
         </div>
+        {/* Mobile nav dropdown */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t px-6 py-4 flex flex-col gap-3" style={{ backgroundColor: 'rgba(10,10,15,0.98)', borderColor: '#1E1E2E' }}>
+            {[['#ecosystem','Ecosystem'],['#tools','Tools'],['#services','Services'],['#about','About']].map(([href, label]) => (
+              <a key={label} href={href} onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium" style={{ color: '#8892A4' }}>{label}</a>
+            ))}
+            <Link to="/guides" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium" style={{ color: '#8892A4' }}>Guides</Link>
+            <Link to="/resources" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium" style={{ color: '#8892A4' }}>Resources</Link>
+            <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium" style={{ color: '#8892A4' }}>Contact Us</Link>
+          </div>
+        )}
       </nav>
 
       {/* ── HERO — Hub positioning, ecosystem front and centre ── */}
@@ -158,7 +175,7 @@ export default function HomePage() {
 
           {/* Headline */}
           <div className="text-center max-w-4xl mx-auto mb-6">
-            <h1 className="text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight mb-4">
+            <h1 className="font-black leading-[1.05] tracking-tight mb-4" style={{ fontSize: isMobile ? 32 : 52 }}>
               One Hub.<br />
               <span style={{ color: '#2ECC71' }}>Three Platforms.</span><br />
               Complete ESG Coverage.
@@ -312,7 +329,7 @@ export default function HomePage() {
           <p className="text-lg leading-relaxed mb-8" style={{ color: '#8892A4' }}>
             Ecoveritas Advisory is not a standalone platform — it's a hub. We connect Qatar and GCC organisations to the right tool for their ESG journey: whether that's comprehensive reporting on Ecoreporting, compliance gap analysis on EcoGap, or business planning on EcoStart-up.
           </p>
-          <div className="grid grid-cols-3 gap-6">
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: 24 }}>
             {[
               { value:'3', label:'Connected Platforms' },
               { value:'8', label:'Free Assessment Tools' },

@@ -5,6 +5,7 @@
  */
 import { useState } from 'react'
 import { BarChart2, RefreshCw, X, ArrowRight, CheckCircle, Building2, Briefcase, Users, Shield, TrendingUp, Leaf } from 'lucide-react'
+import { useIsMobile } from '../../hooks/useIsMobile'
 
 const ACCENT = '#0FA3B1'
 const BG     = '#0A0A0F'
@@ -160,10 +161,11 @@ const STATS = [
 ]
 
 function QSELandingPage({ onStart }) {
+  const isMobile = useIsMobile()
   return (
     <div style={{ minHeight: '100vh', backgroundColor: BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
       {/* Header */}
-      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
+      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <BarChart2 style={{ width: 18, height: 18, color: '#000' }} />
         </div>
@@ -173,7 +175,7 @@ function QSELandingPage({ onStart }) {
         </div>
       </div>
 
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '48px 32px 80px' }}>
+      <div style={{ maxWidth: 1100, margin: '0 auto', padding: isMobile ? '32px 16px 60px' : '48px 32px 80px' }}>
 
         {/* Hero */}
         <div style={{ textAlign: 'center', marginBottom: 64 }}>
@@ -181,7 +183,7 @@ function QSELandingPage({ onStart }) {
             <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: ACCENT }} />
             <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>Free · No sign-up required · Instant results</span>
           </div>
-          <h1 style={{ fontSize: 42, fontWeight: 900, color: WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
+          <h1 style={{ fontSize: isMobile ? 28 : 42, fontWeight: 900, color: WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
             Check your readiness for<br />
             <span style={{ color: ACCENT }}>QSE ESG Disclosure Guidelines</span>
           </h1>
@@ -193,16 +195,16 @@ function QSELandingPage({ onStart }) {
               <div key={label} style={{ backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 24, padding: '8px 20px', fontSize: 13, color: WHITE, fontWeight: 600 }}>{label}</div>
             ))}
           </div>
-          <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '16px 40px', borderRadius: 12, border: 'none', background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer' }}>
+          <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '16px 40px', borderRadius: 12, border: 'none', background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer', width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined }}>
             Start Free QSE ESG Assessment <ArrowRight style={{ width: 16, height: 16 }} />
           </button>
         </div>
 
         {/* What it covers */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>What it covers</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>What it covers</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>Three disclosure pillars covering the full scope of QSE ESG mandatory guidelines; with QSE-exact pillar weights.</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
             {DIMENSIONS.map(dim => {
               const Icon = dim.icon
               return (
@@ -232,7 +234,7 @@ function QSELandingPage({ onStart }) {
 
         {/* Maturity scale */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>QSE ESG Readiness Maturity Scale</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>QSE ESG Readiness Maturity Scale</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>Five maturity levels measuring disclosure quality, completeness, and strategic ESG integration.</p>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
             {MATURITY_SCALE.map((row, i) => (
@@ -249,7 +251,7 @@ function QSELandingPage({ onStart }) {
 
         {/* Why it matters */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Why it matters</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Why it matters</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px', maxWidth: 700, lineHeight: 1.7 }}>
             QSE ESG Disclosure Guidelines are mandatory for all Qatar Stock Exchange-listed companies. ESG scores are publicly visible on the QSE platform and directly affect institutional investor perception, capital allocation decisions, and analyst coverage. Companies that lead on ESG disclosure attract better financing terms, broader investor interest, and stronger market positioning.
           </p>
@@ -265,10 +267,10 @@ function QSELandingPage({ onStart }) {
 
         {/* What you get */}
         <section style={{ marginBottom: 64 }}>
-          <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, padding: '36px 40px' }}>
-            <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>What you get</h2>
+          <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, padding: isMobile ? '28px 24px' : '36px 40px' }}>
+            <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>What you get</h2>
             <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>After completing the assessment you receive:</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
               {OUTPUTS.map((item, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                   <CheckCircle style={{ width: 18, height: 18, color: ACCENT, flexShrink: 0, marginTop: 1 }} />
@@ -281,9 +283,9 @@ function QSELandingPage({ onStart }) {
 
         {/* Who it's for */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Who it's for</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Who it's for</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>Any organisation listed on the Qatar Stock Exchange, or preparing to be.</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
             {AUDIENCE.map((aud, i) => {
               const Icon = aud.icon
               return (
@@ -301,13 +303,13 @@ function QSELandingPage({ onStart }) {
 
         {/* Bottom CTA */}
         <section>
-          <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 20, padding: '48px 40px', textAlign: 'center' }}>
+          <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 20, padding: isMobile ? '32px 20px' : '48px 40px', textAlign: 'center' }}>
             <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>FREE · 32 QUESTIONS · INSTANT RESULTS</div>
-            <h2 style={{ fontSize: 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>Know your QSE ESG readiness score</h2>
+            <h2 style={{ fontSize: isMobile ? 22 : 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>Know your QSE ESG readiness score</h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
               Answer 32 questions across Environmental, Social, and Governance pillars and get your weighted QSE ESG readiness score with maturity level, pillar breakdown, and a prioritised improvement roadmap; entirely free.
             </p>
-            <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '18px 40px', borderRadius: 12, border: 'none', background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer' }}>
+            <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '18px 40px', borderRadius: 12, border: 'none', background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer', width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined }}>
               Start Free QSE ESG Assessment <ArrowRight style={{ width: 16, height: 16 }} />
             </button>
           </div>
@@ -322,6 +324,7 @@ function QSELandingPage({ onStart }) {
  * Interactive Tool
  * ───────────────────────────────────────────── */
 function QSEAssessmentTool() {
+  const isMobile = useIsMobile()
   const [answers, setAnswers]   = useState({})
   const [showModal, setShowModal] = useState(false)
   const [lead, setLead]         = useState({ name: '', email: '' })
@@ -347,7 +350,7 @@ function QSEAssessmentTool() {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
       {/* Header */}
-      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
+      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <BarChart2 style={{ width: 18, height: 18, color: '#000' }} />
         </div>
@@ -357,10 +360,34 @@ function QSEAssessmentTool() {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 0, maxWidth: 1400, margin: '0 auto' }}>
+      <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: 0, maxWidth: 1400, margin: '0 auto' }}>
+
+        {/* Mobile score panel */}
+        {isMobile && (
+          <div style={{ padding: '16px 16px 0' }}>
+            <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20, marginBottom: 16 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>Progress</span>
+                <span style={{ fontSize: 14, fontWeight: 800, color: progress === 100 ? ACCENT : MUTED }}>{progress}%</span>
+              </div>
+              <div style={{ height: 8, backgroundColor: CARD2, borderRadius: 10, overflow: 'hidden', marginBottom: 20 }}>
+                <div style={{ height: '100%', backgroundColor: progress === 100 ? ACCENT : MUTED, width: `${progress}%`, transition: 'all 0.3s' }} />
+              </div>
+              <div style={{ textAlign: 'center', paddingTop: 16, borderTop: `1px solid ${BORDER}` }}>
+                <div style={{ fontSize: 48, fontWeight: 900, color: totalScore > 0 ? maturity.color : MUTED, lineHeight: 1 }}>{totalScore}</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: MUTED, marginTop: 6 }}>QSE ESG READINESS SCORE</div>
+                {totalScore > 0 && (
+                  <div style={{ marginTop: 12, padding: '6px 14px', borderRadius: 20, backgroundColor: maturity.color + '15', display: 'inline-block' }}>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: maturity.color }}>{maturity.label}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Left: questions */}
-        <div style={{ flex: 1, padding: '32px 40px', minWidth: 0 }}>
+        <div style={{ flex: 1, padding: isMobile ? '0 16px 32px' : '32px 40px', minWidth: 0 }}>
           <h1 style={{ fontSize: 26, fontWeight: 900, color: WHITE, margin: '0 0 6px' }}>QSE ESG Alignment & Readiness</h1>
           <p style={{ color: MUTED, fontSize: 14, margin: '0 0 28px', lineHeight: 1.6 }}>
             Assess your organisation's compliance and readiness across the three QSE ESG disclosure pillars. Scores update in real-time using QSE-mandated pillar weights: Environmental 35%, Social 35%, Governance 30%.
@@ -393,7 +420,7 @@ function QSEAssessmentTool() {
                         <div style={{ fontSize: 14, color: WHITE, marginBottom: 10, lineHeight: 1.5 }}>
                           <span style={{ color: MUTED, marginRight: 8 }}>{qi + 1}.</span>{q}
                         </div>
-                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                        <div style={isMobile ? { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 } : { display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                           {SCALE.map(opt => (
                             <button key={opt.value} onClick={() => setAnswer(sec.key, qi, opt.value)}
                               style={{
@@ -429,7 +456,7 @@ function QSEAssessmentTool() {
         </div>
 
         {/* Right: sticky score panel */}
-        <div style={{ width: 340, flexShrink: 0, padding: '32px 24px 32px 0' }}>
+        {!isMobile && <div style={{ width: 340, flexShrink: 0, padding: '32px 24px 32px 0' }}>
           <div style={{ position: 'sticky', top: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
 
             {/* Progress */}
@@ -477,7 +504,7 @@ function QSEAssessmentTool() {
               </button>
             </div>
           </div>
-        </div>
+        </div>}
       </div>
 
       {/* Results Modal */}

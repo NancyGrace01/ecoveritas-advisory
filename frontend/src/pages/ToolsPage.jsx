@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ExternalLink, ArrowRight, BarChart2, FileText, Leaf, TrendingUp, Shield, Award, Target, CheckSquare } from 'lucide-react'
 import api from '../utils/api'
+import { useIsMobile } from '../hooks/useIsMobile'
 
 const EMERALD = '#2ECC71'
 const TEAL = '#0FA3B1'
@@ -165,7 +166,7 @@ const ECOGAP_TOOLS = [
     path: '/tools/qnv2030',
   },
   {
-    key: 'eia', name: 'Environmental Impact Score', illustration: 'eia', color: TEAL,
+    key: 'eia', name: 'Environmental Impact Assessment Score', illustration: 'eia', color: TEAL,
     badge: 'Assessment', time: '8 min',
     desc: 'Score your EIA process quality across governance, stakeholder consultation, and mitigation.',
     tags: ['EIA', 'IFC Standards'],
@@ -338,6 +339,7 @@ function SectionHeader({ title, subtitle, platform, platformUrl, color }) {
 
 export default function ToolsPage() {
   const [loadingKey, setLoadingKey] = useState(null)
+  const isMobile = useIsMobile()
 
   async function handleEcoGapLaunch(toolSlug) {
     setLoadingKey(toolSlug)
@@ -432,7 +434,7 @@ export default function ToolsPage() {
             </div>
             <div className="p-6">
               <p className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: MUTED }}>Available Canvases Include</p>
-              <div className="grid grid-cols-2 gap-2">
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)', gap: 8 }}>
                 {[
                   'Business Model Canvas', 'Lean Canvas', 'Startup Canvas',
                   'Value Proposition Canvas', 'TOWS Matrix', 'SWOT Analysis',

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Mail, Send, Calendar, CheckCircle, Phone, MapPin } from 'lucide-react'
+import { useIsMobile } from '../hooks/useIsMobile'
 
 const EMERALD = '#2ECC71'
 const CARD = '#111118'
@@ -26,6 +27,7 @@ export default function ContactPage() {
   const [demoSent, setDemoSent] = useState(false)
   const [sending, setSending] = useState(false)
   const [activeTab, setActiveTab] = useState('contact')
+  const isMobile = useIsMobile()
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -83,7 +85,7 @@ export default function ContactPage() {
       </div>
 
       {/* Tab switcher */}
-      <div className="flex gap-2 mb-8">
+      <div className="flex gap-2 mb-8" style={{ flexWrap: 'wrap' }}>
         {[
           { key:'contact', label:'Send a Message', icon: Send },
           { key:'demo',    label:'Request a Demo', icon: Calendar },
@@ -121,7 +123,7 @@ export default function ContactPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="rounded-2xl border p-6 space-y-4" style={{ backgroundColor: CARD, borderColor: BORDER }}>
-                <div className="grid grid-cols-2 gap-4">
+                <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 16 }}>
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: MUTED }}>Full Name *</label>
                     <input required value={form.name} onChange={e => setForm(p => ({...p, name: e.target.value}))}
@@ -184,7 +186,7 @@ export default function ContactPage() {
                   <p className="text-sm font-semibold text-white mb-1">What to expect in a demo</p>
                   <p className="text-xs" style={{ color: MUTED }}>A 30-minute live walkthrough of the Eco Ecosystem platforms — tailored to your organisation's ESG priorities. We'll show you Ecoreporting, EcoGap, and EcoStart-up and answer your questions live.</p>
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 16 }}>
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: MUTED }}>Full Name *</label>
                     <input required value={demoForm.name} onChange={e => setDemoForm(p => ({...p, name: e.target.value}))}

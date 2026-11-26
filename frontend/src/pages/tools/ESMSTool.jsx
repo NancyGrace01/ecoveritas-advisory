@@ -5,6 +5,7 @@
  */
 import { useState } from 'react'
 import { Shield, RefreshCw, X, ArrowRight, CheckCircle, Building2, Briefcase, Users, Globe, TrendingUp, BarChart3 } from 'lucide-react'
+import { useIsMobile } from '../../hooks/useIsMobile'
 
 const ACCENT = '#0FA3B1'
 const BG     = '#0A0A0F'
@@ -144,6 +145,7 @@ function getMaturity(score) {
  * Landing Page
  * ───────────────────────────────────────────── */
 function ESMSLandingPage({ onStart }) {
+  const isMobile = useIsMobile()
   const MATURITY_SCALE = [
     { range: '0–20',   level: 'Critical Deficiency', color: '#EF4444', desc: 'ESMS is largely absent; urgent attention required across all nine elements' },
     { range: '21–40',  level: 'Early Stage',          color: '#F97316', desc: 'Basic ESMS elements exist but remain fragmented and informally managed' },
@@ -163,7 +165,7 @@ function ESMSLandingPage({ onStart }) {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
       {/* Header */}
-      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
+      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <Shield style={{ width: 18, height: 18, color: '#000' }} />
         </div>
@@ -173,7 +175,7 @@ function ESMSLandingPage({ onStart }) {
         </div>
       </div>
 
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '48px 32px 80px' }}>
+      <div style={{ maxWidth: 1100, margin: '0 auto', padding: isMobile ? '32px 16px 60px' : '48px 32px 80px' }}>
         {/* Hero */}
         <div style={{ textAlign: 'center', marginBottom: 64 }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 24, padding: '6px 16px', marginBottom: 24 }}>
@@ -181,7 +183,7 @@ function ESMSLandingPage({ onStart }) {
             <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>Free · IFC PS1 Aligned · Instant results</span>
           </div>
 
-          <h1 style={{ fontSize: 42, fontWeight: 900, color: WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
+          <h1 style={{ fontSize: isMobile ? 28 : 42, fontWeight: 900, color: WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
             Assess your ESMS maturity against<br />
             <span style={{ color: ACCENT }}>IFC Performance Standards</span>
           </h1>
@@ -196,16 +198,16 @@ function ESMSLandingPage({ onStart }) {
             ))}
           </div>
 
-          <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '16px 40px', borderRadius: 12, border: 'none', background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer' }}>
+          <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '16px 40px', borderRadius: 12, border: 'none', background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer', width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined }}>
             Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />
           </button>
         </div>
 
         {/* 9 domain cards */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Nine ESMS elements</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Nine ESMS elements</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>Each element is weighted equally, reflecting the IFC PS1 framework's balanced approach to E&S management.</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
             {SECTIONS.map((sec, i) => (
               <div key={sec.key} style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 14, padding: '20px 20px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
@@ -223,7 +225,7 @@ function ESMSLandingPage({ onStart }) {
 
         {/* Maturity scale */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>ESMS Maturity Scale</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>ESMS Maturity Scale</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>Five maturity bands mapped to real ESMS capability levels.</p>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
             {MATURITY_SCALE.map((row, i) => (
@@ -240,9 +242,9 @@ function ESMSLandingPage({ onStart }) {
 
         {/* Why it matters */}
         <section style={{ marginBottom: 64 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 24 }}>
             <div>
-              <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 16px' }}>Why it matters</h2>
+              <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 16px' }}>Why it matters</h2>
               <p style={{ fontSize: 14, color: MUTED, lineHeight: 1.7, margin: '0 0 16px' }}>
                 IFC Performance Standard 1 is the foundation for environmental and social risk management required by all IFC, QDB, and development finance institution lending. Lenders expect borrowers to have a functioning ESMS before approving financing.
               </p>
@@ -271,9 +273,9 @@ function ESMSLandingPage({ onStart }) {
 
         {/* Who it's for */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Who it's for</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Who it's for</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>Any organisation that needs a structured ESMS for financing, compliance, or operational risk management.</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
             {AUDIENCE.map((aud, i) => {
               const Icon = aud.icon
               return (
@@ -291,13 +293,13 @@ function ESMSLandingPage({ onStart }) {
 
         {/* Bottom CTA */}
         <section>
-          <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 20, padding: '48px 40px', textAlign: 'center' }}>
+          <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 20, padding: isMobile ? '32px 20px' : '48px 40px', textAlign: 'center' }}>
             <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>FREE · IFC PS1 ALIGNED · 50 QUESTIONS · INSTANT RESULTS</div>
-            <h2 style={{ fontSize: 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>Know your ESMS maturity score</h2>
+            <h2 style={{ fontSize: isMobile ? 22 : 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>Know your ESMS maturity score</h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
               Answer 50 questions across all nine IFC PS1 elements and receive your weighted ESMS maturity score with element breakdown and recommended next steps; entirely free.
             </p>
-            <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '18px 40px', borderRadius: 12, border: 'none', background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer' }}>
+            <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '18px 40px', borderRadius: 12, border: 'none', background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer', width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined }}>
               Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />
             </button>
           </div>
@@ -311,6 +313,7 @@ function ESMSLandingPage({ onStart }) {
  * Interactive assessment tool
  * ───────────────────────────────────────────── */
 function ESMSAssessmentTool() {
+  const isMobile = useIsMobile()
   const [answers, setAnswers] = useState({})
   const [showModal, setShowModal] = useState(false)
   const [lead, setLead] = useState({ name: '', email: '' })
@@ -337,7 +340,7 @@ function ESMSAssessmentTool() {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
       {/* Header */}
-      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
+      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <Shield style={{ width: 18, height: 18, color: '#000' }} />
         </div>
@@ -347,9 +350,29 @@ function ESMSAssessmentTool() {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 0, maxWidth: 1400, margin: '0 auto' }}>
+      <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: 0, maxWidth: 1400, margin: '0 auto' }}>
+
+        {/* Mobile score summary — above questions */}
+        {isMobile && (
+          <div style={{ padding: '16px 16px 0' }}>
+            <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 16, marginBottom: 8 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                <span style={{ fontWeight: 700, color: WHITE, fontSize: 14 }}>Progress</span>
+                <span style={{ color: MUTED, fontSize: 13 }}>{answered}/{TOTAL_Q}</span>
+              </div>
+              <div style={{ height: 6, backgroundColor: CARD2, borderRadius: 3, marginBottom: 4 }}>
+                <div style={{ height: 6, width: `${progress}%`, backgroundColor: ACCENT, borderRadius: 3, transition: 'width 0.3s' }} />
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
+                <span style={{ fontSize: 12, color: MUTED }}>{progress}% complete</span>
+                <span style={{ fontSize: 20, fontWeight: 900, color: maturity.color }}>{totalScore} <span style={{ fontSize: 11, fontWeight: 600 }}>{maturity.label}</span></span>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Left: questions */}
-        <div style={{ flex: 1, padding: '32px 40px', minWidth: 0 }}>
+        <div style={{ flex: 1, padding: isMobile ? '16px 16px' : '32px 40px', minWidth: 0 }}>
           <h1 style={{ fontSize: 26, fontWeight: 900, color: WHITE, margin: '0 0 6px' }}>ESMS Self-Assessment</h1>
           <p style={{ color: MUTED, fontSize: 14, margin: '0 0 28px', lineHeight: 1.6 }}>
             Evaluate your Environmental and Social Management System across all nine IFC Performance Standard 1 elements. Results update in real-time.
@@ -381,7 +404,7 @@ function ESMSAssessmentTool() {
                         <div style={{ fontSize: 14, color: WHITE, marginBottom: 10, lineHeight: 1.5 }}>
                           <span style={{ color: MUTED, marginRight: 8 }}>{qi + 1}.</span>{q}
                         </div>
-                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                        <div style={isMobile ? { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 } : { display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                           {SCALE.map(opt => (
                             <button key={opt.value} onClick={() => setAnswer(sec.key, qi, opt.value)}
                               style={{ padding: '8px 10px', borderRadius: 8, fontSize: 12, flex: '1 1 auto', minWidth: 90,
@@ -415,7 +438,7 @@ function ESMSAssessmentTool() {
         </div>
 
         {/* Right: sticky score panel */}
-        <div style={{ width: 340, flexShrink: 0, padding: '32px 24px 32px 0' }}>
+        {!isMobile && <div style={{ width: 340, flexShrink: 0, padding: '32px 24px 32px 0' }}>
           <div style={{ position: 'sticky', top: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
             {/* Progress */}
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
@@ -457,7 +480,7 @@ function ESMSAssessmentTool() {
               </button>
             </div>
           </div>
-        </div>
+        </div>}
       </div>
 
       {/* Results modal */}

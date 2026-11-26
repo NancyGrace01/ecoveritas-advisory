@@ -8,6 +8,7 @@ import {
   FileText, Shield, Users, TrendingUp, BarChart3, Building2,
   Briefcase, Globe, Award, CheckCircle, ArrowRight, RefreshCw, X
 } from 'lucide-react'
+import { useIsMobile } from '../../hooks/useIsMobile'
 
 const ACCENT = '#0FA3B1'
 const BG     = '#0A0A0F'
@@ -261,6 +262,7 @@ function getMaturity(score) {
  * Landing Page
  * ------------------------------------------------- */
 function EIALandingPage({ onStart }) {
+  const isMobile = useIsMobile()
   const MATURITY_SCALE = [
     { range: '85-100', level: 'Exceptional Quality', color: '#10B981', desc: 'Report meets or exceeds international best practice across all domains' },
     { range: '70-84',  level: 'High Quality',        color: '#22C55E', desc: 'Report demonstrates strong quality with minor gaps in specific domains' },
@@ -281,7 +283,7 @@ function EIALandingPage({ onStart }) {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
-      <div style={{ borderBottom: '1px solid ' + BORDER, padding: '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
+      <div style={{ borderBottom: '1px solid ' + BORDER, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <FileText style={{ width: 18, height: 18, color: '#000' }} />
         </div>
@@ -291,13 +293,13 @@ function EIALandingPage({ onStart }) {
         </div>
       </div>
 
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '48px 32px 80px' }}>
+      <div style={{ maxWidth: 1100, margin: '0 auto', padding: isMobile ? '32px 16px 60px' : '48px 32px 80px' }}>
         <div style={{ textAlign: 'center', marginBottom: 64 }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, backgroundColor: CARD2, border: '1px solid ' + BORDER, borderRadius: 24, padding: '6px 16px', marginBottom: 24 }}>
             <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: ACCENT }} />
             <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>Free · No sign-up required · Instant results</span>
           </div>
-          <h1 style={{ fontSize: 42, fontWeight: 900, color: WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
+          <h1 style={{ fontSize: isMobile ? 28 : 42, fontWeight: 900, color: WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
             Assess the quality of your ESIA report
           </h1>
           <p style={{ fontSize: 17, color: MUTED, maxWidth: 700, margin: '0 auto 12px', lineHeight: 1.7 }}>
@@ -308,15 +310,15 @@ function EIALandingPage({ onStart }) {
               <div key={label} style={{ backgroundColor: CARD2, border: '1px solid ' + BORDER, borderRadius: 24, padding: '8px 20px', fontSize: 13, color: WHITE, fontWeight: 600 }}>{label}</div>
             ))}
           </div>
-          <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '16px 40px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, ' + ACCENT + ', #0D7A85)', color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer' }}>
+          <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '16px 40px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, ' + ACCENT + ', #0D7A85)', color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer', width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined }}>
             Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />
           </button>
         </div>
 
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>What it covers</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>What it covers</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>Eight assessment domains weighted by their contribution to overall EIA quality.</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
             {DOMAINS.map((dom) => {
               const DomIcon = dom.icon
               return (
@@ -346,7 +348,7 @@ function EIALandingPage({ onStart }) {
         </section>
 
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>EIA Quality Maturity Scale</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>EIA Quality Maturity Scale</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>Six quality bands aligned to international EIA review standards.</p>
           <div style={{ backgroundColor: CARD, border: '1px solid ' + BORDER, borderRadius: 16, overflow: 'hidden' }}>
             {MATURITY_SCALE.map((row, i) => (
@@ -362,9 +364,9 @@ function EIALandingPage({ onStart }) {
         </section>
 
         <section style={{ marginBottom: 64 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 24 }}>
             <div>
-              <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 16px' }}>Why it matters</h2>
+              <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 16px' }}>Why it matters</h2>
               <p style={{ fontSize: 14, color: MUTED, lineHeight: 1.7, margin: '0 0 16px' }}>
                 ESIA quality directly affects financing decisions. Development Finance Institutions, commercial lenders applying the Equator Principles, and multilateral development banks require ESIA reports to meet international quality standards as a condition of project finance. Poor quality ESIAs delay approvals, trigger re-assessment requests, and increase project risk. Lenders, government reviewers, and procurement teams increasingly assess ESIA quality systematically; not just whether one exists.
               </p>
@@ -394,9 +396,9 @@ function EIALandingPage({ onStart }) {
         </section>
 
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Who it is for</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Who it is for</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>Any professional involved in developing, reviewing, financing, or evaluating ESIA reports.</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
             {AUDIENCE.map((aud, i) => {
               const AudIcon = aud.icon
               return (
@@ -413,13 +415,13 @@ function EIALandingPage({ onStart }) {
         </section>
 
         <section>
-          <div style={{ backgroundColor: CARD, border: '1px solid ' + BORDER, borderRadius: 20, padding: '48px 40px', textAlign: 'center' }}>
+          <div style={{ backgroundColor: CARD, border: '1px solid ' + BORDER, borderRadius: 20, padding: isMobile ? '32px 20px' : '48px 40px', textAlign: 'center' }}>
             <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>FREE · 81 QUESTIONS · INSTANT SCORE</div>
-            <h2 style={{ fontSize: 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>Assess your EIA report quality</h2>
+            <h2 style={{ fontSize: isMobile ? 22 : 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>Assess your EIA report quality</h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 560, margin: '0 auto 36px', lineHeight: 1.7 }}>
               Answer 81 questions across eight assessment domains and receive a weighted EIA Assessment Score aligned to IFC Performance Standards, Equator Principles, and World Bank OP 4.01; free and instant.
             </p>
-            <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '18px 40px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, ' + ACCENT + ', #0D7A85)', color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer' }}>
+            <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '18px 40px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, ' + ACCENT + ', #0D7A85)', color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer', width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined }}>
               Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />
             </button>
           </div>
@@ -435,6 +437,7 @@ function EIALandingPage({ onStart }) {
 function EIAToolInteractive() {
   const [answers, setAnswers] = useState({})
   const [showResults, setShowResults] = useState(false)
+  const isMobile = useIsMobile()
 
   const answered = Object.keys(answers).length
   const progress = Math.round((answered / TOTAL_Q) * 100)
@@ -463,7 +466,7 @@ function EIAToolInteractive() {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
-      <div style={{ borderBottom: '1px solid ' + BORDER, padding: '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
+      <div style={{ borderBottom: '1px solid ' + BORDER, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <FileText style={{ width: 18, height: 18, color: '#000' }} />
         </div>
@@ -473,8 +476,26 @@ function EIAToolInteractive() {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 0, maxWidth: 1400, margin: '0 auto' }}>
-        <div style={{ flex: 1, padding: '32px 40px', minWidth: 0 }}>
+      <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: 0, maxWidth: 1400, margin: '0 auto' }}>
+        {/* Score summary on mobile, above questions */}
+        {isMobile && (
+          <div style={{ padding: '16px 16px 0' }}>
+            <div style={{ backgroundColor: CARD, borderRadius: 16, border: '1px solid ' + BORDER, padding: 16, marginBottom: 8 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                <span style={{ fontWeight: 700, color: WHITE, fontSize: 14 }}>Progress</span>
+                <span style={{ color: MUTED, fontSize: 13 }}>{answered}/{TOTAL_Q}</span>
+              </div>
+              <div style={{ height: 6, backgroundColor: CARD2, borderRadius: 3, marginBottom: 4 }}>
+                <div style={{ height: 6, width: progress + '%', backgroundColor: ACCENT, borderRadius: 3, transition: 'width 0.3s' }} />
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
+                <span style={{ fontSize: 12, color: MUTED }}>{progress}% complete</span>
+                <span style={{ fontSize: 20, fontWeight: 900, color: maturity.color }}>{totalScore} <span style={{ fontSize: 11, fontWeight: 600 }}>{maturity.label}</span></span>
+              </div>
+            </div>
+          </div>
+        )}
+        <div style={{ flex: 1, padding: isMobile ? '16px 16px' : '32px 40px', minWidth: 0 }}>
           <h1 style={{ fontSize: 26, fontWeight: 900, color: WHITE, margin: '0 0 6px' }}>Environmental Impact Assessment Score</h1>
           <p style={{ color: MUTED, fontSize: 14, margin: '0 0 28px', lineHeight: 1.6 }}>
             Evaluate your EIA report across eight weighted domains aligned to IFC Performance Standards, Equator Principles, and World Bank OP 4.01. Scores update in real-time.
@@ -505,7 +526,7 @@ function EIAToolInteractive() {
                     return (
                       <div key={qi}>
                         <div style={{ fontSize: 14, color: WHITE, marginBottom: 10, lineHeight: 1.5 }}>{q}</div>
-                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                        <div style={isMobile ? { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 } : { display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                           {SCALE.map(opt => (
                             <button key={opt.value} onClick={() => setAnswer(dom.key, qi, opt.value)}
                               style={{
@@ -585,6 +606,8 @@ function EIAToolInteractive() {
           )}
         </div>
 
+        {/* Right: sticky score panel (desktop only) */}
+        {!isMobile && (
         <div style={{ width: 340, flexShrink: 0, padding: '32px 24px 32px 0' }}>
           <div style={{ position: 'sticky', top: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: '1px solid ' + BORDER, padding: 20 }}>
@@ -627,6 +650,7 @@ function EIAToolInteractive() {
             </div>
           </div>
         </div>
+        )}
       </div>
     </div>
   )
