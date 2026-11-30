@@ -188,16 +188,16 @@ const OUTPUTS = [
 ]
 
 const AUDIENCE = [
-  { icon: Briefcase,  label: 'CFOs & Finance Directors',       desc: 'Understand financial reporting obligations under IFRS S2.' },
-  { icon: Users,      label: 'Sustainability Managers',         desc: 'Identify gaps in existing ESG data collection and reporting.' },
-  { icon: TrendingUp, label: 'IR & Compliance Teams',          desc: 'Prepare investor disclosures ahead of mandatory adoption.' },
-  { icon: Award,      label: 'Companies Preparing for IFRS S2', desc: 'Get a baseline score and a clear roadmap before it is required.' },
+  { key: 'cfos',         icon: Briefcase,  label: 'CFOs & Finance Directors',       desc: 'Understand financial reporting obligations under IFRS S2.' },
+  { key: 'sustainability', icon: Users,    label: 'Sustainability Managers',         desc: 'Identify gaps in existing ESG data collection and reporting.' },
+  { key: 'ir',           icon: TrendingUp, label: 'IR & Compliance Teams',          desc: 'Prepare investor disclosures ahead of mandatory adoption.' },
+  { key: 'companies',    icon: Award,      label: 'Companies Preparing for IFRS S2', desc: 'Get a baseline score and a clear roadmap before it is required.' },
 ]
 
 const STATS = [
-  { value: '1 Jan 2024', label: 'IFRS S2 effective date for annual periods starting on or after this date' },
-  { value: '5 Domains',  label: 'Governance, Strategy, Risk, Climate Metrics & Targets, and Quality Assessment; with weighted scoring' },
-  { value: 'Mandatory',  label: 'For listed companies in Qatar and GCC jurisdictions adopting IFRS Sustainability Standards' },
+  { key: 'effective_date', value: '1 Jan 2024', label: 'IFRS S2 effective date for annual periods starting on or after this date' },
+  { key: 'domains',        value: '5 Domains',  label: 'Governance, Strategy, Risk, Climate Metrics & Targets, and Quality Assessment; with weighted scoring' },
+  { key: 'mandatory',      value: 'Mandatory',  label: 'For listed companies in Qatar and GCC jurisdictions adopting IFRS Sustainability Standards' },
 ]
 
 function IFRSLandingPage({ onStart }) {
@@ -225,30 +225,30 @@ function IFRSLandingPage({ onStart }) {
         <div style={{ textAlign: 'center', marginBottom: 64 }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 24, padding: '6px 16px', marginBottom: 24 }}>
             <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: ACCENT }} />
-            <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>Free · No sign-up required · Instant results</span>
+            <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>{t('common.no_signup')}</span>
           </div>
           <h1 style={{ fontSize: isMobile ? 28 : 42, fontWeight: 900, color: WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
-            Assess your IFRS S1 & S2 disclosure<br />
-            <span style={{ color: ACCENT }}>readiness in 10 minutes</span>
+            {t('ifrs_tool.landing.hero_title')}<br />
+            <span style={{ color: ACCENT }}>{t('ifrs_tool.landing.hero_title_accent')}</span>
           </h1>
           <p style={{ fontSize: 17, color: MUTED, maxWidth: 660, margin: '0 auto 36px', lineHeight: 1.7 }}>
-            IFRS Sustainability Disclosure Standards are being adopted across Qatar and the GCC. Whether you are a listed company preparing for mandatory compliance or simply want to benchmark your current state, this free assessment gives you a clear, scored baseline across all five IFRS domains; in a single session.
+            {t('ifrs_tool.landing.hero_subtitle')}
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
-            {['~15 min', '53 questions', 'Free', 'IFRS S1 & S2'].map(label => (
+            {[t('ifrs_tool.landing.badges.time'), t('ifrs_tool.landing.badges.questions'), t('ifrs_tool.landing.badges.free'), t('ifrs_tool.landing.badges.standard')].map(label => (
               <div key={label} style={{ backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 24, padding: '8px 20px', fontSize: 13, color: WHITE, fontWeight: 600 }}>{label}</div>
             ))}
           </div>
           <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '16px 40px', borderRadius: 12, border: 'none', background: `linear-gradient(135deg, ${ACCENT}, #1ABC9C)`, color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer', width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined }}>
-            Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />
+            {t('common.start_free_assessment')} <ArrowRight style={{ width: 16, height: 16 }} />
           </button>
         </div>
 
         {/* What it covers */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>What it covers</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('common.what_it_covers')}</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>
-            Five weighted domains aligned to the full IFRS S1 & S2 framework; Governance (20%), Strategy (30%), Risk Management (15%), Climate Metrics & Targets (25%), and Quality Assessment (10%).
+            {t('ifrs_tool.landing.covers_subtitle')}
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
             {DIMENSIONS.map(dim => {
@@ -259,13 +259,13 @@ function IFRSLandingPage({ onStart }) {
                     <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: dim.color + '25', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                       <Icon style={{ width: 18, height: 18, color: dim.color }} />
                     </div>
-                    <span style={{ fontSize: 14, fontWeight: 700, color: dim.color }}>{dim.label}</span>
+                    <span style={{ fontSize: 14, fontWeight: 700, color: dim.color }}>{t(`ifrs_tool.landing.dimensions.${dim.key}.label`)}</span>
                   </div>
                   <div style={{ padding: '20px 24px' }}>
                     {dim.bullets.map((b, i) => (
                       <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: i < dim.bullets.length - 1 ? 14 : 0 }}>
                         <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: dim.color, marginTop: 6, flexShrink: 0 }} />
-                        <span style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{b}</span>
+                        <span style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{t(`ifrs_tool.landing.dimensions.${dim.key}.bullets.${i}`)}</span>
                       </div>
                     ))}
                   </div>
@@ -277,15 +277,15 @@ function IFRSLandingPage({ onStart }) {
 
         {/* Maturity scale */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>IFRS Readiness Maturity Scale</h2>
-          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>Five maturity levels measuring disclosure quality against IFRS S1 and S2 requirements.</p>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('ifrs_tool.landing.maturity_title')}</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>{t('ifrs_tool.landing.maturity_subtitle')}</p>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
             {MATURITY_SCALE.map((row, i) => (
               <div key={i} style={{ display: 'grid', gridTemplateColumns: '110px 1fr', borderBottom: i < MATURITY_SCALE.length - 1 ? `1px solid ${BORDER}` : 'none', padding: '14px 24px', alignItems: 'center' }}>
-                <span style={{ fontSize: 12, fontWeight: 800, color: row.color, backgroundColor: row.color + '15', padding: '3px 10px', borderRadius: 20, display: 'inline-block' }}>{row.range}</span>
+                <span style={{ fontSize: 12, fontWeight: 800, color: row.color, backgroundColor: row.color + '15', padding: '3px 10px', borderRadius: 20, display: 'inline-block' }}>{t(`ifrs_tool.landing.maturity_levels.${i}.range`)}</span>
                 <div style={{ paddingLeft: 16 }}>
-                  <div style={{ fontSize: 13.5, fontWeight: 700, color: row.color, marginBottom: 2 }}>{row.level}</div>
-                  <div style={{ fontSize: 12, color: MUTED }}>{row.desc}</div>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, color: row.color, marginBottom: 2 }}>{t(`ifrs_tool.landing.maturity_levels.${i}.level`)}</div>
+                  <div style={{ fontSize: 12, color: MUTED }}>{t(`ifrs_tool.landing.maturity_levels.${i}.desc`)}</div>
                 </div>
               </div>
             ))}
@@ -294,15 +294,15 @@ function IFRSLandingPage({ onStart }) {
 
         {/* Why it matters */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Why it matters</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('ifrs_tool.landing.why_matters_title')}</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px', maxWidth: 700, lineHeight: 1.7 }}>
-            IFRS S2 is effective for annual periods beginning 1 January 2024, with Qatar-listed companies and GCC regulators progressively making adoption mandatory. Early readiness assessment prevents a last-minute compliance scramble; identifying gaps now saves significant reporting costs, investor pressure, and reputational risk later.
+            {t('ifrs_tool.landing.why_matters_body')}
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
             {STATS.map((stat, i) => (
               <div key={i} style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 14, padding: '24px 24px 20px' }}>
-                <div style={{ fontSize: 28, fontWeight: 900, color: ACCENT, marginBottom: 8 }}>{stat.value}</div>
-                <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{stat.label}</div>
+                <div style={{ fontSize: 28, fontWeight: 900, color: ACCENT, marginBottom: 8 }}>{t(`ifrs_tool.landing.stats.${stat.key}_value`)}</div>
+                <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{t(`ifrs_tool.landing.stats.${stat.key}_label`)}</div>
               </div>
             ))}
           </div>
@@ -311,13 +311,13 @@ function IFRSLandingPage({ onStart }) {
         {/* What you get */}
         <section style={{ marginBottom: 64 }}>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, padding: isMobile ? '24px 20px' : '36px 40px' }}>
-            <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>What you get</h2>
-            <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>After completing the assessment you receive:</p>
+            <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('common.what_you_get')}</h2>
+            <div style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>{t('ifrs_tool.tool.what_you_get_desc')}</div>
             <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
               {OUTPUTS.map((item, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                   <CheckCircle style={{ width: 18, height: 18, color: ACCENT, flexShrink: 0, marginTop: 1 }} />
-                  <span style={{ fontSize: 14, color: MUTED, lineHeight: 1.6 }}>{item}</span>
+                  <span style={{ fontSize: 14, color: MUTED, lineHeight: 1.6 }}>{t(`ifrs_tool.landing.outputs.${i}`)}</span>
                 </div>
               ))}
             </div>
@@ -326,8 +326,8 @@ function IFRSLandingPage({ onStart }) {
 
         {/* Who it's for */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Who it's for</h2>
-          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>Any organisation in a jurisdiction moving toward IFRS Sustainability Standards adoption.</p>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('common.who_its_for')}</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>{t('ifrs_tool.tool.who_subtitle')}</p>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
             {AUDIENCE.map((aud, i) => {
               const Icon = aud.icon
@@ -336,8 +336,8 @@ function IFRSLandingPage({ onStart }) {
                   <div style={{ width: 40, height: 40, borderRadius: 10, backgroundColor: ACCENT + '15', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
                     <Icon style={{ width: 20, height: 20, color: ACCENT }} />
                   </div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: WHITE, marginBottom: 8 }}>{aud.label}</div>
-                  <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{aud.desc}</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: WHITE, marginBottom: 8 }}>{t(`ifrs_tool.landing.audience.${aud.key}.label`)}</div>
+                  <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{t(`ifrs_tool.landing.audience.${aud.key}.desc`)}</div>
                 </div>
               )
             })}
@@ -347,13 +347,13 @@ function IFRSLandingPage({ onStart }) {
         {/* Bottom CTA */}
         <section>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 20, padding: isMobile ? '32px 20px' : '48px 40px', textAlign: 'center' }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>FREE · 53 QUESTIONS · INSTANT RESULTS</div>
-            <h2 style={{ fontSize: isMobile ? 22 : 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>Ready to know your IFRS readiness score?</h2>
+            <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>{t('ifrs_tool.tool.cta_badge')}</div>
+            <h2 style={{ fontSize: isMobile ? 22 : 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>{t('ifrs_tool.tool.cta_title')}</h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              Answer 53 questions across five IFRS domains and get a weighted readiness score, domain breakdown, and prioritised improvement roadmap; entirely free.
+              {t('ifrs_tool.tool.cta_subtitle')}
             </p>
             <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '18px 40px', borderRadius: 12, border: 'none', background: `linear-gradient(135deg, ${ACCENT}, #1ABC9C)`, color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer', width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined }}>
-              Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />
+              {t('common.start_free_assessment')} <ArrowRight style={{ width: 16, height: 16 }} />
             </button>
           </div>
         </section>
@@ -372,6 +372,7 @@ function IFRSAssessmentTool() {
   const [lead, setLead]           = useState({ name: '', email: '' })
   const [leadSent, setLeadSent]   = useState(false)
   const isMobile = useIsMobile()
+  const { t } = useTranslation()
 
   const answered = Object.keys(answers).length
   const progress = Math.round((answered / TOTAL_Q) * 100)
@@ -399,8 +400,8 @@ function IFRSAssessmentTool() {
             <FileText style={{ width: 18, height: 18, color: '#000' }} />
           </div>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>IFRS S1 & S2 <span style={{ color: ACCENT }}>READINESS</span></div>
-            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>IFRS S1 & S2 <span style={{ color: ACCENT }}>{t('ifrs_tool.title_accent')}</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>{t('common.ecoveritas_advisory')}</div>
           </div>
         </div>
         <LanguageToggle />
@@ -413,14 +414,14 @@ function IFRSAssessmentTool() {
           <div style={{ padding: '16px 16px 0' }}>
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 16, marginBottom: 8 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <span style={{ fontWeight: 700, color: WHITE, fontSize: 14 }}>Progress</span>
+                <span style={{ fontWeight: 700, color: WHITE, fontSize: 14 }}>{t('common.progress')}</span>
                 <span style={{ color: MUTED, fontSize: 13 }}>{answered}/{TOTAL_Q}</span>
               </div>
               <div style={{ height: 6, backgroundColor: CARD2, borderRadius: 3, marginBottom: 4 }}>
                 <div style={{ height: 6, width: `${progress}%`, backgroundColor: ACCENT, borderRadius: 3, transition: 'width 0.3s' }} />
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
-                <span style={{ fontSize: 12, color: MUTED }}>{progress}% complete</span>
+                <span style={{ fontSize: 12, color: MUTED }}>{progress}% {t('common.complete')}</span>
                 <span style={{ fontSize: 20, fontWeight: 900, color: maturity.color }}>{totalScore} <span style={{ fontSize: 11, fontWeight: 600 }}>{maturity.label}</span></span>
               </div>
             </div>
@@ -429,9 +430,9 @@ function IFRSAssessmentTool() {
 
         {/* Left: questions */}
         <div style={{ flex: 1, padding: isMobile ? '16px 16px' : '32px 40px', minWidth: 0 }}>
-          <h1 style={{ fontSize: 26, fontWeight: 900, color: WHITE, margin: '0 0 6px' }}>IFRS S1 & S2 Readiness Score</h1>
+          <h1 style={{ fontSize: 26, fontWeight: 900, color: WHITE, margin: '0 0 6px' }}>{t('ifrs_tool.tool.title')}</h1>
           <p style={{ color: MUTED, fontSize: 14, margin: '0 0 28px', lineHeight: 1.6 }}>
-            Assess your organisation's readiness to meet IFRS Sustainability Disclosure Standards across governance, strategy, risk, climate metrics, and reporting quality. Domain weights: Governance 20%, Strategy 30%, Risk 15%, Climate Metrics 25%, Quality 10%.
+            {t('ifrs_tool.tool.tool_description')}
           </p>
 
           {SECTIONS.map(sec => {
@@ -446,10 +447,10 @@ function IFRSAssessmentTool() {
                     </div>
                     <div>
                       <div style={{ fontSize: 18, fontWeight: 800, color: WHITE }}>{sec.label}</div>
-                      <div style={{ fontSize: 12, color: MUTED }}>{Math.round(sec.weight * 100)}% of total score</div>
+                      <div style={{ fontSize: 12, color: MUTED }}>{Math.round(sec.weight * 100)}% {t('common.of_total_score')}</div>
                     </div>
                   </div>
-                  <div style={{ fontSize: 13, color: MUTED }}>{secAnswered}/{sec.questions.length} answered</div>
+                  <div style={{ fontSize: 13, color: MUTED }}>{secAnswered}/{sec.questions.length} {t('common.answered')}</div>
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -459,7 +460,7 @@ function IFRSAssessmentTool() {
                     return (
                       <div key={qi}>
                         <div style={{ fontSize: 14, color: WHITE, marginBottom: 10, lineHeight: 1.5 }}>
-                          <span style={{ color: MUTED, marginRight: 8 }}>{qi + 1}.</span>{q}
+                          <span style={{ color: MUTED, marginRight: 8 }}>{qi + 1}.</span>{t(`ifrs_tool.tool.sections.${sec.key}.questions.${qi}`)}
                         </div>
                         <div style={isMobile ? { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 } : { display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                           {SCALE.map(opt => (
@@ -472,7 +473,7 @@ function IFRSAssessmentTool() {
                                 fontWeight: selected === opt.value ? 700 : 400,
                                 cursor: 'pointer', transition: 'all 0.15s',
                               }}>
-                              {opt.label}
+                              {t(`ifrs_tool.tool.scale.${opt.value}`)}
                             </button>
                           ))}
                         </div>
@@ -487,7 +488,7 @@ function IFRSAssessmentTool() {
           <div style={{ display: 'flex', gap: 12, marginTop: 8 }}>
             <button onClick={() => setShowModal(true)}
               style={{ flex: 1, padding: '16px 24px', borderRadius: 12, background: `linear-gradient(135deg, ${ACCENT}, #1ABC9C)`, border: 'none', color: '#000', fontSize: 15, fontWeight: 800, cursor: 'pointer' }}>
-              See My Result →
+              {t('common.see_my_result')}
             </button>
             <button onClick={reset}
               style={{ padding: '16px 18px', borderRadius: 12, backgroundColor: CARD2, border: `1px solid ${BORDER}`, cursor: 'pointer' }}>
@@ -504,21 +505,21 @@ function IFRSAssessmentTool() {
             {/* Progress */}
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>Progress</span>
+                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>{t('common.progress')}</span>
                 <span style={{ color: MUTED, fontSize: 13 }}>{answered}/{TOTAL_Q}</span>
               </div>
               <div style={{ height: 6, backgroundColor: CARD2, borderRadius: 3, marginBottom: 6 }}>
                 <div style={{ height: 6, width: `${progress}%`, backgroundColor: ACCENT, borderRadius: 3, transition: 'width 0.3s' }} />
               </div>
-              <div style={{ fontSize: 12, color: MUTED }}>{progress}% complete</div>
+              <div style={{ fontSize: 12, color: MUTED }}>{progress}% {t('common.complete')}</div>
             </div>
 
             {/* Live score */}
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
-              <div style={{ fontWeight: 700, color: WHITE, fontSize: 15, marginBottom: 14 }}>Your IFRS Score</div>
+              <div style={{ fontWeight: 700, color: WHITE, fontSize: 15, marginBottom: 14 }}>{t('ifrs_tool.tool.your_ifrs_score')}</div>
               <div style={{ textAlign: 'center', marginBottom: 16 }}>
                 <div style={{ fontSize: 56, fontWeight: 900, color: maturity.color, lineHeight: 1 }}>{totalScore}</div>
-                <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>out of 100</div>
+                <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{t('common.out_of_100')}</div>
               </div>
               <div style={{ backgroundColor: maturity.color + '15', borderRadius: 10, padding: '10px 14px', marginBottom: 16, border: `1px solid ${maturity.color}30` }}>
                 <div style={{ fontSize: 12, fontWeight: 700, color: maturity.color }}>{maturity.label}</div>
@@ -542,7 +543,7 @@ function IFRSAssessmentTool() {
 
               <button onClick={() => setShowModal(true)}
                 style={{ width: '100%', marginTop: 18, padding: '12px', borderRadius: 10, background: `linear-gradient(135deg, ${ACCENT}, #1ABC9C)`, border: 'none', color: '#000', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
-                See Full Results
+                {t('common.see_full_results')}
               </button>
             </div>
           </div>
@@ -555,7 +556,7 @@ function IFRSAssessmentTool() {
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.75)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: 20 }}>
           <div style={{ backgroundColor: CARD, borderRadius: 20, border: `1px solid ${BORDER}`, width: '100%', maxWidth: 560, maxHeight: '90vh', overflowY: 'auto', padding: 32 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-              <h2 style={{ fontSize: 22, fontWeight: 900, color: WHITE, margin: 0 }}>Your IFRS S1 & S2 Readiness</h2>
+              <h2 style={{ fontSize: 22, fontWeight: 900, color: WHITE, margin: 0 }}>{t('ifrs_tool.tool.ifrs_readiness_title')}</h2>
               <button onClick={() => setShowModal(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: MUTED }}>
                 <X style={{ width: 20, height: 20 }} />
               </button>
@@ -564,7 +565,7 @@ function IFRSAssessmentTool() {
             {/* Score headline */}
             <div style={{ textAlign: 'center', backgroundColor: CARD2, borderRadius: 16, padding: '28px 20px', marginBottom: 24, border: `1px solid ${BORDER}` }}>
               <div style={{ fontSize: 72, fontWeight: 900, color: maturity.color, lineHeight: 1 }}>{totalScore}</div>
-              <div style={{ fontSize: 14, color: MUTED, margin: '8px 0 12px' }}>out of 100</div>
+              <div style={{ fontSize: 14, color: MUTED, margin: '8px 0 12px' }}>{t('common.out_of_100')}</div>
               <div style={{ display: 'inline-block', backgroundColor: maturity.color + '15', borderRadius: 20, padding: '6px 20px', border: `1px solid ${maturity.color}30` }}>
                 <span style={{ fontSize: 13, fontWeight: 800, color: maturity.color }}>{maturity.label}</span>
               </div>
@@ -573,7 +574,7 @@ function IFRSAssessmentTool() {
 
             {/* Domain breakdown */}
             <div style={{ marginBottom: 24 }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: WHITE, marginBottom: 14 }}>Domain Breakdown</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: WHITE, marginBottom: 14 }}>{t('ifrs_tool.tool.domain_breakdown')}</div>
               {sectionScores.map(s => (
                 <div key={s.key} style={{ marginBottom: 14 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
@@ -583,7 +584,7 @@ function IFRSAssessmentTool() {
                   <div style={{ height: 8, backgroundColor: CARD2, borderRadius: 4 }}>
                     <div style={{ height: 8, width: `${s.score}%`, backgroundColor: s.color, borderRadius: 4, transition: 'width 0.5s' }} />
                   </div>
-                  <div style={{ fontSize: 11, color: MUTED, marginTop: 4 }}>{s.answered}/{s.total} answered · {Math.round(s.weight * 100)}% weight</div>
+                  <div style={{ fontSize: 11, color: MUTED, marginTop: 4 }}>{s.answered}/{s.total} {t('common.answered')} · {Math.round(s.weight * 100)}% {t('common.weight_label')}</div>
                 </div>
               ))}
             </div>
@@ -591,31 +592,31 @@ function IFRSAssessmentTool() {
             {/* Lead capture */}
             {!leadSent ? (
               <div style={{ backgroundColor: CARD2, borderRadius: 14, border: `1px solid ${BORDER}`, padding: 20, marginBottom: 20 }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: WHITE, marginBottom: 4 }}>Get your full IFRS readiness report</div>
-                <div style={{ fontSize: 12, color: MUTED, marginBottom: 16, lineHeight: 1.5 }}>Enter your details to receive a detailed domain breakdown and prioritised IFRS S1/S2 improvement roadmap.</div>
-                <input placeholder="Your name" value={lead.name} onChange={e => setLead(p => ({ ...p, name: e.target.value }))}
+                <div style={{ fontSize: 13, fontWeight: 700, color: WHITE, marginBottom: 4 }}>{t('ifrs_tool.tool.lead_title')}</div>
+                <div style={{ fontSize: 12, color: MUTED, marginBottom: 16, lineHeight: 1.5 }}>{t('ifrs_tool.tool.lead_desc')}</div>
+                <input placeholder={t('common.your_name')} value={lead.name} onChange={e => setLead(p => ({ ...p, name: e.target.value }))}
                   style={{ width: '100%', padding: '10px 14px', borderRadius: 8, border: `1px solid ${BORDER}`, backgroundColor: BG, color: WHITE, fontSize: 13, marginBottom: 10, boxSizing: 'border-box', outline: 'none' }} />
-                <input placeholder="Work email" type="email" value={lead.email} onChange={e => setLead(p => ({ ...p, email: e.target.value }))}
+                <input placeholder={t('common.work_email')} type="email" value={lead.email} onChange={e => setLead(p => ({ ...p, email: e.target.value }))}
                   style={{ width: '100%', padding: '10px 14px', borderRadius: 8, border: `1px solid ${BORDER}`, backgroundColor: BG, color: WHITE, fontSize: 13, marginBottom: 12, boxSizing: 'border-box', outline: 'none' }} />
                 <button onClick={() => setLeadSent(true)}
                   style={{ width: '100%', padding: '11px', borderRadius: 8, background: `linear-gradient(135deg, ${ACCENT}, #1ABC9C)`, border: 'none', color: '#000', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
-                  Send Me the Report
+                  {t('common.send_me_the_report')}
                 </button>
                 <button onClick={() => setLeadSent(true)} style={{ width: '100%', marginTop: 8, background: 'none', border: 'none', color: MUTED, fontSize: 12, cursor: 'pointer', textDecoration: 'underline' }}>
-                  Skip
+                  {t('common.skip')}
                 </button>
               </div>
             ) : (
               <div style={{ textAlign: 'center', padding: '20px', marginBottom: 20 }}>
                 <CheckCircle style={{ width: 32, height: 32, color: ACCENT, margin: '0 auto 10px' }} />
-                <div style={{ fontSize: 14, fontWeight: 700, color: WHITE, marginBottom: 6 }}>You're all set!</div>
-                <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.5 }}>Use the domain breakdown above to identify where to focus your IFRS S1/S2 readiness efforts.</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: WHITE, marginBottom: 6 }}>{t('common.youre_all_set')}</div>
+                <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.5 }}>{t('ifrs_tool.tool.all_set_desc')}</div>
               </div>
             )}
 
             <button onClick={() => setShowModal(false)}
               style={{ width: '100%', padding: '12px 28px', borderRadius: 10, background: `linear-gradient(135deg, ${ACCENT}, #1ABC9C)`, border: 'none', color: '#000', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>
-              Close
+              {t('common.close')}
             </button>
           </div>
         </div>

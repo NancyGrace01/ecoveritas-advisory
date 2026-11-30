@@ -188,7 +188,26 @@
     "why_it_matters": "Why it matters",
     "who_its_for": "Who it's for",
     "what_you_get": "What you get",
-    "methodology": "Methodology & standards"
+    "methodology": "Methodology & standards",
+    "progress": "Progress",
+    "complete": "complete",
+    "out_of_100": "out of 100",
+    "see_my_result": "See My Result →",
+    "see_full_results": "See Full Results",
+    "get_my_results": "Get My Results",
+    "skip": "Skip",
+    "your_score": "Your Score",
+    "weight_label": "Weight:",
+    "of_total_score": "of total score",
+    "answered": "answered",
+    "after_completing": "After completing the assessment you receive:",
+    "your_name": "Your name",
+    "work_email": "Work email",
+    "send_me_the_report": "Send Me the Report",
+    "youre_all_set": "You're all set!",
+    "your_details_optional": "Enter your details to receive a full report (optional).",
+    "maturity": "Maturity",
+    "maturity_level": "Maturity level"
   },
   "esg_tool": {
     "title": "ESG READINESS",
@@ -440,6 +459,19 @@
     "tool": {
       "title": "IFRS S1 & S2 Readiness Score",
       "subtitle": "Assess your IFRS Sustainability Disclosure readiness across all five domains. Results update in real time.",
+      "tool_description": "Assess your organisation's readiness to meet IFRS Sustainability Disclosure Standards across governance, strategy, risk, climate metrics, and reporting quality. Domain weights: Governance 20%, Strategy 30%, Risk 15%, Climate Metrics 25%, Quality 10%.",
+      "see_results_btn": "See My Result →",
+      "your_ifrs_score": "Your IFRS Score",
+      "domain_breakdown": "Domain Breakdown",
+      "ifrs_readiness_title": "Your IFRS S1 & S2 Readiness",
+      "lead_title": "Get your full IFRS readiness report",
+      "lead_desc": "Enter your details to receive a detailed domain breakdown and prioritised IFRS S1/S2 improvement roadmap.",
+      "all_set_desc": "Use the domain breakdown above to identify where to focus your IFRS S1/S2 readiness efforts.",
+      "who_subtitle": "Any organisation in a jurisdiction moving toward IFRS Sustainability Standards adoption.",
+      "what_you_get_desc": "After completing the assessment you receive:",
+      "cta_badge": "FREE · 53 QUESTIONS · INSTANT RESULTS",
+      "cta_title": "Ready to know your IFRS readiness score?",
+      "cta_subtitle": "Answer 53 questions across five IFRS domains and get a weighted readiness score, domain breakdown, and prioritised improvement roadmap; entirely free.",
       "scale": {
         "0": "Not Available",
         "1": "Initial Stage",
@@ -593,6 +625,9 @@
       },
       "outputs_title": "What you get",
       "outputs_subtitle": "After completing the calculator you receive:",
+      "who_subtitle": "Any business wanting to understand and baseline its carbon impact; from startups to multinationals.",
+      "cta_badge": "FREE · SCOPE 1, 2 & 3 · DEFRA 2025 FACTORS",
+      "cta_subtitle": "Start with the Free Carbon Footprint Calculator to establish your baseline; then take the next step to build your decarbonisation roadmap and sustainability report.",
       "outputs": {
         "0": "Total carbon footprint in tCO₂e per year",
         "1": "Scope 1, Scope 2, and Scope 3 breakdown",
@@ -611,6 +646,38 @@
         "finance": { "label": "Finance & Procurement", "desc": "Understand Scope 3 exposure from supply chain spend and downstream activities." },
         "investors": { "label": "Investors & Lenders", "desc": "Assess portfolio carbon intensity and climate risk using standardised GHG data." }
       }
+    },
+    "tool": {
+      "title": "CARBON FOOTPRINT",
+      "title_accent": "CALCULATOR",
+      "hero_title": "Calculate your Scope 1, 2 & 3 footprint in minutes.",
+      "hero_subtitle": "Pick your sector, fill in what you know, estimate what you don't, and get a directional Scope 1, 2 & 3 figure aligned to the GHG Protocol Corporate Standard.",
+      "autosave": "Inputs auto-save in your browser",
+      "enter_own_data": "Enter my own data",
+      "export_csv": "Export CSV",
+      "save_pdf": "Save as PDF",
+      "generating": "Generating…",
+      "org_title": "Your organisation",
+      "org_subtitle": "Tell us a little about you — this calibrates defaults and benchmarks.",
+      "sector": "SECTOR",
+      "reporting_period": "REPORTING PERIOD",
+      "headcount": "HEADCOUNT (FTE)",
+      "revenue": "ANNUAL REVENUE ($M)",
+      "advanced_toggle": "Advanced denominators & carbon price",
+      "aum": "ASSETS UNDER MGMT ($M)",
+      "floor_area": "FLOOR AREA (M²)",
+      "carbon_price": "INTERNAL CARBON PRICE ($/tCO₂e)",
+      "run_as": "RUN AS",
+      "current_state": "Showing current state.",
+      "results_title": "Your Carbon Footprint",
+      "total_footprint": "Total Footprint",
+      "scope1_label": "Scope 1 — Direct",
+      "scope2_label": "Scope 2 — Purchased Energy",
+      "scope3_label": "Scope 3 — Value Chain",
+      "unlock_title": "Unlock your export",
+      "unlock_desc": "Enter your name and email to download your carbon footprint as CSV or PDF.",
+      "unlock_btn": "Unlock Export",
+      "explore_note": "Explore freely. Edit any figure below — export to CSV or PDF just asks for your name and email first."
     }
   },
   "eia_tool": {
@@ -759,11 +826,120 @@
         "free": "Free",
         "instant": "Instant score"
       },
+      "badge_text": "Free · Instant results",
+      "hero_full_title": "Measure your alignment with",
+      "hero_full_accent": "Qatar National Vision 2030",
+      "hero_body": "Qatar National Vision 2030 defines the country's long-term development path across four equally weighted pillars; Human, Social, Economic, and Environmental. This free assessment scores your organisation's contribution to each pillar, identifies alignment gaps, and benchmarks you against Qatar's national development priorities.",
+      "badges_full": {
+        "time": "~20 min",
+        "questions": "114 questions",
+        "free": "Free",
+        "pillars": "4 pillars"
+      },
+      "pillars_title": "The four development pillars",
+      "pillars_subtitle": "Each pillar carries equal weight (25%), reflecting the QNV 2030 framework's balanced approach to national development.",
+      "maturity_title": "QNV 2030 Alignment Maturity Scale",
+      "maturity_subtitle": "The maturity model reflects increasing levels of contribution toward Qatar's national development agenda.",
+      "who_subtitle": "Any organisation operating in or entering Qatar that needs to demonstrate national vision alignment.",
+      "why_matters_p1": "Qatar National Vision 2030 is the overarching framework guiding every aspect of the country's development. Government contracts, QDB financing, and regulatory licences are increasingly tied to demonstrable alignment with QNV pillars.",
+      "why_matters_p2": "Companies that can evidence their contribution; with scored data rather than narrative claims; are better positioned for public-sector partnerships, government approvals, and institutional capital.",
+      "benefits_title": "Strategic benefits of the assessment:",
+      "cta_badge": "FREE · NO SIGN-UP REQUIRED · INSTANT RESULTS",
+      "cta_title": "Know your QNV 2030 alignment score",
+      "cta_subtitle": "Answer 114 questions across the four national vision pillars and receive a scored, structured report with actionable next steps; at no cost.",
+      "cta_button": "Start Free Assessment",
+      "tool_title": "QNV 2030 Alignment Score",
+      "tool_subtitle": "Assess your organisation's alignment with Qatar National Vision 2030 across all four development pillars. Results update in real-time.",
+      "weight_25": "Weight: 25% of total score",
       "sections": {
         "human": { "label": "Human Development" },
         "social": { "label": "Social Development" },
         "economic": { "label": "Economic Development" },
         "environmental": { "label": "Environmental Development" }
+      },
+      "dimensions": {
+        "human": {
+          "label": "Human Development",
+          "weight": "25%",
+          "bullets": {
+            "0": "Education, skills development, and workforce training investment",
+            "1": "Knowledge transfer, R&D, and academic collaboration in Qatar",
+            "2": "Qatarisation ratios and nationalisation strategy with measurable targets",
+            "3": "Employee health and wellbeing programmes",
+            "4": "Leadership development and talent retention"
+          }
+        },
+        "social": {
+          "label": "Social Development",
+          "weight": "25%",
+          "bullets": {
+            "0": "Community development and social cohesion programmes",
+            "1": "Diversity, inclusion, and labour welfare compliance",
+            "2": "Preservation and promotion of Qatari cultural heritage and identity",
+            "3": "Public value creation and social infrastructure contributions",
+            "4": "Stakeholder engagement and social wellbeing"
+          }
+        },
+        "economic": {
+          "label": "Economic Development",
+          "weight": "25%",
+          "bullets": {
+            "0": "Contribution to Qatar's economic diversification beyond hydrocarbons",
+            "1": "Local procurement from Qatari-owned businesses and SME supply chain",
+            "2": "Entrepreneurship, innovation, and private-sector development",
+            "3": "Job creation, productivity improvement, and sustainable economic growth",
+            "4": "Technology transfer and digital economy investment"
+          }
+        },
+        "environmental": {
+          "label": "Environmental Development",
+          "weight": "25%",
+          "bullets": {
+            "0": "Formal environmental management system (ISO 14001 or equivalent)",
+            "1": "GHG emissions tracking, reduction programmes, and climate action",
+            "2": "Water and energy conservation with renewable energy transition plans",
+            "3": "Waste reduction, circular economy practices, and resource efficiency",
+            "4": "Biodiversity protection and environmental stewardship"
+          }
+        }
+      },
+      "maturity_levels": {
+        "0": { "range": "0–20%", "level": "Critical Deficiency", "desc": "Sustainability and national alignment systems are largely absent" },
+        "1": { "range": "21–40%", "level": "Early Stage Alignment", "desc": "Initial ESG and sustainability practices exist but remain fragmented" },
+        "2": { "range": "41–60%", "level": "Developing Alignment", "desc": "Moderate sustainability integration with important improvement opportunities" },
+        "3": { "range": "61–80%", "level": "Strong Alignment", "desc": "Sustainability systems are operational, measurable, and strategically integrated" },
+        "4": { "range": "81–100%", "level": "Advanced National Sustainability Maturity", "desc": "Institutionally mature sustainability governance and strong contribution to QNV 2030" }
+      },
+      "stats": {
+        "0": { "value": "4 Pillars", "label": "Human, Social, Economic, and Environmental Development; the four equally weighted dimensions of Qatar's national vision" },
+        "1": { "value": "2030", "label": "Target year for Qatar's transformation to a knowledge-based, diversified, and sustainable economy" },
+        "2": { "value": "QDB Aligned", "label": "Qatar Development Bank financing increasingly conditions funding on demonstrable QNV 2030 alignment" }
+      },
+      "benefits": {
+        "0": "Measure contribution to Qatar National Vision 2030",
+        "1": "Demonstrate alignment with national priorities",
+        "2": "Strengthen ESG performance and governance",
+        "3": "Support government engagement and approvals",
+        "4": "Improve investor and stakeholder confidence",
+        "5": "Enhance investment attractiveness",
+        "6": "Support economic diversification goals",
+        "7": "Strengthen social and environmental impact"
+      },
+      "outputs": {
+        "0": "Alignment score 0–100 across all four QNV 2030 pillars",
+        "1": "Pillar-by-pillar scores with maturity rating",
+        "2": "National benchmark comparison against Qatar industry peers",
+        "3": "QDB financing readiness indicator",
+        "4": "Common alignment gap identification per pillar",
+        "5": "Prioritised improvement recommendations and strategic roadmap"
+      },
+      "audience": {
+        "businesses": { "label": "Qatar-based Businesses", "desc": "Understand how your operations align with national development priorities." },
+        "suppliers": { "label": "Government Suppliers & Contractors", "desc": "Build the QNV alignment evidence increasingly required for public tenders." },
+        "qdb": { "label": "QDB Applicants", "desc": "QDB financing increasingly requires documented alignment with QNV 2030." },
+        "csr": { "label": "CSR & Sustainability Teams", "desc": "Map your sustainability programmes against the four national pillars." },
+        "foreign": { "label": "Foreign Companies Entering Qatar", "desc": "Demonstrate national vision alignment as part of your market-entry strategy." },
+        "soe": { "label": "State-owned Enterprises", "desc": "Measure and communicate your contribution to Qatar's long-term development agenda." }
       }
     }
   },
@@ -779,6 +955,136 @@
         "questions": "50 questions",
         "free": "Free",
         "instant": "Instant score"
+      },
+      "badge_text": "Free · Instant results · Qatar CGC Aligned",
+      "domains_title": "Seven governance domains",
+      "domains_subtitle": "Each domain is weighted by its strategic importance. Board Operations & Control carries the highest weight at 35.12%; because effective governance begins with an effective Board.",
+      "maturity_title": "Governance Maturity Scale",
+      "maturity_subtitle": "The SCGI measures governance quality, effectiveness, and institutional maturity on a 0–100 scale.",
+      "why_matters_p1": "Qatar's Corporate Governance Code requires listed companies to adopt governance best practices and disclose their compliance annually. Governance scores are a direct input into QSE ESG ratings.",
+      "why_matters_p2": "For private companies seeking GCC listings or international capital, a strong governance score sends the market signal that matters most: that the organisation is built to last.",
+      "benefits_title": "Strategic benefits of the assessment:",
+      "priority_drivers_title": "Most critical governance drivers",
+      "priority_drivers_subtitle": "The assessment intentionally places greater weight on the areas most strongly linked to governance effectiveness.",
+      "who_subtitle": "Any organisation in Qatar or the GCC that is listed, preparing to list, or subject to governance code requirements.",
+      "cta_badge": "FREE · NO SIGN-UP REQUIRED · INSTANT RESULTS",
+      "cta_title": "Know your Corporate Governance Index score",
+      "cta_subtitle": "Score your governance across seven domains aligned to Qatar's Corporate Governance Code; delivering a structured report with board-level action points at no cost.",
+      "cta_button": "Start Free Governance Assessment",
+      "tool_title": "Sustainable Corporate Governance Index",
+      "tool_subtitle": "Assess your governance maturity across seven weighted domains aligned to Qatar's Corporate Governance Code. Results update in real-time.",
+      "domains": {
+        "foundation": {
+          "label": "Governance Foundation",
+          "bullets": {
+            "0": "Governance structure and documented governance philosophy",
+            "1": "Strategic oversight and leadership accountability",
+            "2": "Sustainability governance orientation",
+            "3": "Governance policies and framework documentation"
+          }
+        },
+        "board": {
+          "label": "Board Operations & Control",
+          "desc": "The highest-weighted domain; effective governance begins with an effective Board.",
+          "bullets": {
+            "0": "Board independence and director competence",
+            "1": "Board effectiveness evaluation and succession planning",
+            "2": "Dedicated audit and sustainability oversight committees",
+            "3": "Executive oversight and compliance accountability"
+          }
+        },
+        "shareholders": {
+          "label": "Rights of Shareholders",
+          "bullets": {
+            "0": "Minority shareholder protection and fair treatment",
+            "1": "Shareholder participation and voting rights",
+            "2": "Governance transparency and access to information",
+            "3": "Transparent AGMs with adequate notice and access"
+          }
+        },
+        "stakeholders": {
+          "label": "Stakeholder Relations",
+          "bullets": {
+            "0": "Stakeholder identification and mapping",
+            "1": "Structured stakeholder engagement and feedback processes",
+            "2": "Communication effectiveness and stakeholder inclusion",
+            "3": "Investor relations and relationship management"
+          }
+        },
+        "ethics": {
+          "label": "Ethics & Social Responsibility",
+          "bullets": {
+            "0": "Ethical culture and code of conduct",
+            "1": "Whistleblowing systems and protection mechanisms",
+            "2": "Anti-bribery and anti-corruption frameworks",
+            "3": "Corporate citizenship and sustainability integration"
+          }
+        },
+        "risk": {
+          "label": "Risk Management & Internal Controls",
+          "bullets": {
+            "0": "Enterprise risk management framework",
+            "1": "Independent internal audit function",
+            "2": "Financial oversight and organisational accountability",
+            "3": "Internal assurance and cybersecurity governance"
+          }
+        },
+        "transparency": {
+          "label": "Transparency & Disclosure",
+          "bullets": {
+            "0": "Governance reporting and sustainability disclosure",
+            "1": "Full ownership structure and beneficial ownership disclosure",
+            "2": "Disclosure quality and reporting reliability",
+            "3": "Stakeholder communication and transparency systems"
+          }
+        }
+      },
+      "maturity_levels": {
+        "0": { "range": "0–20", "level": "Critical Governance Risk", "desc": "Governance systems are highly inadequate; significant governance and operational risk exposure" },
+        "1": { "range": "21–40", "level": "Weak Governance Performance", "desc": "Governance practices remain weak and require substantial improvement" },
+        "2": { "range": "41–60", "level": "Emerging Governance Structure", "desc": "Governance systems exist but remain developing and inconsistently implemented" },
+        "3": { "range": "61–80", "level": "Strong Governance Performance", "desc": "Governance structures are well established and generally aligned with recognised governance expectations" },
+        "4": { "range": "81–100", "level": "Leading Governance Practice", "desc": "Advanced maturity, strong oversight, accountability, sustainability integration, and institutional resilience" }
+      },
+      "stats": {
+        "0": { "value": "Qatar CGC Aligned", "label": "Assessment mapped to Qatar Corporate Governance Code requirements for listed and regulated companies" },
+        "1": { "value": "7 Domains", "label": "Board, Shareholder Rights, Stakeholders, Ethics, Risk Management, and Transparency; with weighted scoring" },
+        "2": { "value": "QSE ESG Linked", "label": "Governance scores directly affect QSE ESG ratings and institutional investor capital allocation decisions" }
+      },
+      "benefits": {
+        "0": "Assess governance maturity against leading standards",
+        "1": "Evaluate board effectiveness and independence",
+        "2": "Strengthen accountability and risk governance",
+        "3": "Improve transparency and disclosure quality",
+        "4": "Increase investor and stakeholder confidence",
+        "5": "Improve ESG and sustainability performance",
+        "6": "Support regulatory compliance (QSE, QFCRA, CGC)",
+        "7": "Strengthen organisational resilience"
+      },
+      "outputs": {
+        "0": "Governance Index score 0–100 across all seven domains",
+        "1": "Domain-by-domain scores with maturity band",
+        "2": "Qatar CGC and QFCRA alignment gap analysis",
+        "3": "Board composition and independence improvement action list",
+        "4": "Peer benchmark comparison against Qatar and GCC companies",
+        "5": "Governance improvement roadmap with prioritised actions"
+      },
+      "audience": {
+        "secretaries": { "label": "Board Members & Company Secretaries", "desc": "Identify board composition gaps and governance code compliance issues." },
+        "audit": { "label": "Audit & Risk Committees", "desc": "Benchmark internal controls and risk oversight against Qatar CGC requirements." },
+        "qse": { "label": "QSE-listed Companies", "desc": "Assess alignment with QSE ESG ratings criteria tied to governance scores." },
+        "ipo": { "label": "Companies Preparing for QSE Listing", "desc": "Establish a governance baseline and close gaps before the IPO process." },
+        "investors": { "label": "Institutional Investors", "desc": "Screen governance maturity before allocating capital to Qatar-listed companies." },
+        "gcc_capital": { "label": "Private Companies Seeking GCC Capital", "desc": "Demonstrate governance maturity as a prerequisite for international institutional investors." }
+      },
+      "priority_drivers": {
+        "0": { "area": "Board Independence & Oversight", "importance": "Foundation of effective governance" },
+        "1": { "area": "Board Operations & Control", "importance": "Largest governance influence (35% weight)" },
+        "2": { "area": "Risk Governance Integration", "importance": "Critical for organisational resilience" },
+        "3": { "area": "Transparency & Disclosure", "importance": "Builds trust and stakeholder credibility" },
+        "4": { "area": "Ethical Leadership", "importance": "Supports institutional integrity" },
+        "5": { "area": "Accountability Systems", "importance": "Enables effective oversight" },
+        "6": { "area": "Sustainability Governance", "importance": "Increasing investor and regulatory focus" }
       }
     }
   },
@@ -795,12 +1101,45 @@
         "free": "Free",
         "instant": "Instant score"
       },
+      "badge_text": "Free · IFC PS1 Aligned · Instant results",
+      "hero_title_full": "Assess your ESMS maturity against",
+      "hero_title_accent_full": "IFC Performance Standards",
+      "hero_body": "An Environmental and Social Management System (ESMS) helps your business anticipate and address issues before they become significant problems. This free self-assessment tool, aligned to IFC Performance Standard 1, evaluates the maturity of your ESMS across all nine elements; from Policy through Monitoring & Review.",
+      "elements_title": "Nine ESMS elements",
+      "elements_subtitle": "Each element is weighted equally, reflecting the IFC PS1 framework's balanced approach to E&S management.",
+      "maturity_title": "ESMS Maturity Scale",
+      "maturity_subtitle": "Five maturity bands mapped to real ESMS capability levels.",
+      "why_matters_p1": "IFC Performance Standard 1 is the foundation for environmental and social risk management required by all IFC, QDB, and development finance institution lending. Lenders expect borrowers to have a functioning ESMS before approving financing.",
+      "why_matters_p2": "A strong ESMS score demonstrates to QDB and international lenders that your organisation can identify, manage, and disclose environmental and social risks; a prerequisite for sustainable finance eligibility.",
+      "benefits_title": "Assessment benefits:",
+      "who_subtitle": "Any organisation that needs a structured ESMS for financing, compliance, or operational risk management.",
+      "cta_badge": "FREE · IFC PS1 ALIGNED · 50 QUESTIONS · INSTANT RESULTS",
+      "cta_title": "Know your ESMS maturity score",
+      "cta_subtitle": "Answer 50 questions across all nine IFC PS1 elements and receive your weighted ESMS maturity score with element breakdown and recommended next steps; entirely free.",
+      "cta_button": "Start Free Assessment",
+      "tool_title": "ESMS Self-Assessment",
+      "tool_subtitle": "Evaluate your Environmental and Social Management System across all nine IFC Performance Standard 1 elements. Results update in real-time.",
       "maturity_levels": {
         "0": { "range": "0–20", "level": "Critical Deficiency", "desc": "ESMS is largely absent; urgent attention required across all nine elements" },
         "1": { "range": "21–40", "level": "Early Stage", "desc": "Some ESMS elements exist in isolation; major gaps persist" },
         "2": { "range": "41–60", "level": "Developing", "desc": "ESMS framework is in place; implementation gaps require attention" },
         "3": { "range": "61–80", "level": "Operational", "desc": "ESMS is functioning; continuous improvement opportunities identified" },
         "4": { "range": "81–100", "level": "Advanced", "desc": "ESMS meets or exceeds IFC PS1 requirements across all elements" }
+      },
+      "benefits": {
+        "0": "Identify ESMS gaps before lender due diligence",
+        "1": "Align with IFC Performance Standard 1 requirements",
+        "2": "Build a credible E&S management foundation",
+        "3": "Support QDB and development finance applications",
+        "4": "Demonstrate E&S governance to stakeholders",
+        "5": "Prioritise ESMS investments efficiently"
+      },
+      "audience": {
+        "financing": { "label": "Businesses Seeking IFC/QDB Financing", "desc": "Lenders require a structured ESMS before approving financing. Identify your gaps first." },
+        "esg_teams": { "label": "ESG & Sustainability Teams", "desc": "Benchmark ESMS maturity against IFC Performance Standard 1 requirements." },
+        "operations": { "label": "Operations Managers", "desc": "Understand which ESMS elements need strengthening before an audit or due diligence review." },
+        "supply_chain": { "label": "Supply Chain Managers", "desc": "Assess supplier ESMS readiness as part of responsible sourcing programmes." },
+        "developers": { "label": "Project Developers", "desc": "Establish an ESMS baseline for projects financed by development finance institutions." }
       }
     }
   },
@@ -866,7 +1205,46 @@
       "audience": {
         "qse": { "label": "QSE-listed Companies", "desc": "Confirm compliance with QSE mandatory ESG disclosure guidelines." },
         "ir": { "label": "IR & Governance Teams", "desc": "Identify gaps in ESG data collection before the annual reporting cycle." },
-        "consultants": { "label": "ESG Consultants", "desc": "Provide QSE-listed clients with a scored baseline for disclosure improvement." }
+        "consultants": { "label": "ESG Consultants", "desc": "Provide QSE-listed clients with a scored baseline for disclosure improvement." },
+        "preparing": { "label": "Companies Preparing for QSE Listing", "desc": "Establish an ESG disclosure baseline before IPO readiness reviews." },
+        "sustainability": { "label": "Sustainability Officers", "desc": "Identify specific disclosure gaps and prioritise data collection programmes." },
+        "irteams": { "label": "Investor Relations Teams", "desc": "Understand what institutional investors see when reviewing your QSE ESG score." },
+        "board": { "label": "Board ESG Committees", "desc": "Get a board-level view of ESG compliance status and governance obligations." }
+      },
+      "badge_text": "Free · No sign-up required · Instant results",
+      "hero_title_full": "Check your readiness for",
+      "hero_title_accent_full": "QSE ESG Disclosure Guidelines",
+      "hero_body": "Qatar Stock Exchange ESG Disclosure Guidelines are now mandatory for listed companies. This free assessment scores your organisation's ESG disclosure readiness across all three reporting pillars; Environmental (35%), Social (35%), and Governance (30%); and shows exactly what is missing before your next annual submission.",
+      "badges_full": {
+        "time": "~10 min",
+        "questions": "32 questions",
+        "free": "Free",
+        "aligned": "QSE aligned"
+      },
+      "cta_button": "Start Free QSE ESG Assessment",
+      "covers_subtitle": "Three disclosure pillars covering the full scope of QSE ESG mandatory guidelines; with QSE-exact pillar weights.",
+      "maturity_title": "QSE ESG Readiness Maturity Scale",
+      "maturity_subtitle": "Five maturity levels measuring disclosure quality, completeness, and strategic ESG integration.",
+      "why_matters_body": "QSE ESG Disclosure Guidelines are mandatory for all Qatar Stock Exchange-listed companies. ESG scores are publicly visible on the QSE platform and directly affect institutional investor perception, capital allocation decisions, and analyst coverage. Companies that lead on ESG disclosure attract better financing terms, broader investor interest, and stronger market positioning.",
+      "who_subtitle": "Any organisation listed on the Qatar Stock Exchange, or preparing to be.",
+      "cta_badge": "FREE · 32 QUESTIONS · INSTANT RESULTS",
+      "cta_title": "Know your QSE ESG readiness score",
+      "cta_subtitle": "Answer 32 questions across Environmental, Social, and Governance pillars and get your weighted QSE ESG readiness score with maturity level, pillar breakdown, and a prioritised improvement roadmap; entirely free.",
+      "tool_title": "QSE ESG Alignment & Readiness",
+      "tool_subtitle": "Assess your organisation's compliance and readiness across the three QSE ESG disclosure pillars. Scores update in real-time using QSE-mandated pillar weights: Environmental 35%, Social 35%, Governance 30%.",
+      "stats": {
+        "0": { "value": "QSE Mandatory", "label": "QSE ESG Disclosure Guidelines are mandatory for all Qatar Stock Exchange-listed companies" },
+        "1": { "value": "IFRS & GRI Aligned", "label": "Assessment criteria mapped to IFRS Sustainability Standards and GRI framework disclosure requirements" },
+        "2": { "value": "3 Pillars", "label": "Environmental (35%), Social (35%), Governance (30%); the full QSE ESG reporting scope with exact QSE weights" }
+      },
+      "result_labels": {
+        "your_qse_score": "Your QSE Score",
+        "pillar_breakdown": "Pillar Breakdown",
+        "modal_title": "Your QSE ESG Results",
+        "lead_title": "Get your full QSE ESG report",
+        "lead_desc": "Enter your name and email to receive a detailed compliance report with filing checklist and improvement roadmap.",
+        "all_set_desc": "Your QSE ESG results are ready. Use the pillar breakdown above to identify priority gaps.",
+        "readiness_score": "QSE ESG READINESS SCORE"
       }
     }
   },

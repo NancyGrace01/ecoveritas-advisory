@@ -208,12 +208,12 @@ function QNV2030LandingPage({ onStart }) {
   ]
 
   const AUDIENCE = [
-    { icon: Building2,  label: 'Qatar-based Businesses',              desc: 'Understand how your operations align with national development priorities.' },
-    { icon: Briefcase,  label: 'Government Suppliers & Contractors',   desc: 'Build the QNV alignment evidence increasingly required for public tenders.' },
-    { icon: TrendingUp, label: 'QDB Applicants',                       desc: 'QDB financing increasingly requires documented alignment with QNV 2030.' },
-    { icon: Leaf,       label: 'CSR & Sustainability Teams',           desc: 'Map your sustainability programmes against the four national pillars.' },
-    { icon: Globe,      label: 'Foreign Companies Entering Qatar',     desc: 'Demonstrate national vision alignment as part of your market-entry strategy.' },
-    { icon: BarChart3,  label: 'State-owned Enterprises',             desc: "Measure and communicate your contribution to Qatar's long-term development agenda." },
+    { key: 'businesses', icon: Building2,  label: 'Qatar-based Businesses',              desc: 'Understand how your operations align with national development priorities.' },
+    { key: 'suppliers',  icon: Briefcase,  label: 'Government Suppliers & Contractors',   desc: 'Build the QNV alignment evidence increasingly required for public tenders.' },
+    { key: 'qdb',        icon: TrendingUp, label: 'QDB Applicants',                       desc: 'QDB financing increasingly requires documented alignment with QNV 2030.' },
+    { key: 'csr',        icon: Leaf,       label: 'CSR & Sustainability Teams',           desc: 'Map your sustainability programmes against the four national pillars.' },
+    { key: 'foreign',    icon: Globe,      label: 'Foreign Companies Entering Qatar',     desc: 'Demonstrate national vision alignment as part of your market-entry strategy.' },
+    { key: 'soe',        icon: BarChart3,  label: 'State-owned Enterprises',             desc: "Measure and communicate your contribution to Qatar's long-term development agenda." },
   ]
 
   const STATS = [
@@ -238,8 +238,8 @@ function QNV2030LandingPage({ onStart }) {
             <Globe style={{ width: 18, height: 18, color: '#000' }} />
           </div>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>QNV 2030 <span style={{ color: ACCENT }}>ALIGNMENT SCORE</span></div>
-            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>{t('qnv_tool.title')} <span style={{ color: ACCENT }}>{t('qnv_tool.title_accent')}</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>{t('common.ecoveritas_advisory')}</div>
           </div>
         </div>
         <LanguageToggle />
@@ -250,28 +250,28 @@ function QNV2030LandingPage({ onStart }) {
         <div style={{ textAlign: 'center', marginBottom: 64 }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 24, padding: '6px 16px', marginBottom: 24 }}>
             <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: ACCENT }} />
-            <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>Free · Instant results</span>
+            <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>{t('qnv_tool.landing.badge_text')}</span>
           </div>
           <h1 style={{ fontSize: isMobile ? 28 : 42, fontWeight: 900, color: WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
-            Measure your alignment with<br /><span style={{ color: ACCENT }}>Qatar National Vision 2030</span>
+            {t('qnv_tool.landing.hero_full_title')}<br /><span style={{ color: ACCENT }}>{t('qnv_tool.landing.hero_full_accent')}</span>
           </h1>
           <p style={{ fontSize: 17, color: MUTED, maxWidth: 660, margin: '0 auto 36px', lineHeight: 1.7 }}>
-            Qatar National Vision 2030 defines the country's long-term development path across four equally weighted pillars; Human, Social, Economic, and Environmental. This free assessment scores your organisation's contribution to each pillar, identifies alignment gaps, and benchmarks you against Qatar's national development priorities.
+            {t('qnv_tool.landing.hero_body')}
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
-            {['~20 min', '114 questions', 'Free', '4 pillars'].map(label => (
+            {[t('qnv_tool.landing.badges_full.time'), t('qnv_tool.landing.badges_full.questions'), t('qnv_tool.landing.badges_full.free'), t('qnv_tool.landing.badges_full.pillars')].map(label => (
               <div key={label} style={{ backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 24, padding: '8px 20px', fontSize: 13, color: WHITE, fontWeight: 600 }}>{label}</div>
             ))}
           </div>
           <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '16px 36px', borderRadius: 12, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer', width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined }}>
-            Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />
+            {t('qnv_tool.landing.cta_button')} <ArrowRight style={{ width: 16, height: 16 }} />
           </button>
         </div>
 
         {/* Four pillars */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>The four development pillars</h2>
-          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>Each pillar carries equal weight (25%), reflecting the QNV 2030 framework's balanced approach to national development.</p>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('qnv_tool.landing.pillars_title')}</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>{t('qnv_tool.landing.pillars_subtitle')}</p>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
             {DIMENSIONS.map(dim => {
               const Icon = dim.icon
@@ -282,15 +282,15 @@ function QNV2030LandingPage({ onStart }) {
                       <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: dim.color + '25', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                         <Icon style={{ width: 18, height: 18, color: dim.color }} />
                       </div>
-                      <span style={{ fontSize: 14, fontWeight: 700, color: dim.color }}>{dim.label}</span>
+                      <span style={{ fontSize: 14, fontWeight: 700, color: dim.color }}>{t(`qnv_tool.landing.dimensions.${dim.key}.label`)}</span>
                     </div>
-                    <span style={{ fontSize: 12, fontWeight: 800, color: dim.color, backgroundColor: dim.color + '20', padding: '3px 10px', borderRadius: 20 }}>{dim.weight}</span>
+                    <span style={{ fontSize: 12, fontWeight: 800, color: dim.color, backgroundColor: dim.color + '20', padding: '3px 10px', borderRadius: 20 }}>{t(`qnv_tool.landing.dimensions.${dim.key}.weight`)}</span>
                   </div>
                   <div style={{ padding: '20px 24px' }}>
                     {dim.bullets.map((b, i) => (
                       <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: i < dim.bullets.length - 1 ? 12 : 0 }}>
                         <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: dim.color, marginTop: 6, flexShrink: 0 }} />
-                        <span style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{b}</span>
+                        <span style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{t(`qnv_tool.landing.dimensions.${dim.key}.bullets.${i}`)}</span>
                       </div>
                     ))}
                   </div>
@@ -302,15 +302,15 @@ function QNV2030LandingPage({ onStart }) {
 
         {/* Maturity scale */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>QNV 2030 Alignment Maturity Scale</h2>
-          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>The maturity model reflects increasing levels of contribution toward Qatar's national development agenda.</p>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('qnv_tool.landing.maturity_title')}</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>{t('qnv_tool.landing.maturity_subtitle')}</p>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
             {MATURITY_SCALE.map((row, i) => (
               <div key={i} style={{ display: 'grid', gridTemplateColumns: '110px 1fr', borderBottom: i < MATURITY_SCALE.length - 1 ? `1px solid ${BORDER}` : 'none', padding: '14px 24px', alignItems: 'center' }}>
-                <span style={{ fontSize: 12, fontWeight: 800, color: row.color, backgroundColor: row.color + '15', padding: '3px 10px', borderRadius: 20 }}>{row.range}</span>
+                <span style={{ fontSize: 12, fontWeight: 800, color: row.color, backgroundColor: row.color + '15', padding: '3px 10px', borderRadius: 20 }}>{t(`qnv_tool.landing.maturity_levels.${i}.range`)}</span>
                 <div style={{ paddingLeft: 16 }}>
-                  <div style={{ fontSize: 13.5, fontWeight: 700, color: row.color, marginBottom: 2 }}>{row.level}</div>
-                  <div style={{ fontSize: 12, color: MUTED }}>{row.desc}</div>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, color: row.color, marginBottom: 2 }}>{t(`qnv_tool.landing.maturity_levels.${i}.level`)}</div>
+                  <div style={{ fontSize: 12, color: MUTED }}>{t(`qnv_tool.landing.maturity_levels.${i}.desc`)}</div>
                 </div>
               </div>
             ))}
@@ -321,21 +321,21 @@ function QNV2030LandingPage({ onStart }) {
         <section style={{ marginBottom: 64 }}>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 24 }}>
             <div>
-              <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 16px' }}>Why it matters</h2>
+              <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 16px' }}>{t('common.why_it_matters')}</h2>
               <p style={{ fontSize: 14, color: MUTED, margin: '0 0 16px', lineHeight: 1.7 }}>
-                Qatar National Vision 2030 is the overarching framework guiding every aspect of the country's development. Government contracts, QDB financing, and regulatory licences are increasingly tied to demonstrable alignment with QNV pillars.
+                {t('qnv_tool.landing.why_matters_p1')}
               </p>
               <p style={{ fontSize: 14, color: MUTED, margin: 0, lineHeight: 1.7 }}>
-                Companies that can evidence their contribution; with scored data rather than narrative claims; are better positioned for public-sector partnerships, government approvals, and institutional capital.
+                {t('qnv_tool.landing.why_matters_p2')}
               </p>
             </div>
             <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, padding: '28px 24px' }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: WHITE, marginBottom: 16 }}>Strategic benefits of the assessment:</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: WHITE, marginBottom: 16 }}>{t('qnv_tool.landing.benefits_title')}</div>
               <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 10 }}>
                 {STRATEGIC_BENEFITS.map((b, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
                     <CheckCircle style={{ width: 14, height: 14, color: ACCENT, flexShrink: 0, marginTop: 2 }} />
-                    <span style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.5 }}>{b}</span>
+                    <span style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.5 }}>{t(`qnv_tool.landing.benefits.${i}`)}</span>
                   </div>
                 ))}
               </div>
@@ -344,8 +344,8 @@ function QNV2030LandingPage({ onStart }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16, marginTop: 24 }}>
             {STATS.map((stat, i) => (
               <div key={i} style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 14, padding: '24px 24px 20px' }}>
-                <div style={{ fontSize: 28, fontWeight: 900, color: ACCENT, marginBottom: 8 }}>{stat.value}</div>
-                <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{stat.label}</div>
+                <div style={{ fontSize: 28, fontWeight: 900, color: ACCENT, marginBottom: 8 }}>{t(`qnv_tool.landing.stats.${i}.value`)}</div>
+                <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{t(`qnv_tool.landing.stats.${i}.label`)}</div>
               </div>
             ))}
           </div>
@@ -354,13 +354,13 @@ function QNV2030LandingPage({ onStart }) {
         {/* What you get */}
         <section style={{ marginBottom: 64 }}>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, padding: isMobile ? '28px 24px' : '36px 40px' }}>
-            <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>What you get</h2>
-            <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>After completing the assessment you receive:</p>
+            <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('common.what_you_get')}</h2>
+            <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>{t('common.after_completing')}</p>
             <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
               {OUTPUTS.map((item, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                   <CheckCircle style={{ width: 18, height: 18, color: ACCENT, flexShrink: 0, marginTop: 1 }} />
-                  <span style={{ fontSize: 14, color: MUTED, lineHeight: 1.6 }}>{item}</span>
+                  <span style={{ fontSize: 14, color: MUTED, lineHeight: 1.6 }}>{t(`qnv_tool.landing.outputs.${i}`)}</span>
                 </div>
               ))}
             </div>
@@ -369,8 +369,8 @@ function QNV2030LandingPage({ onStart }) {
 
         {/* Who it's for */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Who it's for</h2>
-          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>Any organisation operating in or entering Qatar that needs to demonstrate national vision alignment.</p>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('common.who_its_for')}</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>{t('qnv_tool.landing.who_subtitle')}</p>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
             {AUDIENCE.map((aud, i) => {
               const Icon = aud.icon
@@ -379,8 +379,8 @@ function QNV2030LandingPage({ onStart }) {
                   <div style={{ width: 40, height: 40, borderRadius: 10, backgroundColor: ACCENT + '15', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
                     <Icon style={{ width: 20, height: 20, color: ACCENT }} />
                   </div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: WHITE, marginBottom: 8 }}>{aud.label}</div>
-                  <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{aud.desc}</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: WHITE, marginBottom: 8 }}>{t(`qnv_tool.landing.audience.${aud.key}.label`)}</div>
+                  <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{t(`qnv_tool.landing.audience.${aud.key}.desc`)}</div>
                 </div>
               )
             })}
@@ -390,13 +390,13 @@ function QNV2030LandingPage({ onStart }) {
         {/* Bottom CTA */}
         <section>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 20, padding: isMobile ? '32px 20px' : '48px 40px', textAlign: 'center' }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>FREE · NO SIGN-UP REQUIRED · INSTANT RESULTS</div>
-            <h2 style={{ fontSize: isMobile ? 22 : 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>Know your QNV 2030 alignment score</h2>
+            <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>{t('qnv_tool.landing.cta_badge')}</div>
+            <h2 style={{ fontSize: isMobile ? 22 : 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>{t('qnv_tool.landing.cta_title')}</h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              Answer 114 questions across the four national vision pillars and receive a scored, structured report with actionable next steps; at no cost.
+              {t('qnv_tool.landing.cta_subtitle')}
             </p>
             <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '18px 40px', borderRadius: 12, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer', width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined }}>
-              Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />
+              {t('qnv_tool.landing.cta_button')} <ArrowRight style={{ width: 16, height: 16 }} />
             </button>
           </div>
         </section>
@@ -410,6 +410,7 @@ function QNV2030LandingPage({ onStart }) {
  * ───────────────────────────────────────────── */
 function QNV2030AssessmentTool() {
   const isMobile = useIsMobile()
+  const { t } = useTranslation()
   const [answers, setAnswers] = useState({})
   const [showModal, setShowModal] = useState(false)
   const [lead, setLead] = useState({ name: '', email: '' })
@@ -438,8 +439,8 @@ function QNV2030AssessmentTool() {
             <Globe style={{ width: 18, height: 18, color: '#000' }} />
           </div>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>QNV 2030 <span style={{ color: ACCENT }}>ALIGNMENT SCORE</span></div>
-            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>{t('qnv_tool.title')} <span style={{ color: ACCENT }}>{t('qnv_tool.title_accent')}</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>{t('common.ecoveritas_advisory')}</div>
           </div>
         </div>
         <LanguageToggle />
@@ -450,7 +451,7 @@ function QNV2030AssessmentTool() {
           <div style={{ padding: '16px 16px 0' }}>
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20, marginBottom: 16 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>Progress</span>
+                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>{t('common.progress')}</span>
                 <span style={{ fontSize: 14, fontWeight: 800, color: progress === 100 ? ACCENT : MUTED }}>{progress}%</span>
               </div>
               <div style={{ height: 8, backgroundColor: CARD2, borderRadius: 10, overflow: 'hidden', marginBottom: 20 }}>
@@ -458,7 +459,7 @@ function QNV2030AssessmentTool() {
               </div>
               <div style={{ textAlign: 'center', paddingTop: 16, borderTop: `1px solid ${BORDER}` }}>
                 <div style={{ fontSize: 48, fontWeight: 900, color: totalScore > 0 ? maturity.color : MUTED, lineHeight: 1 }}>{totalScore}</div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: MUTED, marginTop: 6 }}>QNV 2030 ALIGNMENT SCORE</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: MUTED, marginTop: 6 }}>{t('qnv_tool.landing.tool_title').toUpperCase()}</div>
                 {totalScore > 0 && (
                   <div style={{ marginTop: 12, padding: '6px 14px', borderRadius: 20, backgroundColor: maturity.color + '15', display: 'inline-block' }}>
                     <span style={{ fontSize: 12, fontWeight: 700, color: maturity.color }}>{maturity.label}</span>
@@ -469,8 +470,8 @@ function QNV2030AssessmentTool() {
           </div>
         )}
         <div style={{ flex: 1, padding: isMobile ? '0 16px 32px' : '32px 40px', minWidth: 0 }}>
-          <h1 style={{ fontSize: 26, fontWeight: 900, color: WHITE, margin: '0 0 6px' }}>QNV 2030 Alignment Score</h1>
-          <p style={{ color: MUTED, fontSize: 14, margin: '0 0 28px', lineHeight: 1.6 }}>Assess your organisation's alignment with Qatar National Vision 2030 across all four development pillars. Results update in real-time.</p>
+          <h1 style={{ fontSize: 26, fontWeight: 900, color: WHITE, margin: '0 0 6px' }}>{t('qnv_tool.landing.tool_title')}</h1>
+          <p style={{ color: MUTED, fontSize: 14, margin: '0 0 28px', lineHeight: 1.6 }}>{t('qnv_tool.landing.tool_subtitle')}</p>
 
           {SECTIONS.map(sec => {
             const secAnswered = sec.questions.filter((_, qi) => answers[`${sec.key}_${qi}`] !== undefined).length
@@ -478,8 +479,8 @@ function QNV2030AssessmentTool() {
               <div key={sec.key} style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 24, marginBottom: 20 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
                   <div>
-                    <div style={{ fontSize: 18, fontWeight: 800, color: sec.color }}>{sec.label}</div>
-                    <div style={{ fontSize: 12, color: MUTED }}>Weight: 25% of total score</div>
+                    <div style={{ fontSize: 18, fontWeight: 800, color: sec.color }}>{t(`qnv_tool.landing.sections.${sec.key}.label`)}</div>
+                    <div style={{ fontSize: 12, color: MUTED }}>{t('qnv_tool.landing.weight_25')}</div>
                   </div>
                   <div style={{ fontSize: 13, color: MUTED }}>{secAnswered}/{sec.questions.length}</div>
                 </div>
@@ -502,7 +503,7 @@ function QNV2030AssessmentTool() {
                                 fontWeight: selected === opt.value ? 700 : 400,
                                 cursor: 'pointer', transition: 'all 0.15s', textAlign: 'center' }}>
                               <div style={{ fontSize: 11, fontWeight: 800, marginBottom: 2 }}>{opt.value}</div>
-                              <div style={{ fontSize: 10 }}>{opt.label}</div>
+                              <div style={{ fontSize: 10 }}>{t(`ifrs_tool.tool.scale.${opt.value}`)}</div>
                             </button>
                           ))}
                         </div>
@@ -516,7 +517,7 @@ function QNV2030AssessmentTool() {
 
           <div style={{ display: 'flex', gap: 12, marginTop: 8 }}>
             <button onClick={() => setShowModal(true)} style={{ flex: 1, padding: '16px 24px', borderRadius: 12, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 15, fontWeight: 800, cursor: 'pointer' }}>
-              See My Result →
+              {t('common.see_my_result')}
             </button>
             <button onClick={reset} style={{ padding: '16px 18px', borderRadius: 12, backgroundColor: CARD2, border: `1px solid ${BORDER}`, cursor: 'pointer' }}>
               <RefreshCw style={{ width: 18, height: 18, color: MUTED }} />
@@ -529,20 +530,20 @@ function QNV2030AssessmentTool() {
           <div style={{ position: 'sticky', top: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>Progress</span>
+                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>{t('common.progress')}</span>
                 <span style={{ color: MUTED, fontSize: 13 }}>{answered}/{TOTAL_Q}</span>
               </div>
               <div style={{ height: 6, backgroundColor: CARD2, borderRadius: 3, marginBottom: 6 }}>
                 <div style={{ height: 6, width: `${progress}%`, backgroundColor: ACCENT, borderRadius: 3, transition: 'width 0.3s' }} />
               </div>
-              <div style={{ fontSize: 12, color: MUTED }}>{progress}% complete</div>
+              <div style={{ fontSize: 12, color: MUTED }}>{progress}% {t('common.complete')}</div>
             </div>
 
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
-              <div style={{ fontWeight: 700, color: WHITE, fontSize: 15, marginBottom: 14 }}>Your Score</div>
+              <div style={{ fontWeight: 700, color: WHITE, fontSize: 15, marginBottom: 14 }}>{t('common.your_score')}</div>
               <div style={{ textAlign: 'center', marginBottom: 16 }}>
                 <div style={{ fontSize: 56, fontWeight: 900, color: maturity.color, lineHeight: 1 }}>{totalScore}</div>
-                <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>out of 100</div>
+                <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{t('common.out_of_100')}</div>
                 <div style={{ marginTop: 10, display: 'inline-block', backgroundColor: maturity.color + '20', color: maturity.color, fontSize: 12, fontWeight: 700, padding: '4px 14px', borderRadius: 20 }}>{maturity.label}</div>
               </div>
               <div style={{ height: 1, backgroundColor: BORDER, margin: '16px 0' }} />
@@ -558,7 +559,7 @@ function QNV2030AssessmentTool() {
                 </div>
               ))}
               <button onClick={() => setShowModal(true)} style={{ marginTop: 20, width: '100%', padding: '12px', borderRadius: 10, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>
-                See Full Results
+                {t('common.see_full_results')}
               </button>
             </div>
           </div>
@@ -576,7 +577,7 @@ function QNV2030AssessmentTool() {
               <>
                 <div style={{ textAlign: 'center', marginBottom: 28 }}>
                   <div style={{ fontSize: 48, fontWeight: 900, color: maturity.color }}>{totalScore}</div>
-                  <div style={{ fontSize: 14, color: MUTED, marginTop: 4 }}>QNV 2030 Alignment Score</div>
+                  <div style={{ fontSize: 14, color: MUTED, marginTop: 4 }}>{t('qnv_tool.landing.tool_title')}</div>
                   <div style={{ marginTop: 10, display: 'inline-block', backgroundColor: maturity.color + '20', color: maturity.color, fontSize: 13, fontWeight: 700, padding: '5px 18px', borderRadius: 20 }}>{maturity.label}</div>
                 </div>
                 {sectionScores.map(s => (
@@ -591,14 +592,14 @@ function QNV2030AssessmentTool() {
                   </div>
                 ))}
                 <div style={{ height: 1, backgroundColor: BORDER, margin: '20px 0' }} />
-                <p style={{ fontSize: 13, color: MUTED, margin: '0 0 16px', textAlign: 'center' }}>Enter your details to receive a full report (optional).</p>
+                <p style={{ fontSize: 13, color: MUTED, margin: '0 0 16px', textAlign: 'center' }}>{t('common.your_details_optional')}</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 16 }}>
-                  <input type="text" placeholder="Your name" value={lead.name} onChange={e => setLead(p => ({ ...p, name: e.target.value }))} style={{ padding: '10px 14px', borderRadius: 10, backgroundColor: CARD2, border: `1px solid ${BORDER}`, color: WHITE, fontSize: 13, outline: 'none' }} />
-                  <input type="email" placeholder="Work email" value={lead.email} onChange={e => setLead(p => ({ ...p, email: e.target.value }))} style={{ padding: '10px 14px', borderRadius: 10, backgroundColor: CARD2, border: `1px solid ${BORDER}`, color: WHITE, fontSize: 13, outline: 'none' }} />
+                  <input type="text" placeholder={t('common.your_name')} value={lead.name} onChange={e => setLead(p => ({ ...p, name: e.target.value }))} style={{ padding: '10px 14px', borderRadius: 10, backgroundColor: CARD2, border: `1px solid ${BORDER}`, color: WHITE, fontSize: 13, outline: 'none' }} />
+                  <input type="email" placeholder={t('common.work_email')} value={lead.email} onChange={e => setLead(p => ({ ...p, email: e.target.value }))} style={{ padding: '10px 14px', borderRadius: 10, backgroundColor: CARD2, border: `1px solid ${BORDER}`, color: WHITE, fontSize: 13, outline: 'none' }} />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  <button onClick={() => setLeadSent(true)} style={{ padding: '13px', borderRadius: 10, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>Get My Results</button>
-                  <button onClick={() => setLeadSent(true)} style={{ background: 'none', border: 'none', fontSize: 13, color: MUTED, cursor: 'pointer' }}>Skip</button>
+                  <button onClick={() => setLeadSent(true)} style={{ padding: '13px', borderRadius: 10, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>{t('common.get_my_results')}</button>
+                  <button onClick={() => setLeadSent(true)} style={{ background: 'none', border: 'none', fontSize: 13, color: MUTED, cursor: 'pointer' }}>{t('common.skip')}</button>
                 </div>
               </>
             ) : (
@@ -606,9 +607,9 @@ function QNV2030AssessmentTool() {
                 <div style={{ width: 60, height: 60, borderRadius: '50%', backgroundColor: ACCENT + '20', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
                   <CheckCircle style={{ width: 28, height: 28, color: ACCENT }} />
                 </div>
-                <h3 style={{ fontSize: 20, fontWeight: 800, color: WHITE, margin: '0 0 12px' }}>Your score: {totalScore}/100</h3>
-                <p style={{ fontSize: 14, color: MUTED, margin: '0 0 20px' }}>Maturity: <span style={{ color: maturity.color, fontWeight: 700 }}>{maturity.label}</span></p>
-                <button onClick={() => setShowModal(false)} style={{ padding: '12px 28px', borderRadius: 10, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>Close</button>
+                <h3 style={{ fontSize: 20, fontWeight: 800, color: WHITE, margin: '0 0 12px' }}>{t('common.your_score')}: {totalScore}/100</h3>
+                <p style={{ fontSize: 14, color: MUTED, margin: '0 0 20px' }}>{t('common.maturity')}: <span style={{ color: maturity.color, fontWeight: 700 }}>{maturity.label}</span></p>
+                <button onClick={() => setShowModal(false)} style={{ padding: '12px 28px', borderRadius: 10, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>{t('common.close')}</button>
               </div>
             )}
           </div>
