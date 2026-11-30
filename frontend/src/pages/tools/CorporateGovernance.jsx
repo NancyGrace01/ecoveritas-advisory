@@ -9,6 +9,8 @@ import {
   Users, BarChart2, FileText, Building2, TrendingUp, Eye, Scale, AlertCircle, Briefcase,
 } from 'lucide-react'
 import { useIsMobile } from '../../hooks/useIsMobile'
+import LanguageToggle from '../../components/ui/LanguageToggle'
+import { useTranslation } from 'react-i18next'
 
 const ACCENT = '#0FA3B1'
 const BG     = '#0A0A0F'
@@ -140,11 +142,12 @@ function getMaturity(score) {
  * ───────────────────────────────────────────── */
 function CGLandingPage({ onStart }) {
   const isMobile = useIsMobile()
+  const { t } = useTranslation()
   const DOMAINS = [
     { key: 'foundation', label: 'Governance Foundation', weight: '6.48%', icon: Building2, color: ACCENT,
       bullets: ['Governance structure and documented governance philosophy', 'Strategic oversight and leadership accountability', 'Sustainability governance orientation', 'Governance policies and framework documentation'] },
     { key: 'board', label: 'Board Operations & Control', weight: '35.12%', icon: Users, color: '#8B5CF6',
-      desc: 'The highest-weighted domain; effective governance begins with an effective Board.',
+      descKey: 'cg_tool.landing.domains.board.desc',
       bullets: ['Board independence and director competence', 'Board effectiveness evaluation and succession planning', 'Dedicated audit and sustainability oversight committees', 'Executive oversight and compliance accountability'] },
     { key: 'shareholders', label: 'Rights of Shareholders', weight: '6.53%', icon: Scale, color: '#3B82F6',
       bullets: ['Minority shareholder protection and fair treatment', 'Shareholder participation and voting rights', 'Governance transparency and access to information', 'Transparent AGMs with adequate notice and access'] },
@@ -186,12 +189,12 @@ function CGLandingPage({ onStart }) {
   ]
 
   const AUDIENCE = [
-    { icon: Users,      label: 'Board Members & Company Secretaries',    desc: 'Identify board composition gaps and governance code compliance issues.' },
-    { icon: Shield,     label: 'Audit & Risk Committees',                desc: 'Benchmark internal controls and risk oversight against Qatar CGC requirements.' },
-    { icon: Building2,  label: 'QSE-listed Companies',                   desc: 'Assess alignment with QSE ESG ratings criteria tied to governance scores.' },
-    { icon: TrendingUp, label: 'Companies Preparing for QSE Listing',    desc: 'Establish a governance baseline and close gaps before the IPO process.' },
-    { icon: Briefcase,  label: 'Institutional Investors',                desc: 'Screen governance maturity before allocating capital to Qatar-listed companies.' },
-    { icon: BarChart2,  label: 'Private Companies Seeking GCC Capital',  desc: 'Demonstrate governance maturity as a prerequisite for international institutional investors.' },
+    { key: 'secretaries', icon: Users,      label: 'Board Members & Company Secretaries',    desc: 'Identify board composition gaps and governance code compliance issues.' },
+    { key: 'audit',       icon: Shield,     label: 'Audit & Risk Committees',                desc: 'Benchmark internal controls and risk oversight against Qatar CGC requirements.' },
+    { key: 'qse',         icon: Building2,  label: 'QSE-listed Companies',                   desc: 'Assess alignment with QSE ESG ratings criteria tied to governance scores.' },
+    { key: 'ipo',         icon: TrendingUp, label: 'Companies Preparing for QSE Listing',    desc: 'Establish a governance baseline and close gaps before the IPO process.' },
+    { key: 'investors',   icon: Briefcase,  label: 'Institutional Investors',                desc: 'Screen governance maturity before allocating capital to Qatar-listed companies.' },
+    { key: 'gcc_capital', icon: BarChart2,  label: 'Private Companies Seeking GCC Capital',  desc: 'Demonstrate governance maturity as a prerequisite for international institutional investors.' },
   ]
 
   const STATS = [
@@ -209,14 +212,17 @@ function CGLandingPage({ onStart }) {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
-      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Shield style={{ width: 18, height: 18, color: '#000' }} />
+      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Shield style={{ width: 18, height: 18, color: '#000' }} />
+          </div>
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>SUSTAINABLE CORPORATE GOVERNANCE <span style={{ color: ACCENT }}>INDEX</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+          </div>
         </div>
-        <div>
-          <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>SUSTAINABLE CORPORATE GOVERNANCE <span style={{ color: ACCENT }}>INDEX</span></div>
-          <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
-        </div>
+        <LanguageToggle />
       </div>
 
       <div style={{ maxWidth: 1100, margin: '0 auto', padding: isMobile ? '32px 16px 60px' : '48px 32px 80px' }}>
@@ -224,29 +230,28 @@ function CGLandingPage({ onStart }) {
         <div style={{ textAlign: 'center', marginBottom: 64 }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 24, padding: '6px 16px', marginBottom: 24 }}>
             <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: ACCENT }} />
-            <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>Free · Instant results · Qatar CGC Aligned</span>
+            <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>{t('cg_tool.landing.badge_text')}</span>
           </div>
           <h1 style={{ fontSize: isMobile ? 28 : 42, fontWeight: 900, color: WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
-            Measure your governance maturity against<br /><span style={{ color: ACCENT }}>Qatar and GCC best-practice standards</span>
+            {t('cg_tool.landing.hero_title')}<br /><span style={{ color: ACCENT }}>{t('cg_tool.landing.hero_title_accent')}</span>
           </h1>
           <p style={{ fontSize: 17, color: MUTED, maxWidth: 660, margin: '0 auto 36px', lineHeight: 1.7 }}>
-            The Sustainable Corporate Governance Index (SCGI) evaluates governance effectiveness, accountability, transparency, ethical leadership, sustainability integration, risk oversight, and institutional resilience; across seven weighted domains. Aligned to Qatar's Corporate Governance Code and QSE ESG rating criteria.
+            {t('cg_tool.landing.hero_subtitle')}
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
-            {['~15 min', '60 questions', 'Free', 'Qatar CGC aligned'].map(label => (
+            {[t('cg_tool.landing.badges.time'), t('cg_tool.landing.badges.questions'), t('cg_tool.landing.badges.free'), t('cg_tool.landing.badges.instant')].map(label => (
               <div key={label} style={{ backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 24, padding: '8px 20px', fontSize: 13, color: WHITE, fontWeight: 600 }}>{label}</div>
             ))}
           </div>
           <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '16px 36px', borderRadius: 12, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer', width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined }}>
-            Start Free Governance Assessment <ArrowRight style={{ width: 16, height: 16 }} />
+            {t('common.start_free_assessment')} <ArrowRight style={{ width: 16, height: 16 }} />
           </button>
         </div>
 
         {/* Seven domains */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Seven governance domains</h2>
-          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>Each domain is weighted by its strategic importance. Board Operations & Control carries the highest weight at 35.12%; because effective governance begins with an effective Board.</p>
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('cg_tool.landing.domains_title')}</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>{t('cg_tool.landing.domains_subtitle')}</p>          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
             {DOMAINS.map(dom => {
               const Icon = dom.icon
               return (
@@ -256,16 +261,16 @@ function CGLandingPage({ onStart }) {
                       <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: dom.color + '25', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                         <Icon style={{ width: 18, height: 18, color: dom.color }} />
                       </div>
-                      <span style={{ fontSize: 14, fontWeight: 700, color: dom.color }}>{dom.label}</span>
+                      <span style={{ fontSize: 14, fontWeight: 700, color: dom.color }}>{t(`cg_tool.landing.domains.${dom.key}.label`)}</span>
                     </div>
                     <span style={{ fontSize: 11, fontWeight: 800, color: dom.color, backgroundColor: dom.color + '20', padding: '3px 10px', borderRadius: 20, flexShrink: 0 }}>{dom.weight}</span>
                   </div>
                   <div style={{ padding: '20px 24px' }}>
-                    {dom.desc && <p style={{ fontSize: 12.5, color: MUTED, margin: '0 0 12px', lineHeight: 1.6, fontStyle: 'italic' }}>{dom.desc}</p>}
+                    {dom.descKey && <p style={{ fontSize: 12.5, color: MUTED, margin: '0 0 12px', lineHeight: 1.6, fontStyle: 'italic' }}>{t(dom.descKey)}</p>}
                     {dom.bullets.map((b, i) => (
                       <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: i < dom.bullets.length - 1 ? 10 : 0 }}>
                         <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: dom.color, marginTop: 6, flexShrink: 0 }} />
-                        <span style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{b}</span>
+                        <span style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{t(`cg_tool.landing.domains.${dom.key}.bullets.${i}`)}</span>
                       </div>
                     ))}
                   </div>
@@ -277,15 +282,15 @@ function CGLandingPage({ onStart }) {
 
         {/* Maturity scale */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Governance Maturity Scale</h2>
-          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>The SCGI measures governance quality, effectiveness, and institutional maturity on a 0–100 scale.</p>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('cg_tool.landing.maturity_title')}</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>{t('cg_tool.landing.maturity_subtitle')}</p>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
             {MATURITY_SCALE.map((row, i) => (
               <div key={i} style={{ display: 'grid', gridTemplateColumns: '110px 1fr', borderBottom: i < MATURITY_SCALE.length - 1 ? `1px solid ${BORDER}` : 'none', padding: '14px 24px', alignItems: 'center' }}>
-                <span style={{ fontSize: 12, fontWeight: 800, color: row.color, backgroundColor: row.color + '15', padding: '3px 10px', borderRadius: 20 }}>{row.range}</span>
+                <span style={{ fontSize: 12, fontWeight: 800, color: row.color, backgroundColor: row.color + '15', padding: '3px 10px', borderRadius: 20 }}>{t(`cg_tool.landing.maturity_levels.${i}.range`)}</span>
                 <div style={{ paddingLeft: 16 }}>
-                  <div style={{ fontSize: 13.5, fontWeight: 700, color: row.color, marginBottom: 2 }}>{row.level}</div>
-                  <div style={{ fontSize: 12, color: MUTED }}>{row.desc}</div>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, color: row.color, marginBottom: 2 }}>{t(`cg_tool.landing.maturity_levels.${i}.level`)}</div>
+                  <div style={{ fontSize: 12, color: MUTED }}>{t(`cg_tool.landing.maturity_levels.${i}.desc`)}</div>
                 </div>
               </div>
             ))}
@@ -296,21 +301,21 @@ function CGLandingPage({ onStart }) {
         <section style={{ marginBottom: 64 }}>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 24 }}>
             <div>
-              <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 16px' }}>Why it matters</h2>
+              <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 16px' }}>{t('common.why_it_matters')}</h2>
               <p style={{ fontSize: 14, color: MUTED, margin: '0 0 16px', lineHeight: 1.7 }}>
-                Qatar's Corporate Governance Code requires listed companies to adopt governance best practices and disclose their compliance annually. Governance scores are a direct input into QSE ESG ratings.
+                {t('cg_tool.landing.why_matters_p1')}
               </p>
               <p style={{ fontSize: 14, color: MUTED, margin: 0, lineHeight: 1.7 }}>
-                For private companies seeking GCC listings or international capital, a strong governance score sends the market signal that matters most: that the organisation is built to last.
+                {t('cg_tool.landing.why_matters_p2')}
               </p>
             </div>
             <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, padding: '28px 24px' }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: WHITE, marginBottom: 16 }}>Strategic benefits of the assessment:</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: WHITE, marginBottom: 16 }}>{t('cg_tool.landing.benefits_title')}</div>
               <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 10 }}>
                 {STRATEGIC_BENEFITS.map((b, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
                     <CheckCircle style={{ width: 14, height: 14, color: ACCENT, flexShrink: 0, marginTop: 2 }} />
-                    <span style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.5 }}>{b}</span>
+                    <span style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.5 }}>{t(`cg_tool.landing.benefits.${i}`)}</span>
                   </div>
                 ))}
               </div>
@@ -319,8 +324,8 @@ function CGLandingPage({ onStart }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16, marginTop: 24 }}>
             {STATS.map((stat, i) => (
               <div key={i} style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 14, padding: '24px 24px 20px' }}>
-                <div style={{ fontSize: 24, fontWeight: 900, color: ACCENT, marginBottom: 8 }}>{stat.value}</div>
-                <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{stat.label}</div>
+                <div style={{ fontSize: 24, fontWeight: 900, color: ACCENT, marginBottom: 8 }}>{t(`cg_tool.landing.stats.${i}.value`)}</div>
+                <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{t(`cg_tool.landing.stats.${i}.label`)}</div>
               </div>
             ))}
           </div>
@@ -328,16 +333,16 @@ function CGLandingPage({ onStart }) {
 
         {/* Priority drivers */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Most critical governance drivers</h2>
-          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>The assessment intentionally places greater weight on the areas most strongly linked to governance effectiveness.</p>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('cg_tool.landing.priority_drivers_title')}</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>{t('cg_tool.landing.priority_drivers_subtitle')}</p>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
             {PRIORITY_DRIVERS.map((d, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '14px 24px', borderBottom: i < PRIORITY_DRIVERS.length - 1 ? `1px solid ${BORDER}` : 'none' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: ACCENT, flexShrink: 0 }} />
-                  <span style={{ fontSize: 14, fontWeight: 600, color: WHITE }}>{d.area}</span>
+                  <span style={{ fontSize: 14, fontWeight: 600, color: WHITE }}>{t(`cg_tool.landing.priority_drivers.${i}.area`)}</span>
                 </div>
-                <span style={{ fontSize: 12.5, color: MUTED, flexShrink: 0, textAlign: 'right', maxWidth: 260 }}>{d.importance}</span>
+                <span style={{ fontSize: 12.5, color: MUTED, flexShrink: 0, textAlign: 'right', maxWidth: 260 }}>{t(`cg_tool.landing.priority_drivers.${i}.importance`)}</span>
               </div>
             ))}
           </div>
@@ -346,13 +351,13 @@ function CGLandingPage({ onStart }) {
         {/* What you get */}
         <section style={{ marginBottom: 64 }}>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, padding: isMobile ? '28px 24px' : '36px 40px' }}>
-            <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>What you get</h2>
-            <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>After completing the assessment you receive:</p>
+            <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('common.what_you_get')}</h2>
+            <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>{t('common.after_completing')}</p>
             <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
               {OUTPUTS.map((item, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                   <CheckCircle style={{ width: 18, height: 18, color: ACCENT, flexShrink: 0, marginTop: 1 }} />
-                  <span style={{ fontSize: 14, color: MUTED, lineHeight: 1.6 }}>{item}</span>
+                  <span style={{ fontSize: 14, color: MUTED, lineHeight: 1.6 }}>{t(`cg_tool.landing.outputs.${i}`)}</span>
                 </div>
               ))}
             </div>
@@ -361,8 +366,8 @@ function CGLandingPage({ onStart }) {
 
         {/* Who it's for */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Who it's for</h2>
-          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>Any organisation in Qatar or the GCC that is listed, preparing to list, or subject to governance code requirements.</p>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('common.who_its_for')}</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>{t('cg_tool.landing.who_subtitle')}</p>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
             {AUDIENCE.map((aud, i) => {
               const Icon = aud.icon
@@ -371,8 +376,8 @@ function CGLandingPage({ onStart }) {
                   <div style={{ width: 40, height: 40, borderRadius: 10, backgroundColor: ACCENT + '15', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
                     <Icon style={{ width: 20, height: 20, color: ACCENT }} />
                   </div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: WHITE, marginBottom: 8 }}>{aud.label}</div>
-                  <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{aud.desc}</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: WHITE, marginBottom: 8 }}>{t(`cg_tool.landing.audience.${aud.key}.label`)}</div>
+                  <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{t(`cg_tool.landing.audience.${aud.key}.desc`)}</div>
                 </div>
               )
             })}
@@ -382,13 +387,13 @@ function CGLandingPage({ onStart }) {
         {/* Bottom CTA */}
         <section>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 20, padding: isMobile ? '32px 20px' : '48px 40px', textAlign: 'center' }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>FREE · NO SIGN-UP REQUIRED · INSTANT RESULTS</div>
-            <h2 style={{ fontSize: isMobile ? 22 : 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>Know your Corporate Governance Index score</h2>
+            <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>{t('cg_tool.landing.cta_badge')}</div>
+            <h2 style={{ fontSize: isMobile ? 22 : 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>{t('cg_tool.landing.cta_title')}</h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              Score your governance across seven domains aligned to Qatar's Corporate Governance Code; delivering a structured report with board-level action points at no cost.
+              {t('cg_tool.landing.cta_subtitle')}
             </p>
             <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '18px 40px', borderRadius: 12, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer', width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined }}>
-              Start Free Governance Assessment <ArrowRight style={{ width: 16, height: 16 }} />
+              {t('cg_tool.landing.cta_button')} <ArrowRight style={{ width: 16, height: 16 }} />
             </button>
           </div>
         </section>
@@ -406,6 +411,7 @@ function CGAssessmentTool() {
   const [showModal, setShowModal] = useState(false)
   const [lead, setLead] = useState({ name: '', email: '' })
   const [leadSent, setLeadSent] = useState(false)
+  const { t } = useTranslation()
 
   const answered = Object.keys(answers).length
   const progress = Math.round((answered / TOTAL_Q) * 100)
@@ -424,14 +430,17 @@ function CGAssessmentTool() {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
-      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Shield style={{ width: 18, height: 18, color: '#000' }} />
+      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Shield style={{ width: 18, height: 18, color: '#000' }} />
+          </div>
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>{t('cg_tool.title')} <span style={{ color: ACCENT }}>{t('cg_tool.title_accent')}</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>{t('common.ecoveritas_advisory')}</div>
+          </div>
         </div>
-        <div>
-          <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>SUSTAINABLE CORPORATE GOVERNANCE <span style={{ color: ACCENT }}>INDEX</span></div>
-          <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
-        </div>
+        <LanguageToggle />
       </div>
 
       <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: 0, maxWidth: 1400, margin: '0 auto' }}>
@@ -439,7 +448,7 @@ function CGAssessmentTool() {
           <div style={{ padding: '16px 16px 0' }}>
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20, marginBottom: 16 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>Progress</span>
+                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>{t('common.progress')}</span>
                 <span style={{ fontSize: 14, fontWeight: 800, color: progress === 100 ? ACCENT : MUTED }}>{progress}%</span>
               </div>
               <div style={{ height: 8, backgroundColor: CARD2, borderRadius: 10, overflow: 'hidden', marginBottom: 20 }}>
@@ -458,8 +467,8 @@ function CGAssessmentTool() {
           </div>
         )}
         <div style={{ flex: 1, padding: isMobile ? '0 16px 32px' : '32px 40px', minWidth: 0 }}>
-          <h1 style={{ fontSize: 26, fontWeight: 900, color: WHITE, margin: '0 0 6px' }}>Sustainable Corporate Governance Index</h1>
-          <p style={{ color: MUTED, fontSize: 14, margin: '0 0 28px', lineHeight: 1.6 }}>Assess your governance maturity across seven weighted domains aligned to Qatar's Corporate Governance Code. Results update in real-time.</p>
+          <h1 style={{ fontSize: 26, fontWeight: 900, color: WHITE, margin: '0 0 6px' }}>{t('cg_tool.landing.tool_title')}</h1>
+          <p style={{ color: MUTED, fontSize: 14, margin: '0 0 28px', lineHeight: 1.6 }}>{t('cg_tool.landing.tool_subtitle')}</p>
 
           {SECTIONS.map(sec => {
             const secAnswered = sec.questions.filter((_, qi) => answers[`${sec.key}_${qi}`] !== undefined).length
@@ -468,7 +477,7 @@ function CGAssessmentTool() {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
                   <div>
                     <div style={{ fontSize: 16, fontWeight: 800, color: sec.color }}>{sec.label}</div>
-                    <div style={{ fontSize: 12, color: MUTED }}>Weight: {Math.round(sec.weight * 100 * 100) / 100}% of total score</div>
+                    <div style={{ fontSize: 12, color: MUTED }}>{t('common.weight_label')} {Math.round(sec.weight * 100 * 100) / 100}% {t('common.of_total_score')}</div>
                   </div>
                   <div style={{ fontSize: 13, color: MUTED }}>{secAnswered}/{sec.questions.length}</div>
                 </div>
@@ -491,7 +500,7 @@ function CGAssessmentTool() {
                                 fontWeight: selected === opt.value ? 700 : 400,
                                 cursor: 'pointer', transition: 'all 0.15s', textAlign: 'center' }}>
                               <div style={{ fontSize: 11, fontWeight: 800, marginBottom: 2 }}>{opt.value}</div>
-                              <div style={{ fontSize: 10 }}>{opt.label}</div>
+                              <div style={{ fontSize: 10 }}>{t(`ifrs_tool.tool.scale.${opt.value}`)}</div>
                             </button>
                           ))}
                         </div>
@@ -505,7 +514,7 @@ function CGAssessmentTool() {
 
           <div style={{ display: 'flex', gap: 12, marginTop: 8 }}>
             <button onClick={() => setShowModal(true)} style={{ flex: 1, padding: '16px 24px', borderRadius: 12, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 15, fontWeight: 800, cursor: 'pointer' }}>
-              See My Result →
+              {t('common.see_my_result')}
             </button>
             <button onClick={reset} style={{ padding: '16px 18px', borderRadius: 12, backgroundColor: CARD2, border: `1px solid ${BORDER}`, cursor: 'pointer' }}>
               <RefreshCw style={{ width: 18, height: 18, color: MUTED }} />
@@ -518,19 +527,19 @@ function CGAssessmentTool() {
           <div style={{ position: 'sticky', top: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>Progress</span>
+                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>{t('common.progress')}</span>
                 <span style={{ color: MUTED, fontSize: 13 }}>{answered}/{TOTAL_Q}</span>
               </div>
               <div style={{ height: 6, backgroundColor: CARD2, borderRadius: 3, marginBottom: 6 }}>
                 <div style={{ height: 6, width: `${progress}%`, backgroundColor: ACCENT, borderRadius: 3, transition: 'width 0.3s' }} />
               </div>
-              <div style={{ fontSize: 12, color: MUTED }}>{progress}% complete</div>
+              <div style={{ fontSize: 12, color: MUTED }}>{progress}% {t('common.complete')}</div>
             </div>
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
-              <div style={{ fontWeight: 700, color: WHITE, fontSize: 15, marginBottom: 14 }}>Your Score</div>
+              <div style={{ fontWeight: 700, color: WHITE, fontSize: 15, marginBottom: 14 }}>{t('common.your_score')}</div>
               <div style={{ textAlign: 'center', marginBottom: 16 }}>
                 <div style={{ fontSize: 56, fontWeight: 900, color: maturity.color, lineHeight: 1 }}>{totalScore}</div>
-                <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>out of 100</div>
+                <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{t('common.out_of_100')}</div>
                 <div style={{ marginTop: 10, display: 'inline-block', backgroundColor: maturity.color + '20', color: maturity.color, fontSize: 12, fontWeight: 700, padding: '4px 14px', borderRadius: 20 }}>{maturity.label}</div>
               </div>
               <div style={{ height: 1, backgroundColor: BORDER, margin: '16px 0' }} />
@@ -546,7 +555,7 @@ function CGAssessmentTool() {
                 </div>
               ))}
               <button onClick={() => setShowModal(true)} style={{ marginTop: 20, width: '100%', padding: '12px', borderRadius: 10, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>
-                See Full Results
+                {t('common.see_full_results')}
               </button>
             </div>
           </div>
@@ -563,7 +572,7 @@ function CGAssessmentTool() {
               <>
                 <div style={{ textAlign: 'center', marginBottom: 28 }}>
                   <div style={{ fontSize: 48, fontWeight: 900, color: maturity.color }}>{totalScore}</div>
-                  <div style={{ fontSize: 14, color: MUTED, marginTop: 4 }}>Governance Index Score</div>
+                  <div style={{ fontSize: 14, color: MUTED, marginTop: 4 }}>{t('cg_tool.landing.tool_title')}</div>
                   <div style={{ marginTop: 10, display: 'inline-block', backgroundColor: maturity.color + '20', color: maturity.color, fontSize: 13, fontWeight: 700, padding: '5px 18px', borderRadius: 20 }}>{maturity.label}</div>
                 </div>
                 {sectionScores.map(s => (
@@ -578,14 +587,14 @@ function CGAssessmentTool() {
                   </div>
                 ))}
                 <div style={{ height: 1, backgroundColor: BORDER, margin: '20px 0' }} />
-                <p style={{ fontSize: 13, color: MUTED, margin: '0 0 16px', textAlign: 'center' }}>Enter your details to receive a full governance report (optional).</p>
+                <p style={{ fontSize: 13, color: MUTED, margin: '0 0 16px', textAlign: 'center' }}>{t('common.your_details_optional')}</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 16 }}>
-                  <input type="text" placeholder="Your name" value={lead.name} onChange={e => setLead(p => ({ ...p, name: e.target.value }))} style={{ padding: '10px 14px', borderRadius: 10, backgroundColor: CARD2, border: `1px solid ${BORDER}`, color: WHITE, fontSize: 13, outline: 'none' }} />
-                  <input type="email" placeholder="Work email" value={lead.email} onChange={e => setLead(p => ({ ...p, email: e.target.value }))} style={{ padding: '10px 14px', borderRadius: 10, backgroundColor: CARD2, border: `1px solid ${BORDER}`, color: WHITE, fontSize: 13, outline: 'none' }} />
+                  <input type="text" placeholder={t('common.your_name')} value={lead.name} onChange={e => setLead(p => ({ ...p, name: e.target.value }))} style={{ padding: '10px 14px', borderRadius: 10, backgroundColor: CARD2, border: `1px solid ${BORDER}`, color: WHITE, fontSize: 13, outline: 'none' }} />
+                  <input type="email" placeholder={t('common.work_email')} value={lead.email} onChange={e => setLead(p => ({ ...p, email: e.target.value }))} style={{ padding: '10px 14px', borderRadius: 10, backgroundColor: CARD2, border: `1px solid ${BORDER}`, color: WHITE, fontSize: 13, outline: 'none' }} />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  <button onClick={() => setLeadSent(true)} style={{ padding: '13px', borderRadius: 10, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>Get My Results</button>
-                  <button onClick={() => setLeadSent(true)} style={{ background: 'none', border: 'none', fontSize: 13, color: MUTED, cursor: 'pointer' }}>Skip</button>
+                  <button onClick={() => setLeadSent(true)} style={{ padding: '13px', borderRadius: 10, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>{t('common.get_my_results')}</button>
+                  <button onClick={() => setLeadSent(true)} style={{ background: 'none', border: 'none', fontSize: 13, color: MUTED, cursor: 'pointer' }}>{t('common.skip')}</button>
                 </div>
               </>
             ) : (
@@ -593,9 +602,9 @@ function CGAssessmentTool() {
                 <div style={{ width: 60, height: 60, borderRadius: '50%', backgroundColor: ACCENT + '20', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
                   <CheckCircle style={{ width: 28, height: 28, color: ACCENT }} />
                 </div>
-                <h3 style={{ fontSize: 20, fontWeight: 800, color: WHITE, margin: '0 0 12px' }}>Your score: {totalScore}/100</h3>
-                <p style={{ fontSize: 14, color: MUTED, margin: '0 0 20px' }}>Maturity: <span style={{ color: maturity.color, fontWeight: 700 }}>{maturity.label}</span></p>
-                <button onClick={() => setShowModal(false)} style={{ padding: '12px 28px', borderRadius: 10, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>Close</button>
+                <h3 style={{ fontSize: 20, fontWeight: 800, color: WHITE, margin: '0 0 12px' }}>{t('common.your_score')}: {totalScore}/100</h3>
+                <p style={{ fontSize: 14, color: MUTED, margin: '0 0 20px' }}>{t('common.maturity')}: <span style={{ color: maturity.color, fontWeight: 700 }}>{maturity.label}</span></p>
+                <button onClick={() => setShowModal(false)} style={{ padding: '12px 28px', borderRadius: 10, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>{t('common.close')}</button>
               </div>
             )}
           </div>

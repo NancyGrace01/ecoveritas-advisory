@@ -1,0 +1,1331 @@
+{
+  "nav": {
+    "ecosystem": "Ecosystem",
+    "tools": "Tools",
+    "services": "Services",
+    "about": "About",
+    "guides": "Guides",
+    "resources": "Resources",
+    "contact_us": "Contact Us",
+    "free_tools": "Free Tools"
+  },
+  "layout": {
+    "esg_tools": "ESG Tools",
+    "strategic_canvases": "Strategic Canvases",
+    "guides_learning": "Guides & Learning",
+    "resources": "Resources",
+    "contact_us": "Contact Us",
+    "eco_ecosystem": "Eco Ecosystem",
+    "ecoreporting": "Ecoreporting",
+    "ecogap_analyzer": "EcoGap Analyzer",
+    "ecostart_up": "EcoStart-up",
+    "via_ecoreporting": "via Ecoreporting",
+    "via_ecogap": "via EcoGap",
+    "esg_readiness_score": "ESG Readiness Score",
+    "ifrs_s1_s2_readiness": "IFRS S1 & S2 Readiness",
+    "carbon_footprint": "Carbon Footprint",
+    "qnv2030_alignment": "QNV2030 Alignment",
+    "environmental_impact": "Environmental Impact",
+    "corporate_governance": "Corporate Governance",
+    "qse_esg_alignment": "QSE ESG Alignment",
+    "esms_self_assessment": "ESMS Self Assessment",
+    "all_canvases": "All Canvases",
+    "business_startup": "Business & Startup",
+    "strategy_analysis": "Strategy & Analysis",
+    "esg_sustainability": "ESG & Sustainability",
+    "search_placeholder": "Search tools, guides...",
+    "copyright": "© 2026 Ecoveritas Advisory"
+  },
+  "home": {
+    "hub_badge": "Qatar's ESG Intelligence Hub",
+    "hero": {
+      "title_line1": "One Hub.",
+      "title_line2": "Three Platforms.",
+      "title_line3": "Complete ESG Coverage.",
+      "subtitle": "Ecoveritas Advisory connects Qatar's most comprehensive ESG ecosystem — Ecoreporting for compliance reporting, EcoGap for gap analysis, and EcoStart-up for startup planning. Plus 8 free assessment tools you can use right now."
+    },
+    "platforms": {
+      "ecoreporting": {
+        "desc": "Full ESG reporting platform — IFRS S1 & S2, GRI, CSRD, QSE compliance, and verified carbon accounting for listed companies and large enterprises.",
+        "features": {
+          "0": "IFRS S1 & S2 Reports",
+          "1": "GRI & CSRD Compliance",
+          "2": "QSE ESG Disclosure",
+          "3": "Third-party Attestation"
+        },
+        "cta": "Visit Ecoreporting"
+      },
+      "ecogap": {
+        "desc": "AI-powered gap analysis for sustainability compliance — analyses reports under GRI and IFRS S1/S2 taxonomies, XBRL reporting, document comparison, QNV 2030 alignment, EIA scoring, ESMS assessments, and corporate governance indexing for Qatar organisations.",
+        "features": {
+          "0": "GRI & IFRS S1/S2 Analysis",
+          "1": "XBRL Reporting",
+          "2": "Document Comparison",
+          "3": "QNV 2030 & QSE ESG Assessment"
+        },
+        "cta": "Visit EcoGap"
+      },
+      "ecostart_up": {
+        "desc": "End-to-end startup planning platform — business plans, QDB financial applications, pitch decks, strategic canvases, and project management for Qatar startups.",
+        "features": {
+          "0": "Business Plan Builder",
+          "1": "Project Management",
+          "2": "Pitch Deck Builder",
+          "3": "25+ Strategy Canvases"
+        },
+        "cta": "Visit EcoStart-up"
+      }
+    },
+    "free_tools": {
+      "badge": "Free Assessment Tools",
+      "title": "8 Free ESG Assessments",
+      "subtitle": "Complete any tool for an instant score. No account required.",
+      "view_all": "View all tools",
+      "view_all_link": "View all 8 tools + Strategic Canvases →"
+    },
+    "services": {
+      "badge": "Our Services",
+      "title": "ESG Advisory for Qatar & the GCC",
+      "subtitle": "We are a specialist ESG consulting firm helping Qatar and GCC organisations navigate sustainability reporting, regulatory compliance, and strategic planning. Here is what we do:",
+      "cta": "Discuss Your ESG Needs",
+      "items": {
+        "strategy": {
+          "title": "ESG Strategy & Roadmap Development",
+          "desc": "We work with your leadership team to design a practical, credible ESG strategy aligned to your business model, Qatar regulatory environment, and stakeholder expectations."
+        },
+        "ifrs": {
+          "title": "IFRS S1 & S2 Sustainability Reporting",
+          "desc": "Full preparation and review of IFRS S1 General Sustainability Disclosures and IFRS S2 Climate Disclosures — including gap analysis, data collection, and report drafting."
+        },
+        "carbon": {
+          "title": "Carbon Footprint & Net Zero Planning",
+          "desc": "Scope 1, 2, and 3 emissions calculation, carbon reduction target setting, science-based targets alignment, and net zero transition planning for Qatar-based organisations."
+        },
+        "qse": {
+          "title": "QSE ESG Compliance Advisory",
+          "desc": "We help Qatar Stock Exchange-listed companies meet QSE ESG Disclosure Guidelines — including materiality assessments, data frameworks, and board governance structures."
+        },
+        "assurance": {
+          "title": "Sustainability Report Review & Assurance",
+          "desc": "Independent review of your sustainability reports against GRI, IFRS, and QSE standards. We prepare your data and disclosures for third-party assurance and external verification."
+        },
+        "platform": {
+          "title": "ESG Platform Implementation",
+          "desc": "End-to-end implementation support for Ecoreporting, EcoGap Analyzer, and EcoStart-up — including staff training, data migration, workflow setup, and ongoing technical support."
+        },
+        "qdb": {
+          "title": "QDB ESG Financing Support",
+          "desc": "We support SMEs and startups in meeting Qatar Development Bank ESG and sustainability requirements for loan applications, grant programmes, and accelerator eligibility."
+        },
+        "stakeholder": {
+          "title": "Stakeholder Engagement & Materiality Assessments",
+          "desc": "Structured stakeholder consultation processes, materiality matrix development, and double materiality assessments aligned to IFRS and GRI requirements."
+        },
+        "training": {
+          "title": "ESG Training & Capacity Building",
+          "desc": "Board-level ESG literacy workshops, staff sustainability training programmes, and customised capacity building for ESG teams in Qatar and GCC organisations."
+        }
+      }
+    },
+    "about": {
+      "badge": "About Ecoveritas Advisory",
+      "title": "The Entry Point to the Eco Ecosystem",
+      "desc": "Ecoveritas Advisory is not a standalone platform — it's a hub. We connect Qatar and GCC organisations to the right tool for their ESG journey: whether that's comprehensive reporting on Ecoreporting, compliance gap analysis on EcoGap, or business planning on EcoStart-up.",
+      "stats": {
+        "platforms": "Connected Platforms",
+        "tools": "Free Assessment Tools",
+        "focus": "Qatar-Focused"
+      }
+    },
+    "footer": {
+      "copyright": "© 2026 Ecoveritas Advisory · Eco Ecosystem · Built for Qatar & GCC",
+      "contact": "Contact",
+      "privacy": "Privacy",
+      "terms": "Terms"
+    },
+    "tool_names": {
+      "esg_readiness": "ESG Readiness Score",
+      "ifrs_readiness": "IFRS S1 & S2 Readiness",
+      "carbon_footprint": "Carbon Footprint Calculator",
+      "qnv2030": "QNV 2030 Alignment Score",
+      "eia": "Environmental Impact Assessment Score",
+      "corporate_governance": "Corporate Governance Index",
+      "qse_esg": "QSE ESG Alignment & Readiness",
+      "esms": "ESMS Self Assessment"
+    }
+  },
+  "tools_page": {
+    "title": "ESG Assessment Tools",
+    "subtitle": "Free assessments across 8 frameworks. Complete any tool to receive your score and domain breakdown. Full reporting and compliance tools are available on Ecoreporting and EcoGap.",
+    "ecoreporting_tools": "Ecoreporting Tools",
+    "ecoreporting_subtitle": "ESG scoring, IFRS readiness, and carbon measurement — results redirect to Ecoreporting for full reporting.",
+    "ecogap_tools": "EcoGap Analyzer Tools",
+    "ecogap_subtitle": "Qatar-specific assessments for QNV 2030, QSE compliance, EIA, corporate governance, and ESMS — results redirect to EcoGap.",
+    "canvases_title": "Strategic Planning Canvases",
+    "canvases_subtitle": "25+ visual planning canvases — available on EcoStart-up platform.",
+    "canvases_desc": "Business Model Canvas, Lean Canvas, TOWS Matrix, SWOT, PESTEL, Value Proposition Canvas, and 19 more — including ESG-specific canvases built for Qatar.",
+    "browse_canvases": "Browse All Canvases",
+    "available_canvases": "Available Canvases Include",
+    "visit": "Visit",
+    "start_free": "Start free",
+    "loading": "Loading…",
+    "new_badge": "NEW",
+    "assessment_badge": "Assessment",
+    "calculator_badge": "Calculator"
+  },
+  "common": {
+    "free": "Free",
+    "no_signup": "Free · No sign-up required · Instant results",
+    "instant_score": "Instant score",
+    "start_free_assessment": "Start Free Assessment",
+    "ecoveritas_advisory": "ECOVERITAS ADVISORY",
+    "back": "Back",
+    "reset": "Reset",
+    "close": "Close",
+    "loading": "Loading…",
+    "what_it_covers": "What it covers",
+    "maturity_scale": "Maturity Scale",
+    "why_it_matters": "Why it matters",
+    "who_its_for": "Who it's for",
+    "what_you_get": "What you get",
+    "methodology": "Methodology & standards",
+    "progress": "Progress",
+    "complete": "complete",
+    "out_of_100": "out of 100",
+    "see_my_result": "See My Result →",
+    "see_full_results": "See Full Results",
+    "get_my_results": "Get My Results",
+    "skip": "Skip",
+    "your_score": "Your Score",
+    "weight_label": "Weight:",
+    "of_total_score": "of total score",
+    "answered": "answered",
+    "after_completing": "After completing the assessment you receive:",
+    "your_name": "Your name",
+    "work_email": "Work email",
+    "send_me_the_report": "Send Me the Report",
+    "youre_all_set": "You're all set!",
+    "your_details_optional": "Enter your details to receive a full report (optional).",
+    "maturity": "Maturity",
+    "maturity_level": "Maturity level"
+  },
+  "esg_tool": {
+    "title": "ESG READINESS",
+    "title_accent": "SCORE",
+    "landing": {
+      "hero_title": "Measure your organisation's",
+      "hero_title_accent": "ESG Readiness Score",
+      "hero_subtitle": "The ESG Readiness Score (ESGRS) evaluates how prepared your organisation is to integrate Environmental, Social, and Governance principles; across governance, strategy, operations, data, and reporting. It answers the question investors and regulators are asking: not just what your ESG performance is, but whether you have the systems to sustain it.",
+      "badges": {
+        "time": "~8 min",
+        "questions": "21 questions",
+        "free": "Free",
+        "instant": "Instant score"
+      },
+      "covers_subtitle": "Five readiness domains evaluated using a standardised 0–5 maturity scale, combined into a weighted score from 0 to 100.",
+      "maturity_title": "ESG Readiness Maturity Scale",
+      "maturity_subtitle": "The scoring model communicates organisational reality and strategic direction; not just a number.",
+      "maturity_note": "Organisations seeking sustainable finance, ESG-linked financing, international partnerships, or advanced ESG reporting should generally target scores above 75.",
+      "why_matters_title": "Why ESG Readiness matters",
+      "why_matters_p1": "ESG has evolved from a compliance exercise into a strategic business imperative. Investors, regulators, customers, lenders, insurers, employees, and supply chain partners increasingly expect organisations to demonstrate ESG capability, transparency, resilience, and accountability.",
+      "why_matters_p2": "Unlike traditional ESG performance assessments that focus on outcomes, the ESG Readiness Score evaluates your organisation's ability to consistently achieve ESG outcomes in the future.",
+      "benefits_title": "Strong ESG readiness enables organisations to:",
+      "who_subtitle": "Any organisation that needs to understand, benchmark, or improve its ESG capability; from startups to large enterprises.",
+      "cta_badge": "FREE · 21 QUESTIONS · INSTANT SCORE",
+      "cta_title": "Know your ESG Readiness Score",
+      "cta_subtitle": "Answer 21 questions across five domains and get your weighted ESG Readiness Score with maturity level, domain breakdown, and recommended next steps; entirely free.",
+      "pillars": {
+        "environmental": {
+          "label": "Environmental Readiness",
+          "desc": "Capability to manage environmental risks, climate impacts, resource efficiency, emissions, biodiversity, and circularity.",
+          "bullets": {
+            "0": "GHG emissions measurement and reduction targets",
+            "1": "Energy efficiency and renewable energy transition",
+            "2": "Water and waste management programmes",
+            "3": "Biodiversity and circular economy practices"
+          }
+        },
+        "social": {
+          "label": "Social Readiness",
+          "desc": "Workforce management, human capital development, health & safety, diversity, community engagement, and human rights.",
+          "bullets": {
+            "0": "Human rights policy and supply chain due diligence",
+            "1": "Workforce diversity metrics and inclusion programmes",
+            "2": "Employee wellbeing and health & safety systems",
+            "3": "Stakeholder engagement and community impact"
+          }
+        },
+        "governance": {
+          "label": "Governance Readiness",
+          "desc": "Governance structures, board oversight, ethics, risk management, compliance, transparency, and strategic leadership.",
+          "bullets": {
+            "0": "Board-level ESG committee and oversight",
+            "1": "Anti-corruption and ethics policy frameworks",
+            "2": "ESG risk disclosure and assurance readiness",
+            "3": "Alignment with GRI, IFRS S1/S2, or TCFD"
+          }
+        },
+        "strategic": {
+          "label": "Strategic Integration",
+          "desc": "ESG integration into corporate strategy, investment decisions, innovation, operational planning, and long-term value creation.",
+          "bullets": {
+            "0": "ESG embedded in corporate strategy and KPIs",
+            "1": "ESG-linked financing and investor readiness",
+            "2": "Innovation and competitive resilience through ESG",
+            "3": "Long-term sustainable value creation framework"
+          }
+        },
+        "reporting": {
+          "label": "Reporting & Disclosure",
+          "desc": "ESG data management, KPI systems, reporting capability, disclosure frameworks, assurance readiness, and reporting quality.",
+          "bullets": {
+            "0": "ESG data collection and management systems",
+            "1": "Sustainability reporting aligned to GRI, IFRS S1/S2",
+            "2": "ESG KPIs with consistent measurement methodology",
+            "3": "Third-party assurance and verification readiness"
+          }
+        }
+      },
+      "maturity_levels": {
+        "0": { "range": "0–19%", "level": "Critical Exposure", "meaning": "Very high operational, regulatory, financial, and reputational vulnerability" },
+        "1": { "range": "20–34%", "level": "Reactive Compliance", "meaning": "Organization responds to pressure rather than managing ESG strategically" },
+        "2": { "range": "35–49%", "level": "Emerging Readiness", "meaning": "Moderate risk exposure and limited long-term resilience" },
+        "3": { "range": "50–64%", "level": "Operational ESG Integration", "meaning": "Organization demonstrates structured ESG capability" },
+        "4": { "range": "65–79%", "level": "Strategic ESG Maturity", "meaning": "Strong investor, stakeholder, and regulatory readiness" },
+        "5": { "range": "80–89%", "level": "Advanced ESG Leadership", "meaning": "Highly resilient, future-ready, and competitively positioned" },
+        "6": { "range": "90–100%", "level": "Transformational Excellence", "meaning": "Industry-leading ESG intelligence and long-term value creation" }
+      },
+      "benefits": {
+        "0": "Access capital and sustainable finance",
+        "1": "Strengthen investor confidence",
+        "2": "Improve regulatory compliance",
+        "3": "Reduce operational and reputational risks",
+        "4": "Enhance stakeholder trust",
+        "5": "Drive innovation and competitiveness",
+        "6": "Improve resilience and adaptability",
+        "7": "Create long-term enterprise value"
+      },
+      "audience": {
+        "corporations": { "label": "Corporations & SMEs", "desc": "Benchmark ESG maturity and identify gaps before investor or regulatory scrutiny." },
+        "financial": { "label": "Financial Institutions", "desc": "Assess ESG readiness for sustainable finance eligibility and ESG-linked lending." },
+        "government": { "label": "Government & SOEs", "desc": "Align with ESG expectations from regulators, development banks, and partners." },
+        "esg_teams": { "label": "ESG & Sustainability Teams", "desc": "Prioritize investments, strengthen governance, and improve reporting readiness." },
+        "investors": { "label": "Investors & Lenders", "desc": "Screen portfolio companies and borrowers against structured ESG readiness criteria." },
+        "consultants": { "label": "ESG Consultants", "desc": "Provide clients with an evidence-based starting point for ESG transformation." }
+      }
+    },
+    "tool": {
+      "title": "ESG Readiness Score",
+      "subtitle": "Assess your organisation's ESG maturity across Environmental, Social, and Governance dimensions. Results update in real-time as you answer.",
+      "select_industry": "Select Your Industry",
+      "progress": "Progress",
+      "answered_of": "answered",
+      "complete": "complete",
+      "of_total": "of total score",
+      "industries": {
+        "technology": "Technology",
+        "manufacturing": "Manufacturing",
+        "banking": "Banking",
+        "energy": "Energy",
+        "healthcare": "Healthcare",
+        "retail": "Retail",
+        "real_estate": "Real estate",
+        "other": "Other"
+      },
+      "avg": "Avg",
+      "scale": {
+        "no": "No",
+        "planning": "Planning",
+        "partial": "Partial",
+        "mostly": "Mostly",
+        "yes": "Yes"
+      },
+      "sections": {
+        "environmental": {
+          "label": "Environmental",
+          "questions": {
+            "0": "Do you measure and report GHG emissions (Scope 1 & 2)?",
+            "1": "Do you track Scope 3 (value chain) emissions?",
+            "2": "Have you set science-based emission reduction targets?",
+            "3": "Do you have an energy efficiency programme in place?",
+            "4": "Do you measure and manage water consumption?",
+            "5": "Do you have a formal waste reduction programme?",
+            "6": "Do you assess and manage biodiversity impacts?"
+          }
+        },
+        "social": {
+          "label": "Social",
+          "questions": {
+            "0": "Do you have a formal human rights policy?",
+            "1": "Do you track and report workforce diversity metrics?",
+            "2": "Do you conduct regular employee wellbeing assessments?",
+            "3": "Is executive compensation linked to ESG performance?",
+            "4": "Do you publish annual sustainability reports?",
+            "5": "Do you have whistleblower protection mechanisms?",
+            "6": "Is there a stakeholder engagement and feedback process?"
+          }
+        },
+        "governance": {
+          "label": "Governance",
+          "questions": {
+            "0": "Does your board have an ESG or sustainability committee?",
+            "1": "Do you conduct regular ESG materiality assessments?",
+            "2": "Do you have a formal anti-corruption and ethics policy?",
+            "3": "Is your ESG data independently verified or assured?",
+            "4": "Do you disclose ESG risks in your annual reporting?",
+            "5": "Do you align reporting with GRI, IFRS S1/S2, or TCFD?",
+            "6": "Do you have a formal climate risk assessment process?"
+          }
+        }
+      }
+    }
+  },
+  "ifrs_tool": {
+    "title": "IFRS S1 & S2",
+    "title_accent": "READINESS",
+    "landing": {
+      "hero_title": "Assess your IFRS S1 & S2 disclosure",
+      "hero_title_accent": "readiness in 10 minutes",
+      "hero_subtitle": "IFRS Sustainability Disclosure Standards are being adopted across Qatar and the GCC. Whether you are a listed company preparing for mandatory compliance or simply want to benchmark your current state, this free assessment gives you a clear, scored baseline across all five IFRS domains; in a single session.",
+      "badges": {
+        "time": "~15 min",
+        "questions": "53 questions",
+        "free": "Free",
+        "standard": "IFRS S1 & S2"
+      },
+      "covers_subtitle": "Five weighted domains aligned to the full IFRS S1 & S2 framework; Governance (20%), Strategy (30%), Risk Management (15%), Climate Metrics & Targets (25%), and Quality Assessment (10%).",
+      "maturity_title": "IFRS Readiness Maturity Scale",
+      "maturity_subtitle": "Five maturity levels measuring disclosure quality against IFRS S1 and S2 requirements.",
+      "why_matters_title": "Why it matters",
+      "why_matters_body": "IFRS S2 is effective for annual periods beginning 1 January 2024, with Qatar-listed companies and GCC regulators progressively making adoption mandatory. Early readiness assessment prevents a last-minute compliance scramble; identifying gaps now saves significant reporting costs, investor pressure, and reputational risk later.",
+      "stats": {
+        "effective_date_value": "1 Jan 2024",
+        "effective_date_label": "IFRS S2 effective date for annual periods starting on or after this date",
+        "domains_value": "5 Domains",
+        "domains_label": "Governance, Strategy, Risk, Climate Metrics & Targets, and Quality Assessment; with weighted scoring",
+        "mandatory_value": "Mandatory",
+        "mandatory_label": "For listed companies in Qatar and GCC jurisdictions adopting IFRS Sustainability Standards"
+      },
+      "dimensions": {
+        "s1": {
+          "label": "IFRS S1 — General Sustainability",
+          "bullets": {
+            "0": "Board-level sustainability governance structures",
+            "1": "Identification of material sustainability risks & opportunities",
+            "2": "Integration of sustainability risk into enterprise risk management",
+            "3": "Disclosure of sustainability metrics, targets, and baselines"
+          }
+        },
+        "s2": {
+          "label": "IFRS S2 — Climate Disclosures",
+          "bullets": {
+            "0": "Physical and transition climate risk scenario analysis",
+            "1": "Scope 1, 2, and material Scope 3 GHG emissions disclosure",
+            "2": "Net-zero / science-based emissions reduction targets",
+            "3": "Climate transition plan with milestones and financial quantification"
+          }
+        },
+        "rq": {
+          "label": "Reporting Quality",
+          "bullets": {
+            "0": "Alignment with GRI, SASB, TCFD recognised frameworks",
+            "1": "Timely publication and third-party assurance",
+            "2": "Restated historical data for meaningful trend analysis",
+            "3": "Documented data collection and quality assurance processes"
+          }
+        }
+      },
+      "maturity_levels": {
+        "0": { "range": "0–20%", "level": "Critical Readiness Deficiency", "desc": "Significant weaknesses across governance, strategy, climate, and disclosure systems" },
+        "1": { "range": "21–40%", "level": "Early Stage Readiness", "desc": "Initial sustainability disclosure structures exist but major implementation gaps remain" },
+        "2": { "range": "41–60%", "level": "Developing Sustainability Readiness", "desc": "Moderate alignment with IFRS S1 and S2 requirements with important improvement areas" },
+        "3": { "range": "61–80%", "level": "Strong Sustainability Disclosure Readiness", "desc": "Sustainability governance and disclosure systems are substantially aligned with IFRS expectations" },
+        "4": { "range": "81–100%", "level": "Advanced IFRS Sustainability Maturity", "desc": "Highly mature sustainability governance, climate resilience, disclosure integration, and assurance readiness" }
+      },
+      "outputs": {
+        "0": "Readiness score 0–100 across all five IFRS domains",
+        "1": "Domain-by-domain scores with weighted breakdown",
+        "2": "Governance and strategy gap identification against IFRS S1/S2",
+        "3": "GHG disclosure and climate target readiness assessment",
+        "4": "Prioritised improvement roadmap with recommended next steps"
+      },
+      "audience": {
+        "cfos": { "label": "CFOs & Finance Directors", "desc": "Understand financial reporting obligations under IFRS S2." },
+        "sustainability": { "label": "Sustainability Managers", "desc": "Identify gaps in existing ESG data collection and reporting." },
+        "ir": { "label": "IR & Compliance Teams", "desc": "Prepare investor disclosures ahead of mandatory adoption." },
+        "companies": { "label": "Companies Preparing for IFRS S2", "desc": "Get a baseline score and a clear roadmap before it is required." }
+      }
+    },
+    "tool": {
+      "title": "IFRS S1 & S2 Readiness Score",
+      "subtitle": "Assess your IFRS Sustainability Disclosure readiness across all five domains. Results update in real time.",
+      "tool_description": "Assess your organisation's readiness to meet IFRS Sustainability Disclosure Standards across governance, strategy, risk, climate metrics, and reporting quality. Domain weights: Governance 20%, Strategy 30%, Risk 15%, Climate Metrics 25%, Quality 10%.",
+      "see_results_btn": "See My Result →",
+      "your_ifrs_score": "Your IFRS Score",
+      "domain_breakdown": "Domain Breakdown",
+      "ifrs_readiness_title": "Your IFRS S1 & S2 Readiness",
+      "lead_title": "Get your full IFRS readiness report",
+      "lead_desc": "Enter your details to receive a detailed domain breakdown and prioritised IFRS S1/S2 improvement roadmap.",
+      "all_set_desc": "Use the domain breakdown above to identify where to focus your IFRS S1/S2 readiness efforts.",
+      "who_subtitle": "Any organisation in a jurisdiction moving toward IFRS Sustainability Standards adoption.",
+      "what_you_get_desc": "After completing the assessment you receive:",
+      "cta_badge": "FREE · 53 QUESTIONS · INSTANT RESULTS",
+      "cta_title": "Ready to know your IFRS readiness score?",
+      "cta_subtitle": "Answer 53 questions across five IFRS domains and get a weighted readiness score, domain breakdown, and prioritised improvement roadmap; entirely free.",
+      "scale": {
+        "0": "Not Available",
+        "1": "Initial Stage",
+        "2": "Developing Stage",
+        "3": "Moderate Maturity",
+        "4": "Strong Maturity",
+        "5": "Leading Practice"
+      },
+      "sections": {
+        "governance": {
+          "label": "Governance",
+          "questions": {
+            "0": "Has the organisation identified the governing body responsible for overseeing sustainability-related risks and opportunities?",
+            "1": "Are sustainability governance responsibilities formally documented within charters, mandates, or governance policies?",
+            "2": "Does the organisation disclose the sustainability-related competencies or climate expertise of oversight members?",
+            "3": "Are reporting frequency, channels, and escalation procedures for sustainability matters clearly established?",
+            "4": "Does the governing body actively oversee sustainability strategy, investment decisions, and target-setting?",
+            "5": "Are sustainability or climate performance indicators integrated into executive remuneration or incentives?",
+            "6": "Does the governing body oversee organisational climate resilience and transition preparedness?",
+            "7": "Has the organisation identified management personnel responsible for sustainability risk management?",
+            "8": "Are sustainability responsibilities delegated across management structures and operational functions?",
+            "9": "Are sustainability governance processes integrated into internal controls, compliance, and audit functions?",
+            "10": "Does management demonstrate sufficient sustainability expertise and implementation readiness?",
+            "11": "Is there effective coordination between sustainability, finance, strategy, risk, and compliance functions?"
+          }
+        },
+        "strategy": {
+          "label": "Strategy",
+          "questions": {
+            "0": "Does the organisation disclose sustainability-related risks and opportunities influencing its organisational prospects?",
+            "1": "Are sustainability risks and opportunities classified across short, medium, and long-term time horizons?",
+            "2": "Are climate-related risks differentiated between physical risks, transition risks, and opportunities?",
+            "3": "Does the organisation assess emerging, interconnected, or systemic sustainability-related risks?",
+            "4": "Does the organisation explain how sustainability risks affect its business model, operations, and value chain?",
+            "5": "Does the organisation assess supply chain resilience and dependency exposure to sustainability disruptions?",
+            "6": "Does the organisation disclose climate transition plans, decarbonisation pathways, or adaptation initiatives?",
+            "7": "Does the organisation explain how financial and human resources are allocated to sustainability responses?",
+            "8": "Does the organisation disclose progress against previously reported sustainability objectives and targets?",
+            "9": "Does the organisation explain trade-offs considered between sustainability priorities and financial performance?",
+            "10": "Does the organisation explain how sustainability risks currently affect financial position and cash flows?",
+            "11": "Has the organisation assessed its ability to adapt to sustainability-related uncertainties and changing conditions?"
+          }
+        },
+        "risk": {
+          "label": "Risk Management",
+          "questions": {
+            "0": "Does the organisation describe the methodologies and parameters used to identify sustainability-related risks?",
+            "1": "Does the organisation apply scenario analysis within sustainability risk identification and assessment processes?",
+            "2": "Are sustainability-related risks systematically assessed, prioritised, monitored, and reviewed?",
+            "3": "Does the organisation disclose significant changes made to sustainability risk management frameworks?",
+            "4": "Are sustainability-related risks integrated into enterprise risk management systems and governance processes?",
+            "5": "Does the organisation identify, evaluate, prioritise, and monitor sustainability-related opportunities?",
+            "6": "Are sustainability-related opportunities integrated into strategic planning and investment decisions?",
+            "7": "Are sustainability risk governance processes aligned with enterprise risk, audit, and compliance systems?",
+            "8": "Does the organisation apply quantitative sustainability metrics or thresholds within its risk management processes?"
+          }
+        },
+        "metrics": {
+          "label": "Climate Metrics & Targets",
+          "questions": {
+            "0": "Does the organisation disclose Scope 1, Scope 2, and Scope 3 GHG emissions using recognised calculation methodologies?",
+            "1": "Does the organisation disclose the methodologies, boundaries, and limitations used in GHG emissions calculations?",
+            "2": "Does the organisation disclose assets or operations exposed to transition and physical climate-related risks?",
+            "3": "Does the organisation disclose capital expenditure directed toward sustainability or climate-related initiatives?",
+            "4": "Does the organisation disclose internal carbon pricing mechanisms, assumptions, and governance arrangements?",
+            "5": "Does the organisation disclose remuneration arrangements linked to sustainability or climate performance?",
+            "6": "Does the organisation disclose performance against applicable industry-specific sustainability metrics?",
+            "7": "Does the organisation disclose entity-specific sustainability metrics relevant to its risks and opportunities?",
+            "8": "Does the organisation demonstrate governance, assurance, or verification controls supporting sustainability data quality?",
+            "9": "Does the organisation disclose climate-related targets, objectives, and metrics used to track progress?",
+            "10": "Does the organisation explain boundaries and alignment of climate targets with international climate objectives?",
+            "11": "Does the organisation disclose target periods, baseline years, and interim milestones for climate targets?"
+          }
+        },
+        "quality": {
+          "label": "Quality Assessment",
+          "questions": {
+            "0": "Are sustainability disclosures relevant, material, reliable, and capable of supporting informed stakeholder decisions?",
+            "1": "Are sustainability disclosures comparable, verifiable, timely, balanced, and understandable?",
+            "2": "Are sustainability disclosures aligned with the same reporting entity, period, and financial reporting boundaries?",
+            "3": "Are sustainability disclosures integrated into general purpose financial reporting processes?",
+            "4": "Do sustainability disclosures demonstrate clear connectivity across governance, strategy, risk, and financial reporting?",
+            "5": "Do disclosures explain how sustainability matters influence financial performance and enterprise value?",
+            "6": "Does the organisation disclose all material sustainability information with applicable methodologies and compliance statements?",
+            "7": "Do sustainability disclosures demonstrate evidence traceability and preparedness for external assurance?"
+          }
+        }
+      }
+    }
+  },
+  "carbon_tool": {
+    "title": "CARBON FOOTPRINT",
+    "title_accent": "CALCULATOR",
+    "landing": {
+      "badge_text": "DEFRA 2025 · GHG Protocol · ISO 14064",
+      "hero_title": "Understand your business",
+      "hero_title_accent": "carbon footprint in minutes",
+      "hero_subtitle": "Every business creates environmental impacts through energy use, transportation, supply chains, and waste. Understanding your emissions is no longer optional; it's a business necessity. The EcoCarbon Free Business Carbon Footprint Calculator estimates your Scope 1, 2, and 3 greenhouse gas emissions using internationally recognised carbon accounting principles.",
+      "badges": {
+        "scopes": "Scope 1 · 2 · 3",
+        "protocol": "GHG Protocol",
+        "qatar": "Qatar-adapted factors",
+        "free": "Free"
+      },
+      "cta": "Calculate My Carbon Footprint",
+      "covers_title": "What it measures",
+      "covers_subtitle": "Full Scope 1, 2, and 3 coverage; all 15 GHG Protocol Scope 3 categories; using DEFRA 2025 conversion factors.",
+      "scopes": {
+        "scope1": {
+          "scope": "Scope 1",
+          "tag": "Direct Emissions",
+          "desc": "Emissions generated directly from sources owned or controlled by your organisation.",
+          "items": {
+            "0": "Natural Gas & Heating Oil",
+            "1": "Diesel & LPG Consumption",
+            "2": "Fleet Petrol & Diesel",
+            "3": "Refrigerant Leakage (R410A, R32, etc.)"
+          }
+        },
+        "scope2": {
+          "scope": "Scope 2",
+          "tag": "Purchased Energy",
+          "desc": "Indirect emissions resulting from purchased electricity consumed by your organisation.",
+          "items": {
+            "0": "Purchased Electricity (location & market-based)",
+            "1": "District Heat / Steam",
+            "2": "District Cooling",
+            "3": "Qatar-specific grid emission factors"
+          }
+        },
+        "scope3": {
+          "scope": "Scope 3",
+          "tag": "Value Chain (Cat 1–15)",
+          "desc": "Indirect emissions generated throughout your business activities across all 15 GHG Protocol categories.",
+          "items": {
+            "0": "Purchased goods & services (Cat 1)",
+            "1": "Business travel & employee commuting (Cat 6, 7)",
+            "2": "Waste, water, and upstream freight (Cat 4, 5)",
+            "3": "Investments, franchises & downstream (Cat 9–15)"
+          }
+        }
+      },
+      "methodology_title": "Methodology & standards",
+      "methodology_body": "Emissions are calculated using the formula: Activity Data × Emission Factor = Carbon Emissions (kg CO₂e). All results are expressed in kilograms of carbon dioxide equivalent, allowing different greenhouse gases to be converted into a common metric.",
+      "disclaimer": "This calculator provides an indicative estimate for awareness, benchmarking, and initial sustainability assessment purposes. Results should not be considered a verified greenhouse gas inventory, assurance engagement, or regulatory disclosure.",
+      "standards": {
+        "0": { "label": "GHG Protocol Corporate Standard", "desc": "The globally recognised framework for corporate greenhouse gas accounting" },
+        "1": { "label": "ISO 14064 Principles", "desc": "International standard for GHG quantification, monitoring, and reporting" },
+        "2": { "label": "DEFRA 2025 Conversion Factors", "desc": "Latest UK government emission factors for all activity categories" },
+        "3": { "label": "IFRS S2 & TCFD Aligned", "desc": "Supports climate-related financial disclosures and investor reporting" }
+      },
+      "outputs_title": "What you get",
+      "outputs_subtitle": "After completing the calculator you receive:",
+      "who_subtitle": "Any business wanting to understand and baseline its carbon impact; from startups to multinationals.",
+      "cta_badge": "FREE · SCOPE 1, 2 & 3 · DEFRA 2025 FACTORS",
+      "cta_subtitle": "Start with the Free Carbon Footprint Calculator to establish your baseline; then take the next step to build your decarbonisation roadmap and sustainability report.",
+      "outputs": {
+        "0": "Total carbon footprint in tCO₂e per year",
+        "1": "Scope 1, Scope 2, and Scope 3 breakdown",
+        "2": "Emission hotspot identification by category",
+        "3": "Sector benchmark comparison (LSEG/CNMV WACI data)",
+        "4": "Reduction scenario modelling (SBTi, net-zero pathways)",
+        "5": "Carbon pricing exposure at market rates",
+        "6": "Emissions intensity per employee, revenue, or floor area",
+        "7": "CSV and PDF export (name + email required)"
+      },
+      "audience": {
+        "smes": { "label": "SMEs & Corporations", "desc": "Establish a carbon baseline, identify hotspots, and prepare for reporting requirements." },
+        "professional": { "label": "Professional Services", "desc": "Quickly estimate your firm's footprint ahead of client ESG due diligence or tenders." },
+        "qatar": { "label": "Qatar & GCC Businesses", "desc": "Calculate emissions using Qatar-adapted electricity grid factors and GCC benchmarks." },
+        "sustainability": { "label": "Sustainability Teams", "desc": "Build an emissions baseline to support net-zero target-setting and SBTi pathways." },
+        "finance": { "label": "Finance & Procurement", "desc": "Understand Scope 3 exposure from supply chain spend and downstream activities." },
+        "investors": { "label": "Investors & Lenders", "desc": "Assess portfolio carbon intensity and climate risk using standardised GHG data." }
+      }
+    },
+    "tool": {
+      "title": "CARBON FOOTPRINT",
+      "title_accent": "CALCULATOR",
+      "hero_title": "Calculate your Scope 1, 2 & 3 footprint in minutes.",
+      "hero_subtitle": "Pick your sector, fill in what you know, estimate what you don't, and get a directional Scope 1, 2 & 3 figure aligned to the GHG Protocol Corporate Standard.",
+      "autosave": "Inputs auto-save in your browser",
+      "enter_own_data": "Enter my own data",
+      "export_csv": "Export CSV",
+      "save_pdf": "Save as PDF",
+      "generating": "Generating…",
+      "org_title": "Your organisation",
+      "org_subtitle": "Tell us a little about you — this calibrates defaults and benchmarks.",
+      "sector": "SECTOR",
+      "reporting_period": "REPORTING PERIOD",
+      "headcount": "HEADCOUNT (FTE)",
+      "revenue": "ANNUAL REVENUE ($M)",
+      "advanced_toggle": "Advanced denominators & carbon price",
+      "aum": "ASSETS UNDER MGMT ($M)",
+      "floor_area": "FLOOR AREA (M²)",
+      "carbon_price": "INTERNAL CARBON PRICE ($/tCO₂e)",
+      "run_as": "RUN AS",
+      "current_state": "Showing current state.",
+      "results_title": "Your Carbon Footprint",
+      "total_footprint": "Total Footprint",
+      "scope1_label": "Scope 1 — Direct",
+      "scope2_label": "Scope 2 — Purchased Energy",
+      "scope3_label": "Scope 3 — Value Chain",
+      "unlock_title": "Unlock your export",
+      "unlock_desc": "Enter your name and email to download your carbon footprint as CSV or PDF.",
+      "unlock_btn": "Unlock Export",
+      "explore_note": "Explore freely. Edit any figure below — export to CSV or PDF just asks for your name and email first."
+    }
+  },
+  "eia_tool": {
+    "title": "ENVIRONMENTAL IMPACT",
+    "title_accent": "ASSESSMENT SCORE",
+    "landing": {
+      "badge_text": "Free · No sign-up required · Instant results",
+      "hero_title": "Assess the quality of your ESIA report",
+      "hero_subtitle": "The Environmental Impact Assessment Score tool evaluates the quality of Environmental and Social Impact Assessment reports against international best practice standards including IFC Performance Standards, Equator Principles, and World Bank OP 4.01. It provides a structured, evidence-based quality score across eight assessment domains; helping project developers, lenders, consultants, and regulators understand where an EIA report meets international expectations and where it falls short.",
+      "badges": {
+        "time": "~25 min",
+        "questions": "81 questions",
+        "free": "Free",
+        "instant": "Instant score"
+      },
+      "covers_title": "What it covers",
+      "covers_subtitle": "Eight assessment domains weighted by their contribution to overall EIA quality.",
+      "maturity_title": "EIA Quality Maturity Scale",
+      "maturity_subtitle": "Six quality bands aligned to international EIA review standards.",
+      "scale": {
+        "0": "Not addressed",
+        "1": "Inadequate",
+        "2": "Partially addressed",
+        "3": "Moderate",
+        "4": "Good",
+        "5": "Excellent"
+      },
+      "maturity_levels": {
+        "0": { "range": "85-100", "level": "Exceptional Quality", "desc": "Report meets or exceeds international best practice across all domains" },
+        "1": { "range": "70-84", "level": "High Quality", "desc": "Report demonstrates strong quality with minor gaps in specific domains" },
+        "2": { "range": "55-69", "level": "Adequate Quality", "desc": "Report meets core requirements with moderate gaps requiring attention" },
+        "3": { "range": "40-54", "level": "Partial Quality", "desc": "Report addresses key areas but has significant gaps affecting adequacy" },
+        "4": { "range": "25-39", "level": "Poor Quality", "desc": "Report has major deficiencies across multiple domains" },
+        "5": { "range": "0-24", "level": "Inadequate", "desc": "Report does not meet minimum quality standards for decision-making" }
+      },
+      "audience": {
+        "developers": { "label": "Project Developers", "desc": "Assess your ESIA report quality before submission to lenders, regulators, or financing institutions." },
+        "consultants": { "label": "Environmental Consultants", "desc": "Benchmark ESIA reports against international standards and identify improvements before client delivery." },
+        "dfis": { "label": "DFIs & Commercial Lenders", "desc": "Systematically evaluate ESIA quality as part of environmental and social due diligence for project finance." },
+        "ngos": { "label": "NGOs & Civil Society", "desc": "Independently assess the quality of ESIA reports for projects affecting communities and ecosystems." },
+        "procurement": { "label": "Procurement Teams", "desc": "Evaluate ESIA quality submissions from consultants against a consistent, objective scoring framework." },
+        "regulators": { "label": "Regulators & Government", "desc": "Review and score ESIA report quality against international best practice during approval processes." }
+      },
+      "domains": {
+        "exec_summary": {
+          "label": "Executive Summary",
+          "pct": "4.80%",
+          "desc": "Evaluates whether the executive summary clearly presents principal findings, conclusions, confidence levels, and accessibility for non-technical stakeholders.",
+          "bullets": {
+            "0": "Clear presentation of principal findings",
+            "1": "Accessibility for non-technical audiences",
+            "2": "Confidence and reliability of conclusions",
+            "3": "Overview of significant issues"
+          }
+        },
+        "legal_framework": {
+          "label": "Legal & Administrative Framework",
+          "pct": "9.45%",
+          "desc": "Assesses coverage of applicable regulatory frameworks, standards, categorisation, international agreements, and site clearance documentation.",
+          "bullets": {
+            "0": "Regulatory and institutional framework coverage",
+            "1": "Environmental standards and compliance obligations",
+            "2": "Project categorisation under EIA legislation",
+            "3": "International agreements and permits"
+          }
+        },
+        "project_description": {
+          "label": "Project Description",
+          "pct": "20.45%",
+          "desc": "The largest domain; evaluates the comprehensiveness of project description including design, construction methods, waste management, transportation, and resource use.",
+          "bullets": {
+            "0": "Project purpose, design, and dimensions",
+            "1": "Construction and operational methodologies",
+            "2": "Waste generation and disposal arrangements",
+            "3": "Transport, resources, and infrastructure"
+          }
+        },
+        "baseline": {
+          "label": "Environmental & Social Baseline",
+          "pct": "13.50%",
+          "desc": "Reviews the quality of baseline data collection, methodology, uncertainty acknowledgment, and use of relevant studies and institutional data.",
+          "bullets": {
+            "0": "Baseline conditions and study area definition",
+            "1": "Methodology and scientific soundness",
+            "2": "Use of existing data and institutional sources",
+            "3": "Future baseline conditions assessment"
+          }
+        },
+        "impact_assessment": {
+          "label": "Environmental & Social Impact",
+          "pct": "27.30%",
+          "desc": "The highest-weighted domain; assesses impact identification, characterisation, significance determination, and use of recognised assessment methodologies.",
+          "bullets": {
+            "0": "Direct, indirect, and cumulative impacts",
+            "1": "Impact characterisation and significance",
+            "2": "Quantified predictions with uncertainty",
+            "3": "Accident, emergency, and risk assessment"
+          }
+        },
+        "alternatives": {
+          "label": "Analysis of Alternatives",
+          "pct": "10.70%",
+          "desc": "Evaluates the systematic comparison of alternatives, mitigation measure selection, residual impacts, and environmental trade-offs.",
+          "bullets": {
+            "0": "Systematic comparison of project alternatives",
+            "1": "Rationale for preferred option selection",
+            "2": "Mitigation measure effectiveness",
+            "3": "Residual impacts and trade-offs"
+          }
+        },
+        "esmp": {
+          "label": "Environmental & Social Management Plan",
+          "pct": "9.40%",
+          "desc": "Assesses the comprehensiveness of the ESMP including monitoring arrangements, institutional responsibilities, budgeting, and proportionality to impact significance.",
+          "bullets": {
+            "0": "Comprehensive ESMP with associated plans",
+            "1": "Monitoring and reporting arrangements",
+            "2": "Institutional responsibilities and budgeting",
+            "3": "Proportionality to impact significance"
+          }
+        },
+        "consultation": {
+          "label": "Stakeholder Consultation",
+          "pct": "4.40%",
+          "desc": "Reviews the quality of stakeholder engagement, statutory consultation, documentation of feedback, and responsiveness to community concerns.",
+          "bullets": {
+            "0": "Meaningful engagement with affected communities",
+            "1": "Statutory consultation and documentation",
+            "2": "Summary of comments and feedback received",
+            "3": "Responses to stakeholder concerns"
+          }
+        }
+      }
+    }
+  },
+  "qnv_tool": {
+    "title": "QNV 2030",
+    "title_accent": "ALIGNMENT SCORE",
+    "landing": {
+      "hero_title": "Measure your alignment with",
+      "hero_title_accent": "Qatar National Vision 2030",
+      "hero_subtitle": "The QNV 2030 Alignment Score evaluates how well your organisation's strategy, operations, and reporting align with the four pillars of Qatar National Vision 2030: Human Development, Social Development, Economic Development, and Environmental Development.",
+      "badges": {
+        "time": "~6 min",
+        "questions": "100+ questions",
+        "free": "Free",
+        "instant": "Instant score"
+      },
+      "badge_text": "Free · Instant results",
+      "hero_full_title": "Measure your alignment with",
+      "hero_full_accent": "Qatar National Vision 2030",
+      "hero_body": "Qatar National Vision 2030 defines the country's long-term development path across four equally weighted pillars; Human, Social, Economic, and Environmental. This free assessment scores your organisation's contribution to each pillar, identifies alignment gaps, and benchmarks you against Qatar's national development priorities.",
+      "badges_full": {
+        "time": "~20 min",
+        "questions": "114 questions",
+        "free": "Free",
+        "pillars": "4 pillars"
+      },
+      "pillars_title": "The four development pillars",
+      "pillars_subtitle": "Each pillar carries equal weight (25%), reflecting the QNV 2030 framework's balanced approach to national development.",
+      "maturity_title": "QNV 2030 Alignment Maturity Scale",
+      "maturity_subtitle": "The maturity model reflects increasing levels of contribution toward Qatar's national development agenda.",
+      "who_subtitle": "Any organisation operating in or entering Qatar that needs to demonstrate national vision alignment.",
+      "why_matters_p1": "Qatar National Vision 2030 is the overarching framework guiding every aspect of the country's development. Government contracts, QDB financing, and regulatory licences are increasingly tied to demonstrable alignment with QNV pillars.",
+      "why_matters_p2": "Companies that can evidence their contribution; with scored data rather than narrative claims; are better positioned for public-sector partnerships, government approvals, and institutional capital.",
+      "benefits_title": "Strategic benefits of the assessment:",
+      "cta_badge": "FREE · NO SIGN-UP REQUIRED · INSTANT RESULTS",
+      "cta_title": "Know your QNV 2030 alignment score",
+      "cta_subtitle": "Answer 114 questions across the four national vision pillars and receive a scored, structured report with actionable next steps; at no cost.",
+      "cta_button": "Start Free Assessment",
+      "tool_title": "QNV 2030 Alignment Score",
+      "tool_subtitle": "Assess your organisation's alignment with Qatar National Vision 2030 across all four development pillars. Results update in real-time.",
+      "weight_25": "Weight: 25% of total score",
+      "sections": {
+        "human": { "label": "Human Development" },
+        "social": { "label": "Social Development" },
+        "economic": { "label": "Economic Development" },
+        "environmental": { "label": "Environmental Development" }
+      },
+      "dimensions": {
+        "human": {
+          "label": "Human Development",
+          "weight": "25%",
+          "bullets": {
+            "0": "Education, skills development, and workforce training investment",
+            "1": "Knowledge transfer, R&D, and academic collaboration in Qatar",
+            "2": "Qatarisation ratios and nationalisation strategy with measurable targets",
+            "3": "Employee health and wellbeing programmes",
+            "4": "Leadership development and talent retention"
+          }
+        },
+        "social": {
+          "label": "Social Development",
+          "weight": "25%",
+          "bullets": {
+            "0": "Community development and social cohesion programmes",
+            "1": "Diversity, inclusion, and labour welfare compliance",
+            "2": "Preservation and promotion of Qatari cultural heritage and identity",
+            "3": "Public value creation and social infrastructure contributions",
+            "4": "Stakeholder engagement and social wellbeing"
+          }
+        },
+        "economic": {
+          "label": "Economic Development",
+          "weight": "25%",
+          "bullets": {
+            "0": "Contribution to Qatar's economic diversification beyond hydrocarbons",
+            "1": "Local procurement from Qatari-owned businesses and SME supply chain",
+            "2": "Entrepreneurship, innovation, and private-sector development",
+            "3": "Job creation, productivity improvement, and sustainable economic growth",
+            "4": "Technology transfer and digital economy investment"
+          }
+        },
+        "environmental": {
+          "label": "Environmental Development",
+          "weight": "25%",
+          "bullets": {
+            "0": "Formal environmental management system (ISO 14001 or equivalent)",
+            "1": "GHG emissions tracking, reduction programmes, and climate action",
+            "2": "Water and energy conservation with renewable energy transition plans",
+            "3": "Waste reduction, circular economy practices, and resource efficiency",
+            "4": "Biodiversity protection and environmental stewardship"
+          }
+        }
+      },
+      "maturity_levels": {
+        "0": { "range": "0–20%", "level": "Critical Deficiency", "desc": "Sustainability and national alignment systems are largely absent" },
+        "1": { "range": "21–40%", "level": "Early Stage Alignment", "desc": "Initial ESG and sustainability practices exist but remain fragmented" },
+        "2": { "range": "41–60%", "level": "Developing Alignment", "desc": "Moderate sustainability integration with important improvement opportunities" },
+        "3": { "range": "61–80%", "level": "Strong Alignment", "desc": "Sustainability systems are operational, measurable, and strategically integrated" },
+        "4": { "range": "81–100%", "level": "Advanced National Sustainability Maturity", "desc": "Institutionally mature sustainability governance and strong contribution to QNV 2030" }
+      },
+      "stats": {
+        "0": { "value": "4 Pillars", "label": "Human, Social, Economic, and Environmental Development; the four equally weighted dimensions of Qatar's national vision" },
+        "1": { "value": "2030", "label": "Target year for Qatar's transformation to a knowledge-based, diversified, and sustainable economy" },
+        "2": { "value": "QDB Aligned", "label": "Qatar Development Bank financing increasingly conditions funding on demonstrable QNV 2030 alignment" }
+      },
+      "benefits": {
+        "0": "Measure contribution to Qatar National Vision 2030",
+        "1": "Demonstrate alignment with national priorities",
+        "2": "Strengthen ESG performance and governance",
+        "3": "Support government engagement and approvals",
+        "4": "Improve investor and stakeholder confidence",
+        "5": "Enhance investment attractiveness",
+        "6": "Support economic diversification goals",
+        "7": "Strengthen social and environmental impact"
+      },
+      "outputs": {
+        "0": "Alignment score 0–100 across all four QNV 2030 pillars",
+        "1": "Pillar-by-pillar scores with maturity rating",
+        "2": "National benchmark comparison against Qatar industry peers",
+        "3": "QDB financing readiness indicator",
+        "4": "Common alignment gap identification per pillar",
+        "5": "Prioritised improvement recommendations and strategic roadmap"
+      },
+      "audience": {
+        "businesses": { "label": "Qatar-based Businesses", "desc": "Understand how your operations align with national development priorities." },
+        "suppliers": { "label": "Government Suppliers & Contractors", "desc": "Build the QNV alignment evidence increasingly required for public tenders." },
+        "qdb": { "label": "QDB Applicants", "desc": "QDB financing increasingly requires documented alignment with QNV 2030." },
+        "csr": { "label": "CSR & Sustainability Teams", "desc": "Map your sustainability programmes against the four national pillars." },
+        "foreign": { "label": "Foreign Companies Entering Qatar", "desc": "Demonstrate national vision alignment as part of your market-entry strategy." },
+        "soe": { "label": "State-owned Enterprises", "desc": "Measure and communicate your contribution to Qatar's long-term development agenda." }
+      }
+    }
+  },
+  "cg_tool": {
+    "title": "SUSTAINABLE CORPORATE GOVERNANCE",
+    "title_accent": "INDEX",
+    "landing": {
+      "hero_title": "Assess your Corporate Governance",
+      "hero_title_accent": "maturity and performance",
+      "hero_subtitle": "The Sustainable Corporate Governance Index (SCGI) evaluates governance maturity across board operations, stakeholder relations, ethics, risk management, transparency, and sustainability integration — aligned to QSE, QFCRA, and international governance standards.",
+      "badges": {
+        "time": "~10 min",
+        "questions": "50 questions",
+        "free": "Free",
+        "instant": "Instant score"
+      },
+      "badge_text": "Free · Instant results · Qatar CGC Aligned",
+      "domains_title": "Seven governance domains",
+      "domains_subtitle": "Each domain is weighted by its strategic importance. Board Operations & Control carries the highest weight at 35.12%; because effective governance begins with an effective Board.",
+      "maturity_title": "Governance Maturity Scale",
+      "maturity_subtitle": "The SCGI measures governance quality, effectiveness, and institutional maturity on a 0–100 scale.",
+      "why_matters_p1": "Qatar's Corporate Governance Code requires listed companies to adopt governance best practices and disclose their compliance annually. Governance scores are a direct input into QSE ESG ratings.",
+      "why_matters_p2": "For private companies seeking GCC listings or international capital, a strong governance score sends the market signal that matters most: that the organisation is built to last.",
+      "benefits_title": "Strategic benefits of the assessment:",
+      "priority_drivers_title": "Most critical governance drivers",
+      "priority_drivers_subtitle": "The assessment intentionally places greater weight on the areas most strongly linked to governance effectiveness.",
+      "who_subtitle": "Any organisation in Qatar or the GCC that is listed, preparing to list, or subject to governance code requirements.",
+      "cta_badge": "FREE · NO SIGN-UP REQUIRED · INSTANT RESULTS",
+      "cta_title": "Know your Corporate Governance Index score",
+      "cta_subtitle": "Score your governance across seven domains aligned to Qatar's Corporate Governance Code; delivering a structured report with board-level action points at no cost.",
+      "cta_button": "Start Free Governance Assessment",
+      "tool_title": "Sustainable Corporate Governance Index",
+      "tool_subtitle": "Assess your governance maturity across seven weighted domains aligned to Qatar's Corporate Governance Code. Results update in real-time.",
+      "domains": {
+        "foundation": {
+          "label": "Governance Foundation",
+          "bullets": {
+            "0": "Governance structure and documented governance philosophy",
+            "1": "Strategic oversight and leadership accountability",
+            "2": "Sustainability governance orientation",
+            "3": "Governance policies and framework documentation"
+          }
+        },
+        "board": {
+          "label": "Board Operations & Control",
+          "desc": "The highest-weighted domain; effective governance begins with an effective Board.",
+          "bullets": {
+            "0": "Board independence and director competence",
+            "1": "Board effectiveness evaluation and succession planning",
+            "2": "Dedicated audit and sustainability oversight committees",
+            "3": "Executive oversight and compliance accountability"
+          }
+        },
+        "shareholders": {
+          "label": "Rights of Shareholders",
+          "bullets": {
+            "0": "Minority shareholder protection and fair treatment",
+            "1": "Shareholder participation and voting rights",
+            "2": "Governance transparency and access to information",
+            "3": "Transparent AGMs with adequate notice and access"
+          }
+        },
+        "stakeholders": {
+          "label": "Stakeholder Relations",
+          "bullets": {
+            "0": "Stakeholder identification and mapping",
+            "1": "Structured stakeholder engagement and feedback processes",
+            "2": "Communication effectiveness and stakeholder inclusion",
+            "3": "Investor relations and relationship management"
+          }
+        },
+        "ethics": {
+          "label": "Ethics & Social Responsibility",
+          "bullets": {
+            "0": "Ethical culture and code of conduct",
+            "1": "Whistleblowing systems and protection mechanisms",
+            "2": "Anti-bribery and anti-corruption frameworks",
+            "3": "Corporate citizenship and sustainability integration"
+          }
+        },
+        "risk": {
+          "label": "Risk Management & Internal Controls",
+          "bullets": {
+            "0": "Enterprise risk management framework",
+            "1": "Independent internal audit function",
+            "2": "Financial oversight and organisational accountability",
+            "3": "Internal assurance and cybersecurity governance"
+          }
+        },
+        "transparency": {
+          "label": "Transparency & Disclosure",
+          "bullets": {
+            "0": "Governance reporting and sustainability disclosure",
+            "1": "Full ownership structure and beneficial ownership disclosure",
+            "2": "Disclosure quality and reporting reliability",
+            "3": "Stakeholder communication and transparency systems"
+          }
+        }
+      },
+      "maturity_levels": {
+        "0": { "range": "0–20", "level": "Critical Governance Risk", "desc": "Governance systems are highly inadequate; significant governance and operational risk exposure" },
+        "1": { "range": "21–40", "level": "Weak Governance Performance", "desc": "Governance practices remain weak and require substantial improvement" },
+        "2": { "range": "41–60", "level": "Emerging Governance Structure", "desc": "Governance systems exist but remain developing and inconsistently implemented" },
+        "3": { "range": "61–80", "level": "Strong Governance Performance", "desc": "Governance structures are well established and generally aligned with recognised governance expectations" },
+        "4": { "range": "81–100", "level": "Leading Governance Practice", "desc": "Advanced maturity, strong oversight, accountability, sustainability integration, and institutional resilience" }
+      },
+      "stats": {
+        "0": { "value": "Qatar CGC Aligned", "label": "Assessment mapped to Qatar Corporate Governance Code requirements for listed and regulated companies" },
+        "1": { "value": "7 Domains", "label": "Board, Shareholder Rights, Stakeholders, Ethics, Risk Management, and Transparency; with weighted scoring" },
+        "2": { "value": "QSE ESG Linked", "label": "Governance scores directly affect QSE ESG ratings and institutional investor capital allocation decisions" }
+      },
+      "benefits": {
+        "0": "Assess governance maturity against leading standards",
+        "1": "Evaluate board effectiveness and independence",
+        "2": "Strengthen accountability and risk governance",
+        "3": "Improve transparency and disclosure quality",
+        "4": "Increase investor and stakeholder confidence",
+        "5": "Improve ESG and sustainability performance",
+        "6": "Support regulatory compliance (QSE, QFCRA, CGC)",
+        "7": "Strengthen organisational resilience"
+      },
+      "outputs": {
+        "0": "Governance Index score 0–100 across all seven domains",
+        "1": "Domain-by-domain scores with maturity band",
+        "2": "Qatar CGC and QFCRA alignment gap analysis",
+        "3": "Board composition and independence improvement action list",
+        "4": "Peer benchmark comparison against Qatar and GCC companies",
+        "5": "Governance improvement roadmap with prioritised actions"
+      },
+      "audience": {
+        "secretaries": { "label": "Board Members & Company Secretaries", "desc": "Identify board composition gaps and governance code compliance issues." },
+        "audit": { "label": "Audit & Risk Committees", "desc": "Benchmark internal controls and risk oversight against Qatar CGC requirements." },
+        "qse": { "label": "QSE-listed Companies", "desc": "Assess alignment with QSE ESG ratings criteria tied to governance scores." },
+        "ipo": { "label": "Companies Preparing for QSE Listing", "desc": "Establish a governance baseline and close gaps before the IPO process." },
+        "investors": { "label": "Institutional Investors", "desc": "Screen governance maturity before allocating capital to Qatar-listed companies." },
+        "gcc_capital": { "label": "Private Companies Seeking GCC Capital", "desc": "Demonstrate governance maturity as a prerequisite for international institutional investors." }
+      },
+      "priority_drivers": {
+        "0": { "area": "Board Independence & Oversight", "importance": "Foundation of effective governance" },
+        "1": { "area": "Board Operations & Control", "importance": "Largest governance influence (35% weight)" },
+        "2": { "area": "Risk Governance Integration", "importance": "Critical for organisational resilience" },
+        "3": { "area": "Transparency & Disclosure", "importance": "Builds trust and stakeholder credibility" },
+        "4": { "area": "Ethical Leadership", "importance": "Supports institutional integrity" },
+        "5": { "area": "Accountability Systems", "importance": "Enables effective oversight" },
+        "6": { "area": "Sustainability Governance", "importance": "Increasing investor and regulatory focus" }
+      }
+    }
+  },
+  "esms_tool": {
+    "title": "ESMS",
+    "title_accent": "SELF-ASSESSMENT",
+    "landing": {
+      "hero_title": "Assess your Environmental & Social",
+      "hero_title_accent": "Management System maturity",
+      "hero_subtitle": "The ESMS Self-Assessment evaluates how well your organisation's Environmental and Social Management System aligns with IFC Performance Standard 1 — the benchmark used by Development Finance Institutions worldwide for project financing decisions.",
+      "badges": {
+        "time": "~12 min",
+        "questions": "50 questions",
+        "free": "Free",
+        "instant": "Instant score"
+      },
+      "badge_text": "Free · IFC PS1 Aligned · Instant results",
+      "hero_title_full": "Assess your ESMS maturity against",
+      "hero_title_accent_full": "IFC Performance Standards",
+      "hero_body": "An Environmental and Social Management System (ESMS) helps your business anticipate and address issues before they become significant problems. This free self-assessment tool, aligned to IFC Performance Standard 1, evaluates the maturity of your ESMS across all nine elements; from Policy through Monitoring & Review.",
+      "elements_title": "Nine ESMS elements",
+      "elements_subtitle": "Each element is weighted equally, reflecting the IFC PS1 framework's balanced approach to E&S management.",
+      "maturity_title": "ESMS Maturity Scale",
+      "maturity_subtitle": "Five maturity bands mapped to real ESMS capability levels.",
+      "why_matters_p1": "IFC Performance Standard 1 is the foundation for environmental and social risk management required by all IFC, QDB, and development finance institution lending. Lenders expect borrowers to have a functioning ESMS before approving financing.",
+      "why_matters_p2": "A strong ESMS score demonstrates to QDB and international lenders that your organisation can identify, manage, and disclose environmental and social risks; a prerequisite for sustainable finance eligibility.",
+      "benefits_title": "Assessment benefits:",
+      "who_subtitle": "Any organisation that needs a structured ESMS for financing, compliance, or operational risk management.",
+      "cta_badge": "FREE · IFC PS1 ALIGNED · 50 QUESTIONS · INSTANT RESULTS",
+      "cta_title": "Know your ESMS maturity score",
+      "cta_subtitle": "Answer 50 questions across all nine IFC PS1 elements and receive your weighted ESMS maturity score with element breakdown and recommended next steps; entirely free.",
+      "cta_button": "Start Free Assessment",
+      "tool_title": "ESMS Self-Assessment",
+      "tool_subtitle": "Evaluate your Environmental and Social Management System across all nine IFC Performance Standard 1 elements. Results update in real-time.",
+      "maturity_levels": {
+        "0": { "range": "0–20", "level": "Critical Deficiency", "desc": "ESMS is largely absent; urgent attention required across all nine elements" },
+        "1": { "range": "21–40", "level": "Early Stage", "desc": "Some ESMS elements exist in isolation; major gaps persist" },
+        "2": { "range": "41–60", "level": "Developing", "desc": "ESMS framework is in place; implementation gaps require attention" },
+        "3": { "range": "61–80", "level": "Operational", "desc": "ESMS is functioning; continuous improvement opportunities identified" },
+        "4": { "range": "81–100", "level": "Advanced", "desc": "ESMS meets or exceeds IFC PS1 requirements across all elements" }
+      },
+      "benefits": {
+        "0": "Identify ESMS gaps before lender due diligence",
+        "1": "Align with IFC Performance Standard 1 requirements",
+        "2": "Build a credible E&S management foundation",
+        "3": "Support QDB and development finance applications",
+        "4": "Demonstrate E&S governance to stakeholders",
+        "5": "Prioritise ESMS investments efficiently"
+      },
+      "audience": {
+        "financing": { "label": "Businesses Seeking IFC/QDB Financing", "desc": "Lenders require a structured ESMS before approving financing. Identify your gaps first." },
+        "esg_teams": { "label": "ESG & Sustainability Teams", "desc": "Benchmark ESMS maturity against IFC Performance Standard 1 requirements." },
+        "operations": { "label": "Operations Managers", "desc": "Understand which ESMS elements need strengthening before an audit or due diligence review." },
+        "supply_chain": { "label": "Supply Chain Managers", "desc": "Assess supplier ESMS readiness as part of responsible sourcing programmes." },
+        "developers": { "label": "Project Developers", "desc": "Establish an ESMS baseline for projects financed by development finance institutions." }
+      }
+    }
+  },
+  "qse_tool": {
+    "title": "QSE ESG",
+    "title_accent": "ALIGNMENT & READINESS",
+    "landing": {
+      "hero_title": "Assess your readiness for",
+      "hero_title_accent": "QSE ESG Disclosure Guidelines",
+      "hero_subtitle": "The QSE ESG Alignment & Readiness assessment evaluates how well your organisation's ESG practices, data, and disclosures align with Qatar Stock Exchange ESG Disclosure Guidelines — the mandatory reporting framework for QSE-listed companies.",
+      "badges": {
+        "time": "~10 min",
+        "questions": "32 questions",
+        "free": "Free",
+        "instant": "Instant score"
+      },
+      "dimensions": {
+        "environmental": {
+          "label": "Environmental Performance",
+          "weight": "35%",
+          "bullets": {
+            "0": "Scope 1 and Scope 2 GHG emissions disclosed per QSE ESG guidelines",
+            "1": "Energy consumption and energy intensity tracked and disclosed",
+            "2": "Water consumption and recycling rates measured and reported",
+            "3": "Waste generation, disposal methods, and recycling rates disclosed"
+          }
+        },
+        "social": {
+          "label": "Social Performance",
+          "weight": "35%",
+          "bullets": {
+            "0": "Workforce diversity data: gender and nationality breakdown disclosed",
+            "1": "Qatarisation (nationalisation) ratio tracked and publicly reported",
+            "2": "Health and safety performance including LTIFR and fatality data",
+            "3": "Employee training hours, investment per employee, and turnover rate"
+          }
+        },
+        "governance": {
+          "label": "Governance Performance",
+          "weight": "30%",
+          "bullets": {
+            "0": "Board-level ESG committee or sustainability oversight function",
+            "1": "ESG performance linked to executive remuneration targets",
+            "2": "Board-approved ESG strategy with formal KPI tracking and reporting",
+            "3": "Anti-corruption policy and ESG stakeholder materiality assessment"
+          }
+        }
+      },
+      "maturity_levels": {
+        "0": { "range": "0–20%", "level": "Critical Deficiency", "desc": "Minimal ESG disclosure; non-compliant with QSE mandatory requirements" },
+        "1": { "range": "21–40%", "level": "Early Stage", "desc": "Limited ESG disclosure in place; significant gaps across all pillars" },
+        "2": { "range": "41–60%", "level": "Developing", "desc": "Partial QSE compliance; key metrics missing in one or more pillars" },
+        "3": { "range": "61–80%", "level": "Compliant", "desc": "Meets core QSE ESG disclosure requirements across Environmental, Social, and Governance" },
+        "4": { "range": "81–100%", "level": "Leading Disclosure", "desc": "Exceeds QSE requirements; strong E/S/G integration and investor-grade transparency" }
+      },
+      "outputs": {
+        "0": "QSE ESG compliance score with overall readiness rating",
+        "1": "Disclosure gap analysis by pillar with specific filing requirements",
+        "2": "IFRS Sustainability Standards and GRI alignment check",
+        "3": "QSE-specific ESG filing checklist with status per line item",
+        "4": "Improvement prioritisation roadmap by pillar"
+      },
+      "audience": {
+        "qse": { "label": "QSE-listed Companies", "desc": "Confirm compliance with QSE mandatory ESG disclosure guidelines." },
+        "ir": { "label": "IR & Governance Teams", "desc": "Identify gaps in ESG data collection before the annual reporting cycle." },
+        "consultants": { "label": "ESG Consultants", "desc": "Provide QSE-listed clients with a scored baseline for disclosure improvement." },
+        "preparing": { "label": "Companies Preparing for QSE Listing", "desc": "Establish an ESG disclosure baseline before IPO readiness reviews." },
+        "sustainability": { "label": "Sustainability Officers", "desc": "Identify specific disclosure gaps and prioritise data collection programmes." },
+        "irteams": { "label": "Investor Relations Teams", "desc": "Understand what institutional investors see when reviewing your QSE ESG score." },
+        "board": { "label": "Board ESG Committees", "desc": "Get a board-level view of ESG compliance status and governance obligations." }
+      },
+      "badge_text": "Free · No sign-up required · Instant results",
+      "hero_title_full": "Check your readiness for",
+      "hero_title_accent_full": "QSE ESG Disclosure Guidelines",
+      "hero_body": "Qatar Stock Exchange ESG Disclosure Guidelines are now mandatory for listed companies. This free assessment scores your organisation's ESG disclosure readiness across all three reporting pillars; Environmental (35%), Social (35%), and Governance (30%); and shows exactly what is missing before your next annual submission.",
+      "badges_full": {
+        "time": "~10 min",
+        "questions": "32 questions",
+        "free": "Free",
+        "aligned": "QSE aligned"
+      },
+      "cta_button": "Start Free QSE ESG Assessment",
+      "covers_subtitle": "Three disclosure pillars covering the full scope of QSE ESG mandatory guidelines; with QSE-exact pillar weights.",
+      "maturity_title": "QSE ESG Readiness Maturity Scale",
+      "maturity_subtitle": "Five maturity levels measuring disclosure quality, completeness, and strategic ESG integration.",
+      "why_matters_body": "QSE ESG Disclosure Guidelines are mandatory for all Qatar Stock Exchange-listed companies. ESG scores are publicly visible on the QSE platform and directly affect institutional investor perception, capital allocation decisions, and analyst coverage. Companies that lead on ESG disclosure attract better financing terms, broader investor interest, and stronger market positioning.",
+      "who_subtitle": "Any organisation listed on the Qatar Stock Exchange, or preparing to be.",
+      "cta_badge": "FREE · 32 QUESTIONS · INSTANT RESULTS",
+      "cta_title": "Know your QSE ESG readiness score",
+      "cta_subtitle": "Answer 32 questions across Environmental, Social, and Governance pillars and get your weighted QSE ESG readiness score with maturity level, pillar breakdown, and a prioritised improvement roadmap; entirely free.",
+      "tool_title": "QSE ESG Alignment & Readiness",
+      "tool_subtitle": "Assess your organisation's compliance and readiness across the three QSE ESG disclosure pillars. Scores update in real-time using QSE-mandated pillar weights: Environmental 35%, Social 35%, Governance 30%.",
+      "stats": {
+        "0": { "value": "QSE Mandatory", "label": "QSE ESG Disclosure Guidelines are mandatory for all Qatar Stock Exchange-listed companies" },
+        "1": { "value": "IFRS & GRI Aligned", "label": "Assessment criteria mapped to IFRS Sustainability Standards and GRI framework disclosure requirements" },
+        "2": { "value": "3 Pillars", "label": "Environmental (35%), Social (35%), Governance (30%); the full QSE ESG reporting scope with exact QSE weights" }
+      },
+      "result_labels": {
+        "your_qse_score": "Your QSE Score",
+        "pillar_breakdown": "Pillar Breakdown",
+        "modal_title": "Your QSE ESG Results",
+        "lead_title": "Get your full QSE ESG report",
+        "lead_desc": "Enter your name and email to receive a detailed compliance report with filing checklist and improvement roadmap.",
+        "all_set_desc": "Your QSE ESG results are ready. Use the pillar breakdown above to identify priority gaps.",
+        "readiness_score": "QSE ESG READINESS SCORE"
+      }
+    }
+  },
+  "contact_page": {
+    "title": "Contact Us",
+    "subtitle": "Get in touch with the Ecoveritas Advisory team — whether you have a question, want to discuss your ESG journey, or would like a platform demo.",
+    "send_message": "Send a Message",
+    "request_demo": "Request a Demo",
+    "full_name": "Full Name",
+    "email_address": "Email Address",
+    "organisation": "Organisation",
+    "area_of_interest": "Area of Interest",
+    "message": "Message",
+    "select_topic": "Select a topic",
+    "send_message_btn": "Send Message",
+    "sending": "Sending...",
+    "submitting": "Submitting...",
+    "message_sent_title": "Message Sent!",
+    "message_sent_desc": "Thank you for reaching out. We'll get back to you within 1–2 business days.",
+    "send_another": "Send another message",
+    "demo_received_title": "Demo Request Received!",
+    "demo_received_desc": "We'll review your request and reach out within 1 business day to confirm your demo time and send a calendar invite.",
+    "submit_another": "Submit another request",
+    "demo_desc_title": "What to expect in a demo",
+    "demo_desc_body": "A 30-minute live walkthrough of the Eco Ecosystem platforms — tailored to your organisation's ESG priorities. We'll show you Ecoreporting, EcoGap, and EcoStart-up and answer your questions live.",
+    "preferred_demo_date": "Preferred Demo Date",
+    "demo_notes": "What would you like to see?",
+    "demo_notes_placeholder": "e.g. IFRS S2 reporting, QSE ESG compliance, QNV2030 alignment, startup business planning...",
+    "request_demo_btn": "Request Demo",
+    "get_in_touch": "Get in Touch",
+    "email_label": "Email",
+    "location_label": "Location",
+    "location_city": "Doha, Qatar",
+    "location_serving": "Serving Qatar & GCC",
+    "response_times": "Response Times",
+    "response": {
+      "general": "General enquiries",
+      "demo": "Demo requests",
+      "partnership": "Partnership enquiries",
+      "general_time": "1–2 business days",
+      "demo_time": "1 business day",
+      "partnership_time": "2–3 business days"
+    },
+    "quick_call": "Prefer a quick call?",
+    "quick_call_desc": "Request a demo and we'll send a calendar link for a 30-minute intro call at a time that suits you.",
+    "name_placeholder": "Your full name",
+    "email_placeholder": "your@email.com",
+    "org_placeholder": "Company or organisation name",
+    "message_placeholder": "Tell us about your ESG challenge or what you'd like help with...",
+    "services": {
+      "0": "ESG Strategy & Roadmap",
+      "1": "IFRS S1 & S2 Reporting",
+      "2": "Carbon Footprint Assessment",
+      "3": "QNV 2030 Alignment",
+      "4": "QSE ESG Compliance",
+      "5": "Ecoreporting Platform",
+      "6": "EcoGap Analysis",
+      "7": "EcoStart-up Platform",
+      "8": "Other"
+    }
+  },
+  "guides_page": {
+    "title": "Guides & Learning",
+    "subtitle": "Curated articles and reference documents to support your ESG journey — from regulatory frameworks to strategy implementation.",
+    "loading": "Loading guides…",
+    "error": "Unable to load guides. Please try again later.",
+    "resources_count": "resources"
+  },
+  "resources_page": {
+    "title": "Resources & References",
+    "subtitle": "Official standards, regulatory documents, and reference platforms for ESG compliance in Qatar and globally.",
+    "loading": "Loading resources…",
+    "error": "Unable to load resources. Please try again later.",
+    "documents_count": "documents",
+    "cta_title": "Need a resource that's not listed here?",
+    "cta_desc": "These resources are curated and updated regularly. All links open in a new tab and point directly to the original source document or platform."
+  },
+  "not_found": {
+    "title": "Page not found",
+    "desc": "The page you are looking for does not exist or has been moved.",
+    "go_home": "Go Home",
+    "free_tools": "Free Tools"
+  }
+}

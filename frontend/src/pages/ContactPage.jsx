@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Mail, Send, Calendar, CheckCircle, Phone, MapPin } from 'lucide-react'
 import { useIsMobile } from '../hooks/useIsMobile'
+import { useTranslation } from 'react-i18next'
 
 const EMERALD = '#2ECC71'
 const CARD = '#111118'
@@ -28,6 +29,7 @@ export default function ContactPage() {
   const [sending, setSending] = useState(false)
   const [activeTab, setActiveTab] = useState('contact')
   const isMobile = useIsMobile()
+  const { t } = useTranslation()
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -78,9 +80,9 @@ export default function ContactPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
       <div className="mb-8">
-        <h1 className="text-2xl font-black text-white mb-2">Contact Us</h1>
+        <h1 className="text-2xl font-black text-white mb-2">{t('contact_page.title')}</h1>
         <p className="text-sm" style={{ color: MUTED }}>
-          Get in touch with the Ecoveritas Advisory team — whether you have a question, want to discuss your ESG journey, or would like a platform demo.
+          {t('contact_page.subtitle')}
         </p>
       </div>
 

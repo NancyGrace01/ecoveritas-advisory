@@ -9,6 +9,8 @@ import {
   Briefcase, Globe, Award, CheckCircle, ArrowRight, RefreshCw, X
 } from 'lucide-react'
 import { useIsMobile } from '../../hooks/useIsMobile'
+import LanguageToggle from '../../components/ui/LanguageToggle'
+import { useTranslation } from 'react-i18next'
 
 const ACCENT = '#0FA3B1'
 const BG     = '#0A0A0F'
@@ -263,6 +265,7 @@ function getMaturity(score) {
  * ------------------------------------------------- */
 function EIALandingPage({ onStart }) {
   const isMobile = useIsMobile()
+  const { t } = useTranslation()
   const MATURITY_SCALE = [
     { range: '85-100', level: 'Exceptional Quality', color: '#10B981', desc: 'Report meets or exceeds international best practice across all domains' },
     { range: '70-84',  level: 'High Quality',        color: '#22C55E', desc: 'Report demonstrates strong quality with minor gaps in specific domains' },
@@ -283,14 +286,17 @@ function EIALandingPage({ onStart }) {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
-      <div style={{ borderBottom: '1px solid ' + BORDER, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <FileText style={{ width: 18, height: 18, color: '#000' }} />
+      <div style={{ borderBottom: '1px solid ' + BORDER, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <FileText style={{ width: 18, height: 18, color: '#000' }} />
+          </div>
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ENVIRONMENTAL IMPACT <span style={{ color: ACCENT }}>ASSESSMENT SCORE</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+          </div>
         </div>
-        <div>
-          <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ENVIRONMENTAL IMPACT <span style={{ color: ACCENT }}>ASSESSMENT SCORE</span></div>
-          <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
-        </div>
+        <LanguageToggle />
       </div>
 
       <div style={{ maxWidth: 1100, margin: '0 auto', padding: isMobile ? '32px 16px 60px' : '48px 32px 80px' }}>
@@ -300,10 +306,10 @@ function EIALandingPage({ onStart }) {
             <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>Free · No sign-up required · Instant results</span>
           </div>
           <h1 style={{ fontSize: isMobile ? 28 : 42, fontWeight: 900, color: WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
-            Assess the quality of your ESIA report
+            {t('eia_tool.landing.hero_title')}
           </h1>
           <p style={{ fontSize: 17, color: MUTED, maxWidth: 700, margin: '0 auto 12px', lineHeight: 1.7 }}>
-            The <span style={{ color: ACCENT }}>Environmental Impact Assessment Score</span> tool evaluates the quality of Environmental and Social Impact Assessment reports against international best practice standards including IFC Performance Standards, Equator Principles, and World Bank OP 4.01. It provides a structured, evidence-based quality score across eight assessment domains; helping project developers, lenders, consultants, and regulators understand where an EIA report meets international expectations and where it falls short.
+            {t('eia_tool.landing.hero_subtitle')}
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
             {['~25 min', '81 questions', 'Free', 'Instant score'].map(label => (
@@ -466,14 +472,17 @@ function EIAToolInteractive() {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
-      <div style={{ borderBottom: '1px solid ' + BORDER, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <FileText style={{ width: 18, height: 18, color: '#000' }} />
+      <div style={{ borderBottom: '1px solid ' + BORDER, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <FileText style={{ width: 18, height: 18, color: '#000' }} />
+          </div>
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ENVIRONMENTAL IMPACT <span style={{ color: ACCENT }}>ASSESSMENT SCORE</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+          </div>
         </div>
-        <div>
-          <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ENVIRONMENTAL IMPACT <span style={{ color: ACCENT }}>ASSESSMENT SCORE</span></div>
-          <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
-        </div>
+        <LanguageToggle />
       </div>
 
       <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: 0, maxWidth: 1400, margin: '0 auto' }}>

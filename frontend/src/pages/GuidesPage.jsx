@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { ExternalLink, FileText } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 const TYPE_STYLES = {
   Article:   'bg-emerald-100 text-emerald-700',
@@ -23,6 +24,7 @@ export default function GuidesPage() {
   const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const { t } = useTranslation()
 
   useEffect(() => {
     const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
@@ -56,16 +58,16 @@ export default function GuidesPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 py-10">
       <div className="mb-10">
-        <h1 className="text-3xl font-bold text-slate-900 mb-2">Guides & Learning</h1>
-        <p className="text-gray-500">Curated articles and reference documents to support your ESG journey — from regulatory frameworks to strategy implementation.</p>
+        <h1 className="text-3xl font-bold text-slate-900 mb-2">{t('guides_page.title')}</h1>
+        <p className="text-gray-500">{t('guides_page.subtitle')}</p>
       </div>
 
       {loading && (
-        <p className="text-gray-400 text-sm py-8 text-center">Loading guides…</p>
+        <p className="text-gray-400 text-sm py-8 text-center">{t('guides_page.loading')}</p>
       )}
 
       {error && (
-        <p className="text-gray-500 text-sm py-8 text-center">Unable to load guides. Please try again later.</p>
+        <p className="text-gray-500 text-sm py-8 text-center">{t('guides_page.error')}</p>
       )}
 
       {!loading && !error && (
