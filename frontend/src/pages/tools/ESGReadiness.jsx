@@ -6,6 +6,8 @@
 import { useState } from 'react'
 import { ExternalLink, Leaf, Users, Shield, RefreshCw, X, Check, ChevronRight, CheckCircle, BarChart3, TrendingUp, Building2, Briefcase, Globe, Award, ArrowRight } from 'lucide-react'
 import { useIsMobile } from '../../hooks/useIsMobile'
+import LanguageToggle from '../../components/ui/LanguageToggle'
+import { useTranslation } from 'react-i18next'
 
 const EMERALD = '#2ECC71'
 const BG      = '#0A0A0F'
@@ -179,17 +181,21 @@ const ESG_AUDIENCE = [
 
 function ESGLandingPage({ onStart }) {
   const isMobile = useIsMobile()
+  const { t } = useTranslation()
   return (
     <div style={{ minHeight: '100vh', backgroundColor: BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
       {/* Header */}
-      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ESG_ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Leaf style={{ width: 18, height: 18, color: '#000' }} />
+      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ESG_ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Leaf style={{ width: 18, height: 18, color: '#000' }} />
+          </div>
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ESG READINESS <span style={{ color: ESG_ACCENT }}>SCORE</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+          </div>
         </div>
-        <div>
-          <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ESG READINESS <span style={{ color: ESG_ACCENT }}>SCORE</span></div>
-          <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
-        </div>
+        <LanguageToggle />
       </div>
 
       <div style={{ maxWidth: 1100, margin: '0 auto', padding: isMobile ? '32px 16px 60px' : '48px 32px 80px' }}>
@@ -198,20 +204,20 @@ function ESGLandingPage({ onStart }) {
         <div style={{ textAlign: 'center', marginBottom: 64 }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 24, padding: '6px 16px', marginBottom: 24 }}>
             <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: ESG_ACCENT }} />
-            <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>Free · No sign-up required · Instant results</span>
+            <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>{t('common.no_signup')}</span>
           </div>
 
           <h1 style={{ fontSize: isMobile ? 28 : 42, fontWeight: 900, color: WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
-            Measure your organisation's<br />
-            <span style={{ color: ESG_ACCENT }}>ESG Readiness Score</span>
+            {t('esg_tool.landing.hero_title')}<br />
+            <span style={{ color: ESG_ACCENT }}>{t('esg_tool.landing.hero_title_accent')}</span>
           </h1>
 
           <p style={{ fontSize: 17, color: MUTED, maxWidth: 660, margin: '0 auto 36px', lineHeight: 1.7 }}>
-            The ESG Readiness Score (ESGRS) evaluates how prepared your organisation is to integrate Environmental, Social, and Governance principles; across governance, strategy, operations, data, and reporting. It answers the question investors and regulators are asking: not just what your ESG performance is, but whether you have the systems to sustain it.
+            {t('esg_tool.landing.hero_subtitle')}
           </p>
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
-            {['~8 min', '21 questions', 'Free', 'Instant score'].map(label => (
+            {[t('esg_tool.landing.badges.time'), t('esg_tool.landing.badges.questions'), t('esg_tool.landing.badges.free'), t('esg_tool.landing.badges.instant')].map(label => (
               <div key={label} style={{ backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 24, padding: '8px 20px', fontSize: 13, color: WHITE, fontWeight: 600 }}>{label}</div>
             ))}
           </div>
@@ -231,9 +237,9 @@ function ESGLandingPage({ onStart }) {
 
         {/* What it covers */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>What it covers</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('common.what_it_covers')}</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>
-            Five readiness domains evaluated using a standardised 0–5 maturity scale, combined into a weighted score from 0 to 100.
+            {t('esg_tool.landing.covers_subtitle')}
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
             {ESG_PILLARS.map(pillar => {
@@ -415,14 +421,17 @@ function ESGReadinessTool() {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
       {/* Header */}
-      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: EMERALD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Leaf style={{ width: 18, height: 18, color: '#000' }} />
+      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: EMERALD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Leaf style={{ width: 18, height: 18, color: '#000' }} />
+          </div>
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ESG READINESS <span style={{ color: EMERALD }}>SCORE</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+          </div>
         </div>
-        <div>
-          <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ESG READINESS <span style={{ color: EMERALD }}>SCORE</span></div>
-          <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
-        </div>
+        <LanguageToggle />
       </div>
 
       {/* Main layout */}

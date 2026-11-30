@@ -6,6 +6,8 @@
 import { useState } from 'react'
 import { Shield, RefreshCw, X, ArrowRight, CheckCircle, Building2, Briefcase, Users, Globe, TrendingUp, BarChart3 } from 'lucide-react'
 import { useIsMobile } from '../../hooks/useIsMobile'
+import LanguageToggle from '../../components/ui/LanguageToggle'
+import { useTranslation } from 'react-i18next'
 
 const ACCENT = '#0FA3B1'
 const BG     = '#0A0A0F'
@@ -146,6 +148,7 @@ function getMaturity(score) {
  * ───────────────────────────────────────────── */
 function ESMSLandingPage({ onStart }) {
   const isMobile = useIsMobile()
+  const { t } = useTranslation()
   const MATURITY_SCALE = [
     { range: '0–20',   level: 'Critical Deficiency', color: '#EF4444', desc: 'ESMS is largely absent; urgent attention required across all nine elements' },
     { range: '21–40',  level: 'Early Stage',          color: '#F97316', desc: 'Basic ESMS elements exist but remain fragmented and informally managed' },
@@ -165,14 +168,17 @@ function ESMSLandingPage({ onStart }) {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
       {/* Header */}
-      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Shield style={{ width: 18, height: 18, color: '#000' }} />
+      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Shield style={{ width: 18, height: 18, color: '#000' }} />
+          </div>
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ESMS <span style={{ color: ACCENT }}>SELF-ASSESSMENT</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+          </div>
         </div>
-        <div>
-          <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ESMS <span style={{ color: ACCENT }}>SELF-ASSESSMENT</span></div>
-          <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
-        </div>
+        <LanguageToggle />
       </div>
 
       <div style={{ maxWidth: 1100, margin: '0 auto', padding: isMobile ? '32px 16px 60px' : '48px 32px 80px' }}>
@@ -340,14 +346,17 @@ function ESMSAssessmentTool() {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
       {/* Header */}
-      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Shield style={{ width: 18, height: 18, color: '#000' }} />
+      <div style={{ borderBottom: `1px solid ${BORDER}`, padding: isMobile ? '12px 16px' : '16px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Shield style={{ width: 18, height: 18, color: '#000' }} />
+          </div>
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ESMS <span style={{ color: ACCENT }}>SELF-ASSESSMENT</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+          </div>
         </div>
-        <div>
-          <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ESMS <span style={{ color: ACCENT }}>SELF-ASSESSMENT</span></div>
-          <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
-        </div>
+        <LanguageToggle />
       </div>
 
       <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: 0, maxWidth: 1400, margin: '0 auto' }}>

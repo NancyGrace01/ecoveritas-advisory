@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useSEO } from '../hooks/useSEO'
 import { useIsMobile } from '../hooks/useIsMobile'
+import LanguageToggle from '../components/ui/LanguageToggle'
+import { useTranslation } from 'react-i18next'
 import {
   ArrowRight, CheckCircle, FileText, Leaf, BarChart2,
   Target, TrendingUp, Shield, ExternalLink, Award, Layers,
@@ -92,6 +94,7 @@ export default function HomePage() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const isMobile = useIsMobile()
+  const { t } = useTranslation()
 
   useSEO({
     title: 'Ecoveritas Advisory — Qatar ESG Hub | Ecoreporting, EcoGap & EcoStart-up',
@@ -120,25 +123,26 @@ export default function HomePage() {
             <span className="text-xs px-2 py-0.5 rounded-full border font-semibold" style={{ borderColor: '#2ECC71', color: '#2ECC71' }}>Advisory</span>
           </Link>
           <div className="hidden md:flex items-center gap-6">
-            {[['#ecosystem','Ecosystem'],['#tools','Tools'],['#services','Services'],['#about','About']].map(([href, label]) => (
+            {[['#ecosystem', t('nav.ecosystem')],['#tools', t('nav.tools')],['#services', t('nav.services')],['#about', t('nav.about')]].map(([href, label]) => (
               <a key={label} href={href} className="text-sm font-medium transition-colors" style={{ color: '#8892A4' }}
                 onMouseEnter={e => e.target.style.color='#FFF'} onMouseLeave={e => e.target.style.color='#8892A4'}>{label}</a>
             ))}
             <Link to="/guides" className="text-sm font-medium transition-colors" style={{ color: '#8892A4' }}
-              onMouseEnter={e => e.currentTarget.style.color='#FFF'} onMouseLeave={e => e.currentTarget.style.color='#8892A4'}>Guides</Link>
+              onMouseEnter={e => e.currentTarget.style.color='#FFF'} onMouseLeave={e => e.currentTarget.style.color='#8892A4'}>{t('nav.guides')}</Link>
             <Link to="/resources" className="text-sm font-medium transition-colors" style={{ color: '#8892A4' }}
-              onMouseEnter={e => e.currentTarget.style.color='#FFF'} onMouseLeave={e => e.currentTarget.style.color='#8892A4'}>Resources</Link>
+              onMouseEnter={e => e.currentTarget.style.color='#FFF'} onMouseLeave={e => e.currentTarget.style.color='#8892A4'}>{t('nav.resources')}</Link>
           </div>
           <div className="flex items-center gap-3">
+            <LanguageToggle />
             <Link to="/contact"
               className="hidden md:flex text-sm font-semibold px-4 py-2 rounded-xl border transition-colors"
               style={{ borderColor: '#1E1E2E', color: '#8892A4' }}>
-              Contact Us
+              {t('nav.contact_us')}
             </Link>
             <Link to="/tools"
               className="text-sm font-bold px-5 py-2.5 rounded-xl"
               style={{ backgroundColor: '#2ECC71', color: '#000' }}>
-              Free Tools
+              {t('nav.free_tools')}
             </Link>
             <button onClick={() => setMobileMenuOpen(v => !v)} className="md:hidden p-2 rounded-lg" style={{ color: '#8892A4' }}>
               {mobileMenuOpen ? <X style={{ width: 20, height: 20 }} /> : <Menu style={{ width: 20, height: 20 }} />}
@@ -169,19 +173,19 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-semibold"
               style={{ borderColor: '#2ECC71', color: '#2ECC71', backgroundColor: 'rgba(46,204,113,0.08)' }}>
               <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: '#2ECC71' }} />
-              Qatar's ESG Intelligence Hub
+              {t('home.hub_badge')}
             </div>
           </div>
 
           {/* Headline */}
           <div className="text-center max-w-4xl mx-auto mb-6">
             <h1 className="font-black leading-[1.05] tracking-tight mb-4" style={{ fontSize: isMobile ? 32 : 52 }}>
-              One Hub.<br />
-              <span style={{ color: '#2ECC71' }}>Three Platforms.</span><br />
-              Complete ESG Coverage.
+              {t('home.hero.title_line1')}<br />
+              <span style={{ color: '#2ECC71' }}>{t('home.hero.title_line2')}</span><br />
+              {t('home.hero.title_line3')}
             </h1>
             <p className="text-lg leading-relaxed max-w-2xl mx-auto" style={{ color: '#8892A4' }}>
-              Ecoveritas Advisory connects Qatar's most comprehensive ESG ecosystem — Ecoreporting for compliance reporting, EcoGap for gap analysis, and EcoStart-up for startup planning. Plus 8 free assessment tools you can use right now.
+              {t('home.hero.subtitle')}
             </p>
           </div>
 

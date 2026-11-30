@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ExternalLink, ArrowRight, BarChart2, FileText, Leaf, TrendingUp, Shield, Award, Target, CheckSquare } from 'lucide-react'
 import api from '../utils/api'
 import { useIsMobile } from '../hooks/useIsMobile'
+import { useTranslation } from 'react-i18next'
 
 const EMERALD = '#2ECC71'
 const TEAL = '#0FA3B1'
@@ -340,6 +341,7 @@ function SectionHeader({ title, subtitle, platform, platformUrl, color }) {
 export default function ToolsPage() {
   const [loadingKey, setLoadingKey] = useState(null)
   const isMobile = useIsMobile()
+  const { t } = useTranslation()
 
   async function handleEcoGapLaunch(toolSlug) {
     setLoadingKey(toolSlug)
@@ -356,9 +358,9 @@ export default function ToolsPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="mb-10">
-        <h1 className="text-2xl font-black text-white mb-2">ESG Assessment Tools</h1>
+        <h1 className="text-2xl font-black text-white mb-2">{t('tools_page.title')}</h1>
         <p className="text-sm" style={{ color: MUTED }}>
-          Free assessments across 8 frameworks. Complete any tool to receive your score and domain breakdown. Full reporting and compliance tools are available on Ecoreporting and EcoGap.
+          {t('tools_page.subtitle')}
         </p>
       </div>
 

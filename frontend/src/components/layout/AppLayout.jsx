@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate, Outlet } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import {
   LayoutDashboard, BarChart2, FileText, Target, Shield, TrendingUp,
   BookOpen, Library, ChevronDown, ChevronRight, Menu, LogOut,
   Leaf, Bell, Search, Settings, Layers, ExternalLink, Mail
 } from 'lucide-react'
 import { useIsMobile } from '../../hooks/useIsMobile'
+import LanguageToggle from '../ui/LanguageToggle'
 
 const NAV = [
   {
@@ -207,6 +209,7 @@ export default function AppLayout() {
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const isMobile = useIsMobile()
+  const { t } = useTranslation()
   const sidebarW = collapsed ? '72px' : '256px'
 
   return (
@@ -273,7 +276,7 @@ export default function AppLayout() {
         <div className="border-t p-3 flex-shrink-0" style={{ borderColor: BORDER }}>
           {!collapsed && (
             <div className="text-xs px-2 py-1.5" style={{ color: MUTED }}>
-              © 2026 Ecoveritas Advisory
+              {t('layout.copyright')}
             </div>
           )}
         </div>
@@ -291,7 +294,7 @@ export default function AppLayout() {
             {!isMobile && (
               <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl border" style={{ borderColor: BORDER, backgroundColor: '#111118' }}>
                 <Search style={{ width: 14, height: 14, color: MUTED }} />
-                <input placeholder="Search tools, guides..." className="bg-transparent text-sm outline-none w-44" style={{ color: '#FFF' }} />
+                <input placeholder={t('layout.search_placeholder')} className="bg-transparent text-sm outline-none w-44" style={{ color: '#FFF' }} />
               </div>
             )}
           </div>
@@ -301,6 +304,7 @@ export default function AppLayout() {
               style={{ borderColor: '#1A1A24', color: '#8892A4' }}>
               Ecoreporting <ExternalLink style={{ width: 12, height: 12 }} />
             </a>
+            <LanguageToggle />
           </div>
         </header>
 

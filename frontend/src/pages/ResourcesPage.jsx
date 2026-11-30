@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { ExternalLink, Download, FileText, Globe } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 const TYPE_ICON = {
   Standard: <FileText className="w-4 h-4" />,
@@ -34,6 +35,7 @@ export default function ResourcesPage() {
   const [sections, setSections] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const { t } = useTranslation()
 
   useEffect(() => {
     const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
@@ -67,16 +69,16 @@ export default function ResourcesPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 py-10">
       <div className="mb-10">
-        <h1 className="text-3xl font-bold text-slate-900 mb-2">Resources & References</h1>
-        <p className="text-gray-500">Official standards, regulatory documents, and reference platforms for ESG compliance in Qatar and globally.</p>
+        <h1 className="text-3xl font-bold text-slate-900 mb-2">{t('resources_page.title')}</h1>
+        <p className="text-gray-500">{t('resources_page.subtitle')}</p>
       </div>
 
       {loading && (
-        <p className="text-gray-400 text-sm py-8 text-center">Loading resources…</p>
+        <p className="text-gray-400 text-sm py-8 text-center">{t('resources_page.loading')}</p>
       )}
 
       {error && (
-        <p className="text-gray-500 text-sm py-8 text-center">Unable to load resources. Please try again later.</p>
+        <p className="text-gray-500 text-sm py-8 text-center">{t('resources_page.error')}</p>
       )}
 
       {!loading && !error && (

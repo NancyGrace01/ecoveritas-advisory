@@ -1,4 +1,5 @@
 import ScrollToTop from './components/ui/ScrollToTop'
+import { useRTL } from './hooks/useRTL'
 import NotFoundPage from './pages/NotFoundPage'
 import { ToastProvider } from './context/ToastContext'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
@@ -31,6 +32,7 @@ function CanvasRedirect() {
 }
 
 export default function App() {
+  useRTL()
   return (
     <BrowserRouter>
       <ToastProvider>
