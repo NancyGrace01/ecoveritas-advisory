@@ -6,6 +6,7 @@
 import { useState } from 'react'
 import { ExternalLink, RefreshCw } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 const EMERALD = '#2ECC71'
 const BG      = '#0A0A0F'
@@ -15,20 +16,23 @@ const BORDER  = '#1E1E2E'
 const MUTED   = '#8892A4'
 const WHITE   = '#FFFFFF'
 
-const SCALE = [
-  { label: 'No',       value: 0   },
-  { label: 'Planning', value: 25  },
-  { label: 'Partial',  value: 50  },
-  { label: 'Mostly',   value: 75  },
-  { label: 'Yes',      value: 100 },
-]
+const SCALE_VALUES = [0, 25, 50, 75, 100]
+const SCALE_KEYS   = ['no', 'planning', 'partial', 'mostly', 'yes']
 
-function getMaturity(score) {
-  if (score >= 80) return { label: 'Leader',     color: EMERALD,   desc: 'Exceptional performance — industry benchmark.' }
-  if (score >= 60) return { label: 'Advanced',   color: '#1ABC9C', desc: 'Strong foundations with competitive advantage.' }
-  if (score >= 40) return { label: 'Developing', color: '#F59E0B', desc: 'Programme in progress — key gaps remain.' }
-  if (score >= 20) return { label: 'Initial',    color: '#E67E22', desc: 'Early-stage awareness — significant opportunity.' }
-  return              { label: 'Laggard',     color: '#EF4444', desc: 'Significant improvements needed.' }
+function getMaturityKey(score) {
+  if (score >= 80) return 'leader'
+  if (score >= 60) return 'advanced'
+  if (score >= 40) return 'developing'
+  if (score >= 20) return 'initial'
+  return 'laggard'
+}
+
+const MATURITY_COLORS = {
+  leader:    EMERALD,
+  advanced:  '#1ABC9C',
+  developing:'#F59E0B',
+  initial:   '#E67E22',
+  laggard:   '#EF4444',
 }
 
 /**
@@ -56,6 +60,7 @@ export default function ESGPulseLayout({
   const [answers,   setAnswers]   = useState({})
   const [submitted, setSubmitted] = useState(false)
   const navigate = useNavigate()
+  const { t } = useTranslation()
 
   function handleLaunch() {
     navigate(ctaUrl)
@@ -75,7 +80,8 @@ export default function ESGPulseLayout({
     sectionScores.reduce((sum, s) => sum + s.score * (s.weight || 1 / sections.length), 0)
   )
 
-  const maturity = getMaturity(totalScore)
+  const maturityKey = getMaturityKey(totalScore)
+  const maturityColor = MATURITY_COLORS[maturityKey]
 
   const setAnswer = (secKey, qi, value) => {
     setAnswers(prev => ({ ...prev, [`${secKey}_${qi}`]: value }))
@@ -115,7 +121,7 @@ export default function ESGPulseLayout({
           borderRadius: 999, backgroundColor: CARD, border: `1px solid ${BORDER}`, marginBottom: 16,
         }}>
           <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: accentColor }} />
-          <span style={{ fontSize: 14, fontWeight: 700, color: WHITE }}>Waiting for {platform} integration</span>
+          <span style={{ fontSize: 14, fontWeight: 700, color: WHITE }}>{t('pulse.waiting_integration', { platform })}</span>
         </div>
         <p style={{ color: MUTED, fontSize: 14, lineHeight: 1.6, margin: 0 }}>{description}</p>
         <button
@@ -132,7 +138,7 @@ export default function ESGPulseLayout({
             cursor: 'pointer',
           }}
         >
-          {ctaLabel}
+          {ctaLabel || t('pulse.start_free_trial')}
         </button>
       </div>
 
@@ -157,10 +163,10 @@ export default function ESGPulseLayout({
                     </div>
                     <div>
                       <div style={{ fontSize: 18, fontWeight: 800, color: WHITE }}>{sec.label}</div>
-                      {sec.weight && <div style={{ fontSize: 12, color: MUTED }}>{Math.round(sec.weight * 100)}% of total score</div>}
+                      {sec.weight && <div style={{ fontSize: 12, color: MUTED }}>{Math.round(sec.weight * 100)}% {t('common.of_total_score')}</div>}
                     </div>
                   </div>
-                  <div style={{ fontSize: 13, color: MUTED }}>{secAnswered}/{sec.questions.length} answered</div>
+                  <div style={{ fontSize: 13, color: MUTED }}>{secAnswered}/{sec.questions.length} {t('common.answered')}</div>
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -172,18 +178,18 @@ export default function ESGPulseLayout({
                           <span style={{ color: MUTED, marginRight: 8 }}>{qi + 1}.</span>{q}
                         </div>
                         <div style={{ display: 'flex', gap: 8 }}>
-                          {SCALE.map(opt => (
-                            <button key={opt.label}
-                              onClick={() => setAnswer(sec.key, qi, opt.value)}
+                          {SCALE_VALUES.map((val, si) => (
+                            <button key={val}
+                              onClick={() => setAnswer(sec.key, qi, val)}
                               style={{
                                 flex: 1, padding: '10px 4px', borderRadius: 8, fontSize: 13,
-                                border: `1px solid ${selected === opt.value ? sec.color : BORDER}`,
-                                backgroundColor: selected === opt.value ? sec.color + '20' : CARD2,
-                                color: selected === opt.value ? sec.color : MUTED,
-                                fontWeight: selected === opt.value ? 700 : 400,
+                                border: `1px solid ${selected === val ? sec.color : BORDER}`,
+                                backgroundColor: selected === val ? sec.color + '20' : CARD2,
+                                color: selected === val ? sec.color : MUTED,
+                                fontWeight: selected === val ? 700 : 400,
                                 cursor: 'pointer', transition: 'all 0.15s',
                               }}>
-                              {opt.label}
+                              {t(`esg_tool.tool.scale.${SCALE_KEYS[si]}`)}
                             </button>
                           ))}
                         </div>
@@ -202,7 +208,7 @@ export default function ESGPulseLayout({
                 background: `linear-gradient(135deg, ${accentColor}, ${accentColor}CC)`,
                 border: 'none', color: '#000', fontSize: 15, fontWeight: 800, cursor: 'pointer',
               }}>
-              Calculate Score →
+              {t('pulse.calculate_score')}
             </button>
             <button onClick={reset}
               style={{ padding: '16px 18px', borderRadius: 12, backgroundColor: CARD2, border: `1px solid ${BORDER}`, cursor: 'pointer' }}>
@@ -218,25 +224,25 @@ export default function ESGPulseLayout({
             {/* Progress */}
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
-                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>Progress</span>
+                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>{t('common.progress')}</span>
                 <span style={{ color: MUTED, fontSize: 13 }}>{answered}/{TOTAL_Q}</span>
               </div>
               <div style={{ height: 6, backgroundColor: CARD2, borderRadius: 3, marginBottom: 6 }}>
                 <div style={{ height: 6, width: `${progress}%`, backgroundColor: accentColor, borderRadius: 3, transition: 'width 0.3s' }} />
               </div>
-              <div style={{ fontSize: 12, color: MUTED }}>{progress}% complete</div>
+              <div style={{ fontSize: 12, color: MUTED }}>{progress}% {t('common.complete')}</div>
             </div>
 
             {/* Score */}
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
-              <div style={{ fontWeight: 700, color: WHITE, fontSize: 15, marginBottom: 14 }}>Your Score</div>
+              <div style={{ fontWeight: 700, color: WHITE, fontSize: 15, marginBottom: 14 }}>{t('common.your_score')}</div>
               <div style={{ background: 'linear-gradient(135deg, #1a0a2e, #0a1a2e)', borderRadius: 14, padding: '24px 20px', textAlign: 'center', marginBottom: 16 }}>
                 <div style={{ fontSize: 56, fontWeight: 900, color: WHITE, lineHeight: 1 }}>{totalScore}</div>
-                <div style={{ fontSize: 18, fontWeight: 700, color: maturity.color, margin: '8px 0 6px' }}>{maturity.label}</div>
-                <div style={{ fontSize: 12, color: MUTED, lineHeight: 1.5 }}>{maturity.desc}</div>
+                <div style={{ fontSize: 18, fontWeight: 700, color: maturityColor, margin: '8px 0 6px' }}>{t(`esg_tool.tool.maturity.${maturityKey}.label`)}</div>
+                <div style={{ fontSize: 12, color: MUTED, lineHeight: 1.5 }}>{t(`esg_tool.tool.maturity.${maturityKey}.desc`)}</div>
               </div>
               <div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: WHITE, marginBottom: 12 }}>Category Scores</div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: WHITE, marginBottom: 12 }}>{t('common.your_score')}</div>
                 {sectionScores.map(s => (
                   <div key={s.key} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -252,7 +258,7 @@ export default function ESGPulseLayout({
             {/* CTA */}
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
               <div style={{ fontSize: 13, color: MUTED, marginBottom: 14, lineHeight: 1.6 }}>
-                Track and improve your score with {platform} — full reporting, benchmarking, and compliance tools.
+                {t('pulse.track_improve', { platform })}
               </div>
               <a href={ctaUrl} target="_blank" rel="noreferrer"
                 style={{
@@ -261,7 +267,7 @@ export default function ESGPulseLayout({
                   background: `linear-gradient(135deg, ${accentColor}, ${accentColor}CC)`,
                   color: '#000', fontWeight: 800, fontSize: 14, textDecoration: 'none',
                 }}>
-                {ctaLabel} <ExternalLink style={{ width: 14, height: 14 }} />
+                {ctaLabel || t('pulse.start_free_trial')} <ExternalLink style={{ width: 14, height: 14 }} />
               </a>
             </div>
           </div>
@@ -272,9 +278,9 @@ export default function ESGPulseLayout({
       {submitted && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 50, backgroundColor: 'rgba(0,0,0,0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 24, padding: 40, maxWidth: 520, width: '100%', textAlign: 'center' }}>
-            <div style={{ fontSize: 64, fontWeight: 900, color: maturity.color, marginBottom: 4 }}>{totalScore}</div>
-            <div style={{ fontSize: 22, fontWeight: 800, color: maturity.color, marginBottom: 8 }}>{maturity.label}</div>
-            <div style={{ fontSize: 14, color: MUTED, marginBottom: 24, lineHeight: 1.6 }}>{maturity.desc}</div>
+            <div style={{ fontSize: 64, fontWeight: 900, color: maturityColor, marginBottom: 4 }}>{totalScore}</div>
+            <div style={{ fontSize: 22, fontWeight: 800, color: maturityColor, marginBottom: 8 }}>{t(`esg_tool.tool.maturity.${maturityKey}.label`)}</div>
+            <div style={{ fontSize: 14, color: MUTED, marginBottom: 24, lineHeight: 1.6 }}>{t(`esg_tool.tool.maturity.${maturityKey}.desc`)}</div>
             <div style={{ backgroundColor: CARD2, borderRadius: 14, padding: 20, marginBottom: 24 }}>
               {sectionScores.map(s => (
                 <div key={s.key} style={{ marginBottom: 14 }}>
@@ -295,11 +301,11 @@ export default function ESGPulseLayout({
                 background: `linear-gradient(135deg, ${accentColor}, ${accentColor}CC)`,
                 color: '#000', fontWeight: 800, fontSize: 15, textDecoration: 'none',
               }}>
-              {ctaLabel} <ExternalLink style={{ width: 15, height: 15 }} />
+              {ctaLabel || t('pulse.start_free_trial')} <ExternalLink style={{ width: 15, height: 15 }} />
             </a>
             <button onClick={() => setSubmitted(false)}
               style={{ fontSize: 13, color: MUTED, background: 'none', border: 'none', cursor: 'pointer' }}>
-              ← Back to assessment
+              {t('pulse.back_to_assessment')}
             </button>
           </div>
         </div>

@@ -12,53 +12,60 @@ import LanguageToggle from '../ui/LanguageToggle'
 const NAV = [
   {
     label: 'ESG Tools',
+    labelKey: 'layout.esg_tools',
     icon: BarChart2,
     children: [
       {
         groupLabel: 'via Ecoreporting',
+        groupKey: 'layout.via_ecoreporting',
         items: [
-          { label: 'ESG Readiness Score',    path: '/tools/esg-readiness',   icon: Target    },
-          { label: 'IFRS S1 & S2 Readiness', path: '/tools/ifrs-readiness',  icon: FileText  },
-          { label: 'Carbon Footprint',        path: '/tools/carbon-footprint',icon: Leaf      },
+          { label: 'ESG Readiness Score',    labelKey: 'layout.esg_readiness_score',   path: '/tools/esg-readiness',   icon: Target    },
+          { label: 'IFRS S1 & S2 Readiness', labelKey: 'layout.ifrs_s1_s2_readiness',  path: '/tools/ifrs-readiness',  icon: FileText  },
+          { label: 'Carbon Footprint',        labelKey: 'layout.carbon_footprint',      path: '/tools/carbon-footprint',icon: Leaf      },
         ]
       },
       {
         groupLabel: 'via EcoGap',
+        groupKey: 'layout.via_ecogap',
         items: [
-          { label: 'QNV2030 Alignment',       path: '/tools/qnv2030',            icon: TrendingUp },
-          { label: 'Environmental Impact',     path: '/tools/eia',                icon: Shield     },
-          { label: 'Corporate Governance',     path: '/tools/corporate-governance',icon: BarChart2  },
-          { label: 'QSE ESG Alignment',        path: '/tools/qse-esg',            icon: Target     },
-          { label: 'ESMS Self Assessment',     path: '/tools/esms',               icon: FileText   },
+          { label: 'QNV2030 Alignment',       labelKey: 'layout.qnv2030_alignment',        path: '/tools/qnv2030',            icon: TrendingUp },
+          { label: 'Environmental Impact',     labelKey: 'layout.environmental_impact',     path: '/tools/eia',                icon: Shield     },
+          { label: 'Corporate Governance',     labelKey: 'layout.corporate_governance',     path: '/tools/corporate-governance',icon: BarChart2  },
+          { label: 'QSE ESG Alignment',        labelKey: 'layout.qse_esg_alignment',        path: '/tools/qse-esg',            icon: Target     },
+          { label: 'ESMS Self Assessment',     labelKey: 'layout.esms_self_assessment',     path: '/tools/esms',               icon: FileText   },
         ]
       },
     ]
   },
   {
     label: 'Strategic Canvases',
+    labelKey: 'layout.strategic_canvases',
     icon: Layers,
     canvases: true,
     children: [
-      { label: 'All Canvases',         url: 'https://ecostart-up.vercel.app/canvases',                       icon: Layers    },
-      { label: 'Business & Startup',   url: 'https://ecostart-up.vercel.app/canvases?category=business',    icon: Target    },
-      { label: 'Strategy & Analysis',  url: 'https://ecostart-up.vercel.app/canvases?category=strategy',    icon: TrendingUp },
-      { label: 'ESG & Sustainability', url: 'https://ecostart-up.vercel.app/canvases?category=esg',         icon: Leaf      },
+      { label: 'All Canvases',         labelKey: 'layout.all_canvases',         url: 'https://ecostart-up.vercel.app/canvases',                       icon: Layers    },
+      { label: 'Business & Startup',   labelKey: 'layout.business_startup',     url: 'https://ecostart-up.vercel.app/canvases?category=business',    icon: Target    },
+      { label: 'Strategy & Analysis',  labelKey: 'layout.strategy_analysis',    url: 'https://ecostart-up.vercel.app/canvases?category=strategy',    icon: TrendingUp },
+      { label: 'ESG & Sustainability', labelKey: 'layout.esg_sustainability',  url: 'https://ecostart-up.vercel.app/canvases?category=esg',         icon: Leaf      },
     ],
   },
   {
     label: 'Guides & Learning',
+    labelKey: 'layout.guides_learning',
     icon: BookOpen,
     single: true,
     path: '/guides',
   },
   {
     label: 'Resources',
+    labelKey: 'layout.resources',
     icon: Library,
     single: true,
     path: '/resources',
   },
   {
     label: 'Contact Us',
+    labelKey: 'layout.contact_us',
     icon: Mail,
     single: true,
     path: '/contact',
@@ -73,6 +80,7 @@ const MUTED = '#8892A4'
 function NavItem({ item, collapsed, onClose }) {
   const location = useLocation()
   const [open, setOpen] = useState(false)
+  const { t } = useTranslation()
 
   // ── Strategic Canvases dropdown (external links) ──
   if (item.canvases) {
@@ -88,7 +96,7 @@ function NavItem({ item, collapsed, onClose }) {
           <Icon style={{ width: 17, height: 17, flexShrink: 0 }} />
           {!collapsed && (
             <>
-              <span className="text-sm font-medium flex-1 text-left">{item.label}</span>
+              <span className="text-sm font-medium flex-1 text-left">{t(item.labelKey)}</span>
               {open
                 ? <ChevronDown style={{ width: 13, height: 13 }} />
                 : <ChevronRight style={{ width: 13, height: 13 }} />}
@@ -124,7 +132,7 @@ function NavItem({ item, collapsed, onClose }) {
                     <div className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-4 rounded-full" style={{ backgroundColor: EMERALD }} />
                   )}
                   <ChildIcon style={{ width: 13, height: 13, flexShrink: 0 }} />
-                  <span className="flex-1">{child.label}</span>
+                  <span className="flex-1">{t(child.labelKey)}</span>
                   <ExternalLink style={{ width: 10, height: 10, opacity: 0.5 }} />
                 </a>
               )
@@ -149,7 +157,7 @@ function NavItem({ item, collapsed, onClose }) {
           <Icon style={{ width: 17, height: 17, flexShrink: 0 }} />
           {!collapsed && (
             <>
-              <span className="text-sm font-medium flex-1 text-left">{item.label}</span>
+              <span className="text-sm font-medium flex-1 text-left">{t(item.labelKey)}</span>
               {open ? <ChevronDown style={{ width: 13, height: 13 }} /> : <ChevronRight style={{ width: 13, height: 13 }} />}
             </>
           )}
@@ -159,7 +167,7 @@ function NavItem({ item, collapsed, onClose }) {
             {item.children.map(group => (
               <div key={group.groupLabel} className="mb-2">
                 <p className="text-xs font-bold uppercase tracking-wider px-2 py-1" style={{ color: EMERALD + '99' }}>
-                  {group.groupLabel}
+                  {t(group.groupKey)}
                 </p>
                 {group.items.map(child => {
                   const isChildActive = location.pathname === child.path
@@ -172,7 +180,7 @@ function NavItem({ item, collapsed, onClose }) {
                       onMouseEnter={e => { if (!isChildActive) { e.currentTarget.style.color = '#FFF'; e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.04)' } }}
                       onMouseLeave={e => { if (!isChildActive) { e.currentTarget.style.color = MUTED; e.currentTarget.style.backgroundColor = 'transparent' } }}>
                       <ChildIcon style={{ width: 13, height: 13, flexShrink: 0 }} />
-                      {child.label}
+                      {t(child.labelKey)}
                     </Link>
                   )
                 })}
@@ -189,7 +197,7 @@ function NavItem({ item, collapsed, onClose }) {
     const isActive = location.pathname === item.path || location.pathname.startsWith(item.path + '/')
     const Icon = item.icon
     return (
-      <Link to={item.path} title={collapsed ? item.label : ''}
+      <Link to={item.path} title={collapsed ? t(item.labelKey) : ''}
         className="flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all relative"
         onClick={() => onClose && onClose()}
         style={{ backgroundColor: isActive ? 'rgba(46,204,113,0.1)' : 'transparent', color: isActive ? EMERALD : MUTED }}
@@ -197,7 +205,7 @@ function NavItem({ item, collapsed, onClose }) {
         onMouseLeave={e => { if (!isActive) { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = MUTED } }}>
         {isActive && !collapsed && <div className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-full" style={{ backgroundColor: EMERALD }} />}
         <Icon style={{ width: 17, height: 17, flexShrink: 0 }} />
-        {!collapsed && <span className="text-sm font-medium truncate">{item.label}</span>}
+        {!collapsed && <span className="text-sm font-medium truncate">{t(item.labelKey)}</span>}
       </Link>
     )
   }
@@ -252,7 +260,7 @@ export default function AppLayout() {
           {/* Eco Ecosystem quick links */}
           {!collapsed && (
             <div className="mt-4 pt-4 border-t" style={{ borderColor: BORDER }}>
-              <p className="text-xs font-bold uppercase tracking-wider px-3 mb-2" style={{ color: MUTED }}>Eco Ecosystem</p>
+              <p className="text-xs font-bold uppercase tracking-wider px-3 mb-2" style={{ color: MUTED }}>{t('layout.eco_ecosystem_title')}</p>
               {[
                 { label: 'Ecoreporting', url: 'https://ecoreporting.org', color: EMERALD },
                 { label: 'EcoGap Analyzer', url: 'https://eco-gap-analyzer-eo0e.onrender.com/', color: '#0FA3B1' },

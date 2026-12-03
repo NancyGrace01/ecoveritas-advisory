@@ -6,6 +6,7 @@ import PreviewModal from '../ui/PreviewModal'
 import { exportToolReportPDF } from '../../utils/exportUtils'
 import { exportToolResultExcel, exportCarbonFootprintExcel } from '../../utils/excelUtils'
 import { useAuth } from '../../context/AuthContext'
+import { useTranslation } from 'react-i18next'
 
 const COLORS = ['#2ECC71','#1ABC9C','#3498DB','#9B59B6','#E67E22','#E74C3C','#F39C12','#27AE60']
 
@@ -28,6 +29,7 @@ function normalizeResult(result) {
 
 export default function ScoreDashboard({ result: rawResult, toolName, accent = 'emerald' }) {
   const { user } = useAuth()
+  const { t } = useTranslation()
   const [previewOpen, setPreviewOpen] = useState(false)
   const [exporting, setExporting] = useState(false)
   const [exportingXlsx, setExportingXlsx] = useState(false)
@@ -87,7 +89,7 @@ export default function ScoreDashboard({ result: rawResult, toolName, accent = '
               <div className={`text-5xl font-bold mb-1 ${accentText}`}>
                 {domain_scores?.total?.toLocaleString()} <span className="text-2xl">kg CO₂e</span>
               </div>
-              <p className="text-gray-300">Total Carbon Footprint</p>
+              <p className="text-gray-300">{t('score_dashboard.total_carbon')}</p>
             </div>
           ) : (
             <div>
@@ -107,7 +109,7 @@ export default function ScoreDashboard({ result: rawResult, toolName, accent = '
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="bg-white rounded-2xl border border-gray-100 p-6">
               <h3 className="font-semibold text-slate-800 mb-4 flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-emerald-500" /> Domain Breakdown
+                <TrendingUp className="w-5 h-5 text-emerald-500" /> {t('score_dashboard.domain_breakdown')}
               </h3>
               <ResponsiveContainer width="100%" height={260}>
                 <BarChart data={domainData} layout="vertical" margin={{ left: 10, right: 20 }}>
@@ -121,12 +123,12 @@ export default function ScoreDashboard({ result: rawResult, toolName, accent = '
               </ResponsiveContainer>
             </div>
             <div className="bg-white rounded-2xl border border-gray-100 p-6">
-              <h3 className="font-semibold text-slate-800 mb-4">Radar View</h3>
+              <h3 className="font-semibold text-slate-800 mb-4">{t('score_dashboard.radar_view')}</h3>
               <ResponsiveContainer width="100%" height={260}>
                 <RadarChart data={domainData}>
                   <PolarGrid />
                   <PolarAngleAxis dataKey="short" tick={{ fontSize: 10 }} />
-                  <Radar name="Score" dataKey="value" stroke={accentStroke} fill={accentStroke} fillOpacity={0.3} />
+                  <Radar name={t('score_dashboard.score')} dataKey="value" stroke={accentStroke} fill={accentStroke} fillOpacity={0.3} />
                 </RadarChart>
               </ResponsiveContainer>
             </div>
@@ -136,7 +138,7 @@ export default function ScoreDashboard({ result: rawResult, toolName, accent = '
         {/* Carbon scopes */}
         {isCarbonTool && (
           <div className="bg-white rounded-2xl border border-gray-100 p-6">
-            <h3 className="font-semibold text-slate-800 mb-4">Emissions by Scope</h3>
+            <h3 className="font-semibold text-slate-800 mb-4">{t('score_dashboard.emissions_by_scope')}</h3>
             <div className="grid grid-cols-3 gap-4 mb-6">
               {[['Scope 1', domain_scores.scope1, '#E74C3C'],
                 ['Scope 2', domain_scores.scope2, '#E67E22'],
@@ -154,7 +156,7 @@ export default function ScoreDashboard({ result: rawResult, toolName, accent = '
         {improvement_tips?.length > 0 && (
           <div className="bg-white rounded-2xl border border-gray-100 p-6">
             <h3 className="font-semibold text-slate-800 mb-4 flex items-center gap-2">
-              <Lightbulb className="w-5 h-5 text-amber-500" /> Improvement Tips
+              <Lightbulb className="w-5 h-5 text-amber-500" /> {t('score_dashboard.improvement_tips')}
             </h3>
             <ul className="space-y-3">
               {improvement_tips.map((tip, i) => (
@@ -171,15 +173,15 @@ export default function ScoreDashboard({ result: rawResult, toolName, accent = '
         <div className="flex flex-wrap justify-end gap-3">
           <button onClick={() => setPreviewOpen(true)}
             className="flex items-center gap-2 border border-gray-200 hover:bg-gray-50 text-slate-700 font-semibold px-5 py-2.5 rounded-xl transition-colors">
-            <Eye className="w-4 h-4" /> Preview Report
+            <Eye className="w-4 h-4" /> {t('score_dashboard.preview_report')}
           </button>
           <button onClick={handleExportExcel} disabled={exportingXlsx}
             className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-semibold px-5 py-2.5 rounded-xl transition-colors">
-            <FileSpreadsheet className="w-4 h-4" /> {exportingXlsx ? 'Exporting...' : 'Excel'}
+            <FileSpreadsheet className="w-4 h-4" /> {exportingXlsx ? t('score_dashboard.exporting') : t('score_dashboard.excel')}
           </button>
           <button onClick={handleExportPDF} disabled={exporting}
             className={`flex items-center gap-2 disabled:opacity-50 text-white font-semibold px-5 py-2.5 rounded-xl transition-colors ${accentBtn}`}>
-            <Download className="w-4 h-4" /> {exporting ? 'Exporting...' : 'PDF Report'}
+            <Download className="w-4 h-4" /> {exporting ? t('score_dashboard.exporting') : t('score_dashboard.pdf_report')}
           </button>
         </div>
       </div>

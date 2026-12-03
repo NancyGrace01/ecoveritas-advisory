@@ -385,6 +385,7 @@ function IFRSAssessmentTool() {
 
   const totalScore = Math.round(sectionScores.reduce((sum, s) => sum + s.score * s.weight, 0))
   const maturity = getMaturity(totalScore)
+  const maturityKey = totalScore >= 81 ? 'advanced' : totalScore >= 61 ? 'strong' : totalScore >= 41 ? 'developing' : totalScore >= 21 ? 'early' : 'critical'
 
   const setAnswer = (secKey, qi, value) =>
     setAnswers(prev => ({ ...prev, [`${secKey}_${qi}`]: value }))
@@ -422,7 +423,7 @@ function IFRSAssessmentTool() {
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
                 <span style={{ fontSize: 12, color: MUTED }}>{progress}% {t('common.complete')}</span>
-                <span style={{ fontSize: 20, fontWeight: 900, color: maturity.color }}>{totalScore} <span style={{ fontSize: 11, fontWeight: 600 }}>{maturity.label}</span></span>
+                <span style={{ fontSize: 20, fontWeight: 900, color: maturity.color }}>{totalScore} <span style={{ fontSize: 11, fontWeight: 600 }}>{t(`ifrs_tool.tool.maturity.${totalScore >= 80 ? 'advanced' : totalScore >= 60 ? 'strong' : totalScore >= 40 ? 'developing' : totalScore >= 20 ? 'early' : 'critical'}.label`)}</span></span>
               </div>
             </div>
           </div>
@@ -446,7 +447,7 @@ function IFRSAssessmentTool() {
                       <Icon style={{ width: 18, height: 18, color: sec.color }} />
                     </div>
                     <div>
-                      <div style={{ fontSize: 18, fontWeight: 800, color: WHITE }}>{sec.label}</div>
+                      <div style={{ fontSize: 18, fontWeight: 800, color: WHITE }}>{t(`ifrs_tool.tool.sections.${sec.key}.label`)}</div>
                       <div style={{ fontSize: 12, color: MUTED }}>{Math.round(sec.weight * 100)}% {t('common.of_total_score')}</div>
                     </div>
                   </div>
@@ -522,8 +523,8 @@ function IFRSAssessmentTool() {
                 <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{t('common.out_of_100')}</div>
               </div>
               <div style={{ backgroundColor: maturity.color + '15', borderRadius: 10, padding: '10px 14px', marginBottom: 16, border: `1px solid ${maturity.color}30` }}>
-                <div style={{ fontSize: 12, fontWeight: 700, color: maturity.color }}>{maturity.label}</div>
-                <div style={{ fontSize: 11, color: MUTED, marginTop: 4, lineHeight: 1.4 }}>{maturity.desc}</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: maturity.color }}>{t(`ifrs_tool.tool.maturity.${maturityKey}.label`)}</div>
+                <div style={{ fontSize: 11, color: MUTED, marginTop: 4, lineHeight: 1.4 }}>{t(`ifrs_tool.tool.maturity.${maturityKey}.desc`)}</div>
               </div>
 
               {/* Domain bars */}
@@ -531,7 +532,7 @@ function IFRSAssessmentTool() {
                 {sectionScores.map(s => (
                   <div key={s.key}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                      <span style={{ fontSize: 11, color: MUTED }}>{s.label}</span>
+                      <span style={{ fontSize: 11, color: MUTED }}>{t(`ifrs_tool.tool.sections.${s.key}.label`)}</span>
                       <span style={{ fontSize: 11, fontWeight: 700, color: s.color }}>{s.score}</span>
                     </div>
                     <div style={{ height: 4, backgroundColor: CARD2, borderRadius: 2 }}>
@@ -567,9 +568,9 @@ function IFRSAssessmentTool() {
               <div style={{ fontSize: 72, fontWeight: 900, color: maturity.color, lineHeight: 1 }}>{totalScore}</div>
               <div style={{ fontSize: 14, color: MUTED, margin: '8px 0 12px' }}>{t('common.out_of_100')}</div>
               <div style={{ display: 'inline-block', backgroundColor: maturity.color + '15', borderRadius: 20, padding: '6px 20px', border: `1px solid ${maturity.color}30` }}>
-                <span style={{ fontSize: 13, fontWeight: 800, color: maturity.color }}>{maturity.label}</span>
+                <span style={{ fontSize: 13, fontWeight: 800, color: maturity.color }}>{t(`ifrs_tool.tool.maturity.${maturityKey}.label`)}</span>
               </div>
-              <p style={{ fontSize: 13, color: MUTED, marginTop: 12, lineHeight: 1.5 }}>{maturity.desc}</p>
+              <p style={{ fontSize: 13, color: MUTED, marginTop: 12, lineHeight: 1.5 }}>{t(`ifrs_tool.tool.maturity.${maturityKey}.desc`)}</p>
             </div>
 
             {/* Domain breakdown */}
@@ -578,7 +579,7 @@ function IFRSAssessmentTool() {
               {sectionScores.map(s => (
                 <div key={s.key} style={{ marginBottom: 14 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-                    <span style={{ fontSize: 13, fontWeight: 600, color: WHITE }}>{s.label}</span>
+                    <span style={{ fontSize: 13, fontWeight: 600, color: WHITE }}>{t(`ifrs_tool.tool.sections.${s.key}.label`)}</span>
                     <span style={{ fontSize: 13, fontWeight: 700, color: s.color }}>{s.score}/100</span>
                   </div>
                   <div style={{ height: 8, backgroundColor: CARD2, borderRadius: 4 }}>
