@@ -136,23 +136,23 @@ function ToolIllustration({ type }) {
 
 const ECOREPORTING_TOOLS = [
   {
-    key: 'esg-readiness', name: 'ESG Readiness Score', illustration: 'esg', color: EMERALD,
-    badge: 'Assessment', time: '8 min',
-    desc: 'Score your ESG maturity across E, S, and G dimensions with weighted domain breakdown.',
+    key: 'esg-readiness', nameKey: 'tools_page.tools.esg_readiness.name', illustration: 'esg', color: EMERALD,
+    badgeKey: 'tools_page.assessment_badge', time: '8 min',
+    descKey: 'tools_page.tools.esg_readiness.desc',
     tags: ['GRI', 'IFRS S1', 'QSE'],
     path: '/tools/esg-readiness',
   },
   {
-    key: 'ifrs-readiness', name: 'IFRS S1 & S2 Readiness', illustration: 'ifrs', color: EMERALD,
-    badge: 'Assessment', time: '10 min',
-    desc: 'Evaluate disclosure readiness for IFRS S1 General Sustainability and S2 Climate Standards.',
+    key: 'ifrs-readiness', nameKey: 'tools_page.tools.ifrs_readiness.name', illustration: 'ifrs', color: EMERALD,
+    badgeKey: 'tools_page.assessment_badge', time: '10 min',
+    descKey: 'tools_page.tools.ifrs_readiness.desc',
     tags: ['IFRS S1', 'IFRS S2', 'TCFD'],
     path: '/tools/ifrs-readiness',
   },
   {
-    key: 'carbon-footprint', name: 'Carbon Footprint Calculator', illustration: 'carbon', color: EMERALD,
-    badge: 'Calculator', time: '5 min',
-    desc: 'Calculate Scope 1, 2, and 3 GHG emissions using Qatar-adapted DEFRA 2024 emission factors.',
+    key: 'carbon-footprint', nameKey: 'tools_page.tools.carbon_footprint.name', illustration: 'carbon', color: EMERALD,
+    badgeKey: 'tools_page.calculator_badge', time: '5 min',
+    descKey: 'tools_page.tools.carbon_footprint.desc',
     tags: ['Scope 1', 'Scope 2', 'Scope 3'],
     path: '/tools/carbon-footprint',
   },
@@ -160,39 +160,39 @@ const ECOREPORTING_TOOLS = [
 
 const ECOGAP_TOOLS = [
   {
-    key: 'qnv2030', name: 'QNV 2030 Alignment Score', illustration: 'qnv', color: TEAL,
-    badge: 'Assessment', time: '6 min',
-    desc: 'Measure alignment with Qatar National Vision 2030 across all four development pillars.',
+    key: 'qnv2030', nameKey: 'tools_page.tools.qnv2030.name', illustration: 'qnv', color: TEAL,
+    badgeKey: 'tools_page.assessment_badge', time: '6 min',
+    descKey: 'tools_page.tools.qnv2030.desc',
     tags: ['QNV 2030', 'Qatar'],
     path: '/tools/qnv2030',
   },
   {
-    key: 'eia', name: 'Environmental Impact Assessment Score', illustration: 'eia', color: TEAL,
-    badge: 'Assessment', time: '8 min',
-    desc: 'Score your EIA process quality across governance, stakeholder consultation, and mitigation.',
+    key: 'eia', nameKey: 'tools_page.tools.eia.name', illustration: 'eia', color: TEAL,
+    badgeKey: 'tools_page.assessment_badge', time: '8 min',
+    descKey: 'tools_page.tools.eia.desc',
     tags: ['EIA', 'IFC Standards'],
     path: '/tools/eia',
   },
   {
-    key: 'corporate-governance', name: 'Corporate Governance Index', illustration: 'governance', color: TEAL,
-    badge: 'Assessment', time: '10 min',
-    desc: 'Assess board structure, oversight, risk management, and disclosure against QSE and QFCRA standards.',
+    key: 'corporate-governance', nameKey: 'tools_page.tools.corporate_governance.name', illustration: 'governance', color: TEAL,
+    badgeKey: 'tools_page.assessment_badge', time: '10 min',
+    descKey: 'tools_page.tools.corporate_governance.desc',
     tags: ['QSE', 'QFCRA', 'Governance'],
     path: '/tools/corporate-governance',
     isNew: true,
   },
   {
-    key: 'qse-esg', name: 'QSE ESG Alignment & Readiness', illustration: 'qse', color: TEAL,
-    badge: 'Assessment', time: '10 min',
-    desc: 'Evaluate readiness against Qatar Stock Exchange ESG Disclosure Guidelines across all pillars.',
+    key: 'qse-esg', nameKey: 'tools_page.tools.qse_esg.name', illustration: 'qse', color: TEAL,
+    badgeKey: 'tools_page.assessment_badge', time: '10 min',
+    descKey: 'tools_page.tools.qse_esg.desc',
     tags: ['QSE', 'ESG Disclosure'],
     path: '/tools/qse-esg',
     isNew: true,
   },
   {
-    key: 'esms', name: 'ESMS Self Assessment', illustration: 'esms', color: TEAL,
-    badge: 'Assessment', time: '12 min',
-    desc: 'Assess your Environmental and Social Management System maturity aligned to IFC Performance Standards.',
+    key: 'esms', nameKey: 'tools_page.tools.esms.name', illustration: 'esms', color: TEAL,
+    badgeKey: 'tools_page.assessment_badge', time: '12 min',
+    descKey: 'tools_page.tools.esms.desc',
     tags: ['ESMS', 'IFC', 'E&S Risk'],
     path: '/tools/esms',
     isNew: true,
@@ -217,6 +217,7 @@ const ECOGAP_SLUG_MAP = {
 }
 
 function ToolCard({ tool }) {
+  const { t } = useTranslation()
   return (
     <Link to={tool.path}
       className="group rounded-2xl border overflow-hidden flex flex-col transition-all duration-200"
@@ -232,17 +233,17 @@ function ToolCard({ tool }) {
         <div className="absolute top-3 right-3 flex gap-1.5">
           {tool.isNew && (
             <span className="text-xs font-black px-2 py-0.5 rounded-full"
-              style={{ backgroundColor: '#F59E0B20', color: '#F59E0B' }}>NEW</span>
+              style={{ backgroundColor: '#F59E0B20', color: '#F59E0B' }}>{t('tools_page.new_badge')}</span>
           )}
           <span className="text-xs font-semibold px-2 py-0.5 rounded-full"
-            style={{ backgroundColor: tool.color + '20', color: tool.color }}>{tool.badge}</span>
+            style={{ backgroundColor: tool.color + '20', color: tool.color }}>{t(tool.badgeKey)}</span>
         </div>
       </div>
 
       {/* Content */}
       <div className="p-4 flex flex-col flex-1">
-        <h3 className="font-bold text-white text-sm mb-1.5 group-hover:text-opacity-90">{tool.name}</h3>
-        <p className="text-xs leading-relaxed mb-3 flex-1" style={{ color: MUTED }}>{tool.desc}</p>
+        <h3 className="font-bold text-white text-sm mb-1.5 group-hover:text-opacity-90">{t(tool.nameKey)}</h3>
+        <p className="text-xs leading-relaxed mb-3 flex-1" style={{ color: MUTED }}>{t(tool.descKey)}</p>
         <div className="flex flex-wrap gap-1 mb-3">
           {tool.tags.map(tag => (
             <span key={tag} className="text-xs px-2 py-0.5 rounded-full"
@@ -252,7 +253,7 @@ function ToolCard({ tool }) {
         <div className="flex items-center justify-between">
           <span className="text-xs" style={{ color: MUTED }}>~{tool.time}</span>
           <span className="text-xs font-semibold flex items-center gap-1" style={{ color: tool.color }}>
-            Start free <ArrowRight style={{ width: 11, height: 11 }} />
+            {t('tools_page.start_free')} <ArrowRight style={{ width: 11, height: 11 }} />
           </span>
         </div>
       </div>
@@ -260,11 +261,8 @@ function ToolCard({ tool }) {
   )
 }
 
-/**
- * EcoGapToolCard — identical visually to ToolCard, but renders a button
- * instead of a Link so clicking calls the launch-url API endpoint.
- */
 function EcoGapToolCard({ tool, isLoading, onLaunch }) {
+  const { t } = useTranslation()
   return (
     <div
       className="group rounded-2xl border overflow-hidden flex flex-col transition-all duration-200"
@@ -280,7 +278,7 @@ function EcoGapToolCard({ tool, isLoading, onLaunch }) {
         <div className="absolute top-3 right-3 flex gap-1.5">
           {tool.isNew && (
             <span className="text-xs font-black px-2 py-0.5 rounded-full"
-              style={{ backgroundColor: '#F59E0B20', color: '#F59E0B' }}>NEW</span>
+              style={{ backgroundColor: '#F59E0B20', color: '#F59E0B' }}>{t('tools_page.new_badge')}</span>
           )}
           <span className="text-xs font-semibold px-2 py-0.5 rounded-full"
             style={{ backgroundColor: tool.color + '20', color: tool.color }}>{tool.badge}</span>
@@ -312,7 +310,7 @@ function EcoGapToolCard({ tool, isLoading, onLaunch }) {
             className="text-xs font-semibold flex items-center gap-1"
           >
             <span style={{ color: tool.color }}>
-              {isLoading ? 'Loading…' : 'Start free'}
+              {isLoading ? t('tools_page.loading') : t('tools_page.start_free')}
             </span>
             {!isLoading && <ArrowRight style={{ width: 11, height: 11, color: tool.color }} />}
           </button>
@@ -323,6 +321,7 @@ function EcoGapToolCard({ tool, isLoading, onLaunch }) {
 }
 
 function SectionHeader({ title, subtitle, platform, platformUrl, color }) {
+  const { t } = useTranslation()
   return (
     <div className="flex items-start justify-between mb-5">
       <div>
@@ -332,7 +331,7 @@ function SectionHeader({ title, subtitle, platform, platformUrl, color }) {
       <a href={platformUrl} target="_blank" rel="noreferrer"
         className="hidden sm:flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full border transition-colors flex-shrink-0"
         style={{ borderColor: color + '40', color, backgroundColor: color + '10' }}>
-        Visit {platform} <ExternalLink style={{ width: 10, height: 10 }} />
+        {t('tools_page.visit')} {platform} <ExternalLink style={{ width: 10, height: 10 }} />
       </a>
     </div>
   )
@@ -367,8 +366,8 @@ export default function ToolsPage() {
       {/* Ecoreporting Tools */}
       <div className="mb-10">
         <SectionHeader
-          title="Ecoreporting Tools"
-          subtitle="ESG scoring, IFRS readiness, and carbon measurement — results redirect to Ecoreporting for full reporting."
+          title={t('tools_page.ecoreporting_section_title')}
+          subtitle={t('tools_page.ecoreporting_section_subtitle')}
           platform="Ecoreporting"
           platformUrl="https://ecoreporting.org"
           color={EMERALD}
@@ -384,8 +383,8 @@ export default function ToolsPage() {
       {/* EcoGap Tools */}
       <div className="mb-10">
         <SectionHeader
-          title="EcoGap Analyzer Tools"
-          subtitle="Qatar-specific assessments for QNV 2030, QSE compliance, EIA, corporate governance, and ESMS — results redirect to EcoGap."
+          title={t('tools_page.ecogap_section_title')}
+          subtitle={t('tools_page.ecogap_section_subtitle')}
           platform="EcoGap Analyzer"
           platformUrl="https://eco-gap-analyzer-eo0e.onrender.com/"
           color={TEAL}
@@ -409,13 +408,13 @@ export default function ToolsPage() {
       <div>
         <div className="flex items-start justify-between mb-5">
           <div>
-            <h2 className="text-lg font-black text-white mb-0.5">Strategic Planning Canvases</h2>
-            <p className="text-sm" style={{ color: MUTED }}>25+ visual planning canvases — available on EcoStart-up platform.</p>
+            <h2 className="text-lg font-black text-white mb-0.5">{t('tools_page.canvases_section_title')}</h2>
+            <p className="text-sm" style={{ color: MUTED }}>{t('tools_page.canvases_section_subtitle')}</p>
           </div>
           <a href="https://ecostart-up.vercel.app/canvases" target="_blank" rel="noreferrer"
             className="hidden sm:flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full border transition-colors flex-shrink-0"
             style={{ borderColor: '#3B82F640', color: '#3B82F6', backgroundColor: '#3B82F610' }}>
-            Browse on EcoStart-up <ExternalLink style={{ width: 10, height: 10 }} />
+            {t('tools_page.browse_on_ecostartup')} <ExternalLink style={{ width: 10, height: 10 }} />
           </a>
         </div>
         <div className="rounded-2xl border overflow-hidden" style={{ backgroundColor: CARD, borderColor: BORDER }}>
@@ -424,26 +423,20 @@ export default function ToolsPage() {
               <div className="h-32 mb-4">
                 <ToolIllustration type="canvases" />
               </div>
-              <h3 className="font-bold text-white mb-2">25+ Visual Strategy Canvases</h3>
+              <h3 className="font-bold text-white mb-2">{t('tools_page.canvases_title_big')}</h3>
               <p className="text-sm mb-4" style={{ color: MUTED }}>
-                Business Model Canvas, Lean Canvas, TOWS Matrix, SWOT, PESTEL, Value Proposition Canvas, and 19 more — including ESG-specific canvases built for Qatar.
+                {t('tools_page.canvases_description')}
               </p>
               <a href="https://ecostart-up.vercel.app/canvases" target="_blank" rel="noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-black"
                 style={{ backgroundColor: '#3B82F6', color: '#FFF' }}>
-                Browse All Canvases <ExternalLink style={{ width: 14, height: 14 }} />
+                {t('tools_page.browse_all_canvases')} <ExternalLink style={{ width: 14, height: 14 }} />
               </a>
             </div>
             <div className="p-6">
-              <p className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: MUTED }}>Available Canvases Include</p>
+              <p className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: MUTED }}>{t('tools_page.available_canvases_title')}</p>
               <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)', gap: 8 }}>
-                {[
-                  'Business Model Canvas', 'Lean Canvas', 'Startup Canvas',
-                  'Value Proposition Canvas', 'TOWS Matrix', 'SWOT Analysis',
-                  'PESTEL Analysis', 'Materiality Matrix', 'ESG Business Model Canvas',
-                  'Stakeholder IRO Assessment', 'Pitch Canvas', 'Balanced Scorecard',
-                  '+ 13 more','',
-                ].filter(Boolean).map((name, i) => (
+                {t('tools_page.canvases_list', { returnObjects: true }).map((name, i) => (
                   <div key={i} className="flex items-center gap-2 text-xs" style={{ color: MUTED }}>
                     <div className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: '#3B82F6' }} />
                     {name}

@@ -34,7 +34,8 @@
     "strategy_analysis": "Strategy & Analysis",
     "esg_sustainability": "ESG & Sustainability",
     "search_placeholder": "Search tools, guides...",
-    "copyright": "© 2026 Ecoveritas Advisory"
+    "copyright": "© 2026 Ecoveritas Advisory",
+    "eco_ecosystem_title": "Eco Ecosystem"
   },
   "home": {
     "hub_badge": "Qatar's ESG Intelligence Hub",
@@ -157,21 +158,73 @@
   "tools_page": {
     "title": "ESG Assessment Tools",
     "subtitle": "Free assessments across 8 frameworks. Complete any tool to receive your score and domain breakdown. Full reporting and compliance tools are available on Ecoreporting and EcoGap.",
-    "ecoreporting_tools": "Ecoreporting Tools",
-    "ecoreporting_subtitle": "ESG scoring, IFRS readiness, and carbon measurement — results redirect to Ecoreporting for full reporting.",
-    "ecogap_tools": "EcoGap Analyzer Tools",
-    "ecogap_subtitle": "Qatar-specific assessments for QNV 2030, QSE compliance, EIA, corporate governance, and ESMS — results redirect to EcoGap.",
-    "canvases_title": "Strategic Planning Canvases",
-    "canvases_subtitle": "25+ visual planning canvases — available on EcoStart-up platform.",
-    "canvases_desc": "Business Model Canvas, Lean Canvas, TOWS Matrix, SWOT, PESTEL, Value Proposition Canvas, and 19 more — including ESG-specific canvases built for Qatar.",
-    "browse_canvases": "Browse All Canvases",
-    "available_canvases": "Available Canvases Include",
+    "ecoreporting_section_title": "Ecoreporting Tools",
+    "ecoreporting_section_subtitle": "ESG scoring, IFRS readiness, and carbon measurement — results redirect to Ecoreporting for full reporting.",
+    "ecogap_section_title": "EcoGap Analyzer Tools",
+    "ecogap_section_subtitle": "Qatar-specific assessments for QNV 2030, QSE compliance, EIA, corporate governance, and ESMS — results redirect to EcoGap.",
+    "canvases_section_title": "Strategic Planning Canvases",
+    "canvases_section_subtitle": "25+ visual planning canvases — available on EcoStart-up platform.",
+    "canvases_description": "Business Model Canvas, Lean Canvas, TOWS Matrix, SWOT, PESTEL, Value Proposition Canvas, and 19 more — including ESG-specific canvases built for Qatar.",
+    "browse_all_canvases": "Browse All Canvases",
+    "available_canvases_title": "Available Canvases Include",
     "visit": "Visit",
     "start_free": "Start free",
     "loading": "Loading…",
     "new_badge": "NEW",
     "assessment_badge": "Assessment",
-    "calculator_badge": "Calculator"
+    "calculator_badge": "Calculator",
+    "browse_on_ecostartup": "Browse on EcoStart-up",
+    "tools": {
+      "esg_readiness": {
+        "name": "ESG Readiness Score",
+        "desc": "Score your ESG maturity across E, S, and G dimensions with weighted domain breakdown."
+      },
+      "ifrs_readiness": {
+        "name": "IFRS S1 & S2 Readiness",
+        "desc": "Evaluate disclosure readiness for IFRS S1 General Sustainability and S2 Climate Standards."
+      },
+      "carbon_footprint": {
+        "name": "Carbon Footprint Calculator",
+        "desc": "Calculate Scope 1, 2, and 3 GHG emissions using Qatar-adapted DEFRA 2024 emission factors."
+      },
+      "qnv2030": {
+        "name": "QNV 2030 Alignment Score",
+        "desc": "Measure alignment with Qatar National Vision 2030 across all four development pillars."
+      },
+      "eia": {
+        "name": "Environmental Impact Assessment Score",
+        "desc": "Score your EIA process quality across governance, stakeholder consultation, and mitigation."
+      },
+      "corporate_governance": {
+        "name": "Corporate Governance Index",
+        "desc": "Assess board structure, oversight, risk management, and disclosure against QSE and QFCRA standards."
+      },
+      "qse_esg": {
+        "name": "QSE ESG Alignment & Readiness",
+        "desc": "Evaluate readiness against Qatar Stock Exchange ESG Disclosure Guidelines across all pillars."
+      },
+      "esms": {
+        "name": "ESMS Self Assessment",
+        "desc": "Assess your Environmental and Social Management System maturity aligned to IFC Performance Standards."
+      }
+    },
+    "canvases_list": [
+      "Business Model Canvas",
+      "Lean Canvas",
+      "Startup Canvas",
+      "Value Proposition Canvas",
+      "TOWS Matrix",
+      "SWOT Analysis",
+      "PESTEL Analysis",
+      "Materiality Matrix",
+      "ESG Business Model Canvas",
+      "Stakeholder IRO Assessment",
+      "Pitch Canvas",
+      "Balanced Scorecard",
+      "+ 13 more"
+    ],
+    "canvases_title_big": "25+ Visual Strategy Canvases",
+    "min": "min"
   },
   "common": {
     "free": "Free",
@@ -287,13 +340,41 @@
         }
       },
       "maturity_levels": {
-        "0": { "range": "0–19%", "level": "Critical Exposure", "meaning": "Very high operational, regulatory, financial, and reputational vulnerability" },
-        "1": { "range": "20–34%", "level": "Reactive Compliance", "meaning": "Organization responds to pressure rather than managing ESG strategically" },
-        "2": { "range": "35–49%", "level": "Emerging Readiness", "meaning": "Moderate risk exposure and limited long-term resilience" },
-        "3": { "range": "50–64%", "level": "Operational ESG Integration", "meaning": "Organization demonstrates structured ESG capability" },
-        "4": { "range": "65–79%", "level": "Strategic ESG Maturity", "meaning": "Strong investor, stakeholder, and regulatory readiness" },
-        "5": { "range": "80–89%", "level": "Advanced ESG Leadership", "meaning": "Highly resilient, future-ready, and competitively positioned" },
-        "6": { "range": "90–100%", "level": "Transformational Excellence", "meaning": "Industry-leading ESG intelligence and long-term value creation" }
+        "0": {
+          "range": "0–19%",
+          "level": "Critical Exposure",
+          "meaning": "Very high operational, regulatory, financial, and reputational vulnerability"
+        },
+        "1": {
+          "range": "20–34%",
+          "level": "Reactive Compliance",
+          "meaning": "Organization responds to pressure rather than managing ESG strategically"
+        },
+        "2": {
+          "range": "35–49%",
+          "level": "Emerging Readiness",
+          "meaning": "Moderate risk exposure and limited long-term resilience"
+        },
+        "3": {
+          "range": "50–64%",
+          "level": "Operational ESG Integration",
+          "meaning": "Organization demonstrates structured ESG capability"
+        },
+        "4": {
+          "range": "65–79%",
+          "level": "Strategic ESG Maturity",
+          "meaning": "Strong investor, stakeholder, and regulatory readiness"
+        },
+        "5": {
+          "range": "80–89%",
+          "level": "Advanced ESG Leadership",
+          "meaning": "Highly resilient, future-ready, and competitively positioned"
+        },
+        "6": {
+          "range": "90–100%",
+          "level": "Transformational Excellence",
+          "meaning": "Industry-leading ESG intelligence and long-term value creation"
+        }
       },
       "benefits": {
         "0": "Access capital and sustainable finance",
@@ -306,12 +387,30 @@
         "7": "Create long-term enterprise value"
       },
       "audience": {
-        "corporations": { "label": "Corporations & SMEs", "desc": "Benchmark ESG maturity and identify gaps before investor or regulatory scrutiny." },
-        "financial": { "label": "Financial Institutions", "desc": "Assess ESG readiness for sustainable finance eligibility and ESG-linked lending." },
-        "government": { "label": "Government & SOEs", "desc": "Align with ESG expectations from regulators, development banks, and partners." },
-        "esg_teams": { "label": "ESG & Sustainability Teams", "desc": "Prioritize investments, strengthen governance, and improve reporting readiness." },
-        "investors": { "label": "Investors & Lenders", "desc": "Screen portfolio companies and borrowers against structured ESG readiness criteria." },
-        "consultants": { "label": "ESG Consultants", "desc": "Provide clients with an evidence-based starting point for ESG transformation." }
+        "corporations": {
+          "label": "Corporations & SMEs",
+          "desc": "Benchmark ESG maturity and identify gaps before investor or regulatory scrutiny."
+        },
+        "financial": {
+          "label": "Financial Institutions",
+          "desc": "Assess ESG readiness for sustainable finance eligibility and ESG-linked lending."
+        },
+        "government": {
+          "label": "Government & SOEs",
+          "desc": "Align with ESG expectations from regulators, development banks, and partners."
+        },
+        "esg_teams": {
+          "label": "ESG & Sustainability Teams",
+          "desc": "Prioritize investments, strengthen governance, and improve reporting readiness."
+        },
+        "investors": {
+          "label": "Investors & Lenders",
+          "desc": "Screen portfolio companies and borrowers against structured ESG readiness criteria."
+        },
+        "consultants": {
+          "label": "ESG Consultants",
+          "desc": "Provide clients with an evidence-based starting point for ESG transformation."
+        }
       }
     },
     "tool": {
@@ -377,6 +476,58 @@
             "6": "Do you have a formal climate risk assessment process?"
           }
         }
+      },
+      "maturity": {
+        "leader": {
+          "label": "Leader",
+          "desc": "Exceptional ESG performance — industry benchmark."
+        },
+        "advanced": {
+          "label": "Advanced",
+          "desc": "Strong ESG foundations with competitive advantage."
+        },
+        "developing": {
+          "label": "Developing",
+          "desc": "ESG programme in progress — key gaps remain."
+        },
+        "initial": {
+          "label": "Initial",
+          "desc": "Early-stage ESG awareness — significant opportunity."
+        },
+        "laggard": {
+          "label": "Laggard",
+          "desc": "Significant improvements needed across all ESG areas."
+        }
+      },
+      "your_esg_score": "Your ESG Score",
+      "category_scores": "Category Scores",
+      "vs_other_average": "vs other average",
+      "points": "points",
+      "industry": "Industry",
+      "result_badge": "YOUR RESULT IS READY",
+      "result_title": "See which rules apply to you",
+      "result_body": "Tell us where to send your personalised ESG readiness report. We will show your result on the next screen and email you the full write-up, with your score, domain breakdown, and recommended next steps. No spam, unsubscribe any time.",
+      "first_name": "FIRST NAME",
+      "last_name": "LAST NAME",
+      "work_email": "WORK EMAIL",
+      "your_role": "YOUR ROLE",
+      "select": "Select...",
+      "sending": "Sending...",
+      "see_result_btn": "See my result →",
+      "consent": "Yes, Ecoveritas Advisory can email me about my result and related ESG reporting updates. We never share your details and you can unsubscribe any time.",
+      "score_sent": "Your full report has been sent to",
+      "take_again": "← Take assessment again",
+      "your_esg_readiness_score": "YOUR ESG READINESS SCORE",
+      "cta_note": "Answer all questions and click See My Result to get your personalised ESG readiness report sent to your inbox.",
+      "roles": {
+        "ceo": "CEO / Managing Director",
+        "cfo": "CFO / Finance Director",
+        "cso": "Chief Sustainability Officer",
+        "esg_manager": "ESG / Sustainability Manager",
+        "compliance": "Compliance / Risk Officer",
+        "consultant": "Sustainability Consultant",
+        "investor": "Investor / Analyst",
+        "other": "Other"
       }
     }
   },
@@ -436,11 +587,31 @@
         }
       },
       "maturity_levels": {
-        "0": { "range": "0–20%", "level": "Critical Readiness Deficiency", "desc": "Significant weaknesses across governance, strategy, climate, and disclosure systems" },
-        "1": { "range": "21–40%", "level": "Early Stage Readiness", "desc": "Initial sustainability disclosure structures exist but major implementation gaps remain" },
-        "2": { "range": "41–60%", "level": "Developing Sustainability Readiness", "desc": "Moderate alignment with IFRS S1 and S2 requirements with important improvement areas" },
-        "3": { "range": "61–80%", "level": "Strong Sustainability Disclosure Readiness", "desc": "Sustainability governance and disclosure systems are substantially aligned with IFRS expectations" },
-        "4": { "range": "81–100%", "level": "Advanced IFRS Sustainability Maturity", "desc": "Highly mature sustainability governance, climate resilience, disclosure integration, and assurance readiness" }
+        "0": {
+          "range": "0–20%",
+          "level": "Critical Readiness Deficiency",
+          "desc": "Significant weaknesses across governance, strategy, climate, and disclosure systems"
+        },
+        "1": {
+          "range": "21–40%",
+          "level": "Early Stage Readiness",
+          "desc": "Initial sustainability disclosure structures exist but major implementation gaps remain"
+        },
+        "2": {
+          "range": "41–60%",
+          "level": "Developing Sustainability Readiness",
+          "desc": "Moderate alignment with IFRS S1 and S2 requirements with important improvement areas"
+        },
+        "3": {
+          "range": "61–80%",
+          "level": "Strong Sustainability Disclosure Readiness",
+          "desc": "Sustainability governance and disclosure systems are substantially aligned with IFRS expectations"
+        },
+        "4": {
+          "range": "81–100%",
+          "level": "Advanced IFRS Sustainability Maturity",
+          "desc": "Highly mature sustainability governance, climate resilience, disclosure integration, and assurance readiness"
+        }
       },
       "outputs": {
         "0": "Readiness score 0–100 across all five IFRS domains",
@@ -450,10 +621,22 @@
         "4": "Prioritised improvement roadmap with recommended next steps"
       },
       "audience": {
-        "cfos": { "label": "CFOs & Finance Directors", "desc": "Understand financial reporting obligations under IFRS S2." },
-        "sustainability": { "label": "Sustainability Managers", "desc": "Identify gaps in existing ESG data collection and reporting." },
-        "ir": { "label": "IR & Compliance Teams", "desc": "Prepare investor disclosures ahead of mandatory adoption." },
-        "companies": { "label": "Companies Preparing for IFRS S2", "desc": "Get a baseline score and a clear roadmap before it is required." }
+        "cfos": {
+          "label": "CFOs & Finance Directors",
+          "desc": "Understand financial reporting obligations under IFRS S2."
+        },
+        "sustainability": {
+          "label": "Sustainability Managers",
+          "desc": "Identify gaps in existing ESG data collection and reporting."
+        },
+        "ir": {
+          "label": "IR & Compliance Teams",
+          "desc": "Prepare investor disclosures ahead of mandatory adoption."
+        },
+        "companies": {
+          "label": "Companies Preparing for IFRS S2",
+          "desc": "Get a baseline score and a clear roadmap before it is required."
+        }
       }
     },
     "tool": {
@@ -559,6 +742,28 @@
             "7": "Do sustainability disclosures demonstrate evidence traceability and preparedness for external assurance?"
           }
         }
+      },
+      "maturity": {
+        "advanced": {
+          "label": "Advanced IFRS Sustainability Maturity",
+          "desc": "Highly mature sustainability governance, climate resilience, and assurance readiness systems."
+        },
+        "strong": {
+          "label": "Strong Sustainability Disclosure Readiness",
+          "desc": "Sustainability governance and disclosure systems are substantially aligned with IFRS S1/S2."
+        },
+        "developing": {
+          "label": "Developing Sustainability Readiness",
+          "desc": "Moderate alignment with IFRS S1/S2 requirements — important improvement areas remain."
+        },
+        "early": {
+          "label": "Early Stage Readiness",
+          "desc": "Initial sustainability disclosure structures exist but major implementation gaps remain."
+        },
+        "critical": {
+          "label": "Critical Readiness Deficiency",
+          "desc": "Significant weaknesses across governance, strategy, climate, and disclosure systems."
+        }
       }
     }
   },
@@ -618,10 +823,22 @@
       "methodology_body": "Emissions are calculated using the formula: Activity Data × Emission Factor = Carbon Emissions (kg CO₂e). All results are expressed in kilograms of carbon dioxide equivalent, allowing different greenhouse gases to be converted into a common metric.",
       "disclaimer": "This calculator provides an indicative estimate for awareness, benchmarking, and initial sustainability assessment purposes. Results should not be considered a verified greenhouse gas inventory, assurance engagement, or regulatory disclosure.",
       "standards": {
-        "0": { "label": "GHG Protocol Corporate Standard", "desc": "The globally recognised framework for corporate greenhouse gas accounting" },
-        "1": { "label": "ISO 14064 Principles", "desc": "International standard for GHG quantification, monitoring, and reporting" },
-        "2": { "label": "DEFRA 2025 Conversion Factors", "desc": "Latest UK government emission factors for all activity categories" },
-        "3": { "label": "IFRS S2 & TCFD Aligned", "desc": "Supports climate-related financial disclosures and investor reporting" }
+        "0": {
+          "label": "GHG Protocol Corporate Standard",
+          "desc": "The globally recognised framework for corporate greenhouse gas accounting"
+        },
+        "1": {
+          "label": "ISO 14064 Principles",
+          "desc": "International standard for GHG quantification, monitoring, and reporting"
+        },
+        "2": {
+          "label": "DEFRA 2025 Conversion Factors",
+          "desc": "Latest UK government emission factors for all activity categories"
+        },
+        "3": {
+          "label": "IFRS S2 & TCFD Aligned",
+          "desc": "Supports climate-related financial disclosures and investor reporting"
+        }
       },
       "outputs_title": "What you get",
       "outputs_subtitle": "After completing the calculator you receive:",
@@ -639,12 +856,30 @@
         "7": "CSV and PDF export (name + email required)"
       },
       "audience": {
-        "smes": { "label": "SMEs & Corporations", "desc": "Establish a carbon baseline, identify hotspots, and prepare for reporting requirements." },
-        "professional": { "label": "Professional Services", "desc": "Quickly estimate your firm's footprint ahead of client ESG due diligence or tenders." },
-        "qatar": { "label": "Qatar & GCC Businesses", "desc": "Calculate emissions using Qatar-adapted electricity grid factors and GCC benchmarks." },
-        "sustainability": { "label": "Sustainability Teams", "desc": "Build an emissions baseline to support net-zero target-setting and SBTi pathways." },
-        "finance": { "label": "Finance & Procurement", "desc": "Understand Scope 3 exposure from supply chain spend and downstream activities." },
-        "investors": { "label": "Investors & Lenders", "desc": "Assess portfolio carbon intensity and climate risk using standardised GHG data." }
+        "smes": {
+          "label": "SMEs & Corporations",
+          "desc": "Establish a carbon baseline, identify hotspots, and prepare for reporting requirements."
+        },
+        "professional": {
+          "label": "Professional Services",
+          "desc": "Quickly estimate your firm's footprint ahead of client ESG due diligence or tenders."
+        },
+        "qatar": {
+          "label": "Qatar & GCC Businesses",
+          "desc": "Calculate emissions using Qatar-adapted electricity grid factors and GCC benchmarks."
+        },
+        "sustainability": {
+          "label": "Sustainability Teams",
+          "desc": "Build an emissions baseline to support net-zero target-setting and SBTi pathways."
+        },
+        "finance": {
+          "label": "Finance & Procurement",
+          "desc": "Understand Scope 3 exposure from supply chain spend and downstream activities."
+        },
+        "investors": {
+          "label": "Investors & Lenders",
+          "desc": "Assess portfolio carbon intensity and climate risk using standardised GHG data."
+        }
       }
     },
     "tool": {
@@ -706,20 +941,62 @@
         "5": "Excellent"
       },
       "maturity_levels": {
-        "0": { "range": "85-100", "level": "Exceptional Quality", "desc": "Report meets or exceeds international best practice across all domains" },
-        "1": { "range": "70-84", "level": "High Quality", "desc": "Report demonstrates strong quality with minor gaps in specific domains" },
-        "2": { "range": "55-69", "level": "Adequate Quality", "desc": "Report meets core requirements with moderate gaps requiring attention" },
-        "3": { "range": "40-54", "level": "Partial Quality", "desc": "Report addresses key areas but has significant gaps affecting adequacy" },
-        "4": { "range": "25-39", "level": "Poor Quality", "desc": "Report has major deficiencies across multiple domains" },
-        "5": { "range": "0-24", "level": "Inadequate", "desc": "Report does not meet minimum quality standards for decision-making" }
+        "0": {
+          "range": "85-100",
+          "level": "Exceptional Quality",
+          "desc": "Report meets or exceeds international best practice across all domains"
+        },
+        "1": {
+          "range": "70-84",
+          "level": "High Quality",
+          "desc": "Report demonstrates strong quality with minor gaps in specific domains"
+        },
+        "2": {
+          "range": "55-69",
+          "level": "Adequate Quality",
+          "desc": "Report meets core requirements with moderate gaps requiring attention"
+        },
+        "3": {
+          "range": "40-54",
+          "level": "Partial Quality",
+          "desc": "Report addresses key areas but has significant gaps affecting adequacy"
+        },
+        "4": {
+          "range": "25-39",
+          "level": "Poor Quality",
+          "desc": "Report has major deficiencies across multiple domains"
+        },
+        "5": {
+          "range": "0-24",
+          "level": "Inadequate",
+          "desc": "Report does not meet minimum quality standards for decision-making"
+        }
       },
       "audience": {
-        "developers": { "label": "Project Developers", "desc": "Assess your ESIA report quality before submission to lenders, regulators, or financing institutions." },
-        "consultants": { "label": "Environmental Consultants", "desc": "Benchmark ESIA reports against international standards and identify improvements before client delivery." },
-        "dfis": { "label": "DFIs & Commercial Lenders", "desc": "Systematically evaluate ESIA quality as part of environmental and social due diligence for project finance." },
-        "ngos": { "label": "NGOs & Civil Society", "desc": "Independently assess the quality of ESIA reports for projects affecting communities and ecosystems." },
-        "procurement": { "label": "Procurement Teams", "desc": "Evaluate ESIA quality submissions from consultants against a consistent, objective scoring framework." },
-        "regulators": { "label": "Regulators & Government", "desc": "Review and score ESIA report quality against international best practice during approval processes." }
+        "developers": {
+          "label": "Project Developers",
+          "desc": "Assess your ESIA report quality before submission to lenders, regulators, or financing institutions."
+        },
+        "consultants": {
+          "label": "Environmental Consultants",
+          "desc": "Benchmark ESIA reports against international standards and identify improvements before client delivery."
+        },
+        "dfis": {
+          "label": "DFIs & Commercial Lenders",
+          "desc": "Systematically evaluate ESIA quality as part of environmental and social due diligence for project finance."
+        },
+        "ngos": {
+          "label": "NGOs & Civil Society",
+          "desc": "Independently assess the quality of ESIA reports for projects affecting communities and ecosystems."
+        },
+        "procurement": {
+          "label": "Procurement Teams",
+          "desc": "Evaluate ESIA quality submissions from consultants against a consistent, objective scoring framework."
+        },
+        "regulators": {
+          "label": "Regulators & Government",
+          "desc": "Review and score ESIA report quality against international best practice during approval processes."
+        }
       },
       "domains": {
         "exec_summary": {
@@ -811,6 +1088,174 @@
           }
         }
       }
+    },
+    "tool": {
+      "maturity": {
+        "exceptional": {
+          "label": "Exceptional Quality",
+          "desc": "Report meets or exceeds international best practice across all domains"
+        },
+        "high": {
+          "label": "High Quality",
+          "desc": "Report demonstrates strong quality with minor gaps in specific domains"
+        },
+        "adequate": {
+          "label": "Adequate Quality",
+          "desc": "Report meets core requirements with moderate gaps requiring attention"
+        },
+        "partial": {
+          "label": "Partial Quality",
+          "desc": "Report addresses key areas but has significant gaps affecting adequacy"
+        },
+        "poor": {
+          "label": "Poor Quality",
+          "desc": "Report has major deficiencies across multiple domains"
+        },
+        "inadequate": {
+          "label": "Inadequate",
+          "desc": "Report does not meet minimum quality standards for decision-making"
+        }
+      },
+      "sections": {
+        "exec_summary": {
+          "label": "Executive Summary",
+          "desc": "Evaluates whether the executive summary clearly presents principal findings, conclusions, confidence levels, and accessibility for non-technical stakeholders.",
+          "questions": {
+            "0": "1.1 Does the ESIA report contain a well structured executive summary that clearly presents the principal findings, conclusions, and major environmental and social considerations of the assessment?",
+            "1": "1.2 Does the executive summary provide a comprehensive overview of the most significant environmental, social, operational, and regulatory issues identified throughout the ESIA process?",
+            "2": "1.3 Is the executive summary presented in a clear and accessible manner that minimizes excessive technical language, scientific complexity, and unnecessary data presentation for non technical stakeholders?",
+            "3": "1.4 Does the executive summary clearly communicate the level of confidence, reliability, and certainty associated with the assessment findings and conclusions?"
+          }
+        },
+        "legal_framework": {
+          "label": "Legal & Administrative Framework",
+          "desc": "Assesses coverage of applicable regulatory frameworks, standards, categorisation, international agreements, and site clearance documentation.",
+          "questions": {
+            "0": "2.1 Does the ESIA report clearly explain the legal, regulatory, institutional, and administrative frameworks applicable to the proposed project and environmental assessment process?",
+            "1": "2.2 Are the relevant environmental standards, regulatory thresholds, performance criteria, and compliance obligations clearly identified and appropriately referenced within the ESIA report?",
+            "2": "2.3 Is the proposed project appropriately categorized and classified in accordance with applicable national environmental impact assessment legislation and regulatory requirements?",
+            "3": "2.4 Does the ESIA report disclose any ongoing or potential litigation, legal disputes, or regulatory concerns that may affect the environmental approval or implementation of the project?",
+            "4": "2.5 Are all applicable international agreements, environmental conventions, treaties, and protocols identified, together with their relevance and implications for the proposed project?",
+            "5": "2.6 Does the ESIA report provide sufficient information relating to site clearance approvals, permits, licenses, and authorizations obtained from relevant local and national authorities?"
+          }
+        },
+        "project_description": {
+          "label": "Project Description",
+          "desc": "The largest domain; evaluates the comprehensiveness of project description including design, construction methods, waste management, transportation, and resource use.",
+          "questions": {
+            "0": "3.1 Does the ESIA report clearly describe the overall purpose, strategic objectives, and intended outcomes of the proposed project?",
+            "1": "3.2 Does the ESIA report explain the nature, status, and decision making stage of the project for which environmental and social information has been prepared?",
+            "2": "3.3 Does the ESIA report provide estimated timelines, implementation schedules, and anticipated durations for the construction, operation, and decommissioning phases of the project?",
+            "3": "3.4 Does the ESIA report comprehensively describe the proposed development, including its design specifications, dimensions, scale, and physical layout supported where appropriate by maps, diagrams, or figures?",
+            "4": "3.5 Does the ESIA report explain the anticipated physical footprint, visual appearance, and landscape integration of the completed project within the surrounding environment?",
+            "5": "3.6 Does the ESIA report adequately describe the proposed construction techniques, methodologies, technologies, and implementation processes associated with the project?",
+            "6": "3.7 Does the ESIA report explain the nature of operational activities, production systems, processing methods, or other activities associated with the project's operational phase?",
+            "7": "3.8 Does the ESIA report identify and describe supporting infrastructure and additional services required for the project, including water supply, electricity, transport access, emergency response systems, and related developments?",
+            "8": "3.9 Does the ESIA report clearly define the land area required for the project and associated facilities during construction and operation, including mapped locations and spatial boundaries?",
+            "9": "3.10 Does the ESIA report describe the current land use characteristics and clearly distinguish the various land use zones and activities within and surrounding the project area?",
+            "10": "3.11 Does the ESIA report explain the proposed rehabilitation, reinstatement, restoration, and intended future use of land affected during construction activities?",
+            "11": "3.12 Does the ESIA report identify the materials, natural resources, chemicals, water, energy, and other inputs required during both construction and operational phases?",
+            "12": "3.13 Does the ESIA report estimate the expected workforce size, visitor numbers, and population presence associated with the construction and operational phases of the project?",
+            "13": "3.14 Does the ESIA report describe site accessibility, transportation routes, logistical arrangements, and the expected modes of transport associated with the project?",
+            "14": "3.15 Does the ESIA report explain how raw materials, equipment, products, and wastes will be transported to and from the site during both construction and operational activities?",
+            "15": "3.16 Does the ESIA report quantify the anticipated volume, frequency, or scale of materials, products, equipment, and resources expected to be transported during the project lifecycle?",
+            "16": "3.17 Does the ESIA report identify the types, sources, characteristics, and estimated quantities of wastes, emissions, pollutants, wastewater, hazardous substances, and residual materials likely to be generated by the project?",
+            "17": "3.18 Does the ESIA report describe the proposed handling, treatment, storage, recovery, and disposal arrangements for wastes and residual materials, including disposal routes and designated disposal locations?",
+            "18": "3.19 Does the ESIA report explain the methodologies, assumptions, and calculations used to estimate waste generation and residual outputs, including any associated uncertainties or limitations?"
+          }
+        },
+        "baseline": {
+          "label": "Environmental & Social Baseline",
+          "desc": "Reviews the quality of baseline data collection, methodology, uncertainty acknowledgment, and use of relevant studies and institutional data.",
+          "questions": {
+            "0": "4.1 Does the ESIA report identify the geographical area likely to experience significant environmental or social impacts, supported by suitable mapping and explanation of anticipated impact timelines?",
+            "1": "4.2 Does the ESIA report adequately describe the existing land use conditions and surrounding environmental setting within the project influence area?",
+            "2": "4.3 Does the ESIA report clearly define the environmental and social baseline conditions, including areas potentially affected beyond the immediate construction and operational footprint?",
+            "3": "4.4 Does the ESIA report identify and describe the environmental, ecological, biological, physical, cultural, and social components that may be affected by the project?",
+            "4": "4.5 Are the methodologies, tools, surveys, and technical approaches used to investigate baseline environmental and social conditions appropriate, credible, and scientifically sound?",
+            "5": "4.6 Does the ESIA report acknowledge any uncertainties, assumptions, limitations, or data constraints associated with the methods used to assess environmental and social impacts?",
+            "6": "4.7 Does the ESIA report evaluate likely future environmental and social conditions in the absence of the proposed project, including expected variability in natural systems and human activities?",
+            "7": "4.8 Does the ESIA report appropriately reference relevant technical studies, baseline databases, published research, and secondary data sources used during the assessment process?",
+            "8": "4.9 Does the ESIA report incorporate relevant findings, datasets, or studies prepared by environmental authorities, research institutions, or specialized interest groups?",
+            "9": "4.10 Does the ESIA report review local, regional, and national development plans, environmental strategies, and policy frameworks relevant to future environmental conditions and project impacts?",
+            "10": "4.11 Were local, regional, and national agencies or institutions consulted to support the collection and validation of baseline environmental and social data?"
+          }
+        },
+        "impact_assessment": {
+          "label": "Environmental & Social Impact",
+          "desc": "The highest-weighted domain; assesses impact identification, characterisation, significance determination, and use of recognised assessment methodologies.",
+          "questions": {
+            "0": "5.1 Does the ESIA report assess the project's potential exposure to accidents, operational hazards, emergency situations, and major environmental or social incidents?",
+            "1": "5.2 Does the ESIA report identify hazardous or specialized wastes likely to be generated, explain the proposed disposal methods, and evaluate the associated environmental and social impacts?",
+            "2": "5.3 Does the ESIA report evaluate the direct, indirect, secondary, and induced impacts associated with the construction, operation, and decommissioning phases of the project?",
+            "3": "5.4 Does the ESIA report comprehensively assess impacts on people, biodiversity, soil quality, water resources, air quality, climate conditions, landscapes, cultural heritage, and material assets?",
+            "4": "5.5 Does the ESIA report consider environmental and social issues relating to natural habitats, biodiversity conservation, indigenous communities, resettlement, forestry, dam safety, pest management, and disputed areas where applicable?",
+            "5": "5.6 Does the ESIA report clearly indicate where specific environmental or social issues are considered not applicable to the project and provide appropriate justification for such conclusions?",
+            "6": "5.7 Does the ESIA report apply structured and recognized impact assessment methodologies, including matrices, expert evaluation, modeling tools, or checklists, and clearly justify their selection?",
+            "7": "5.8 Does the ESIA report appropriately prioritize significant impacts relevant to decision making while avoiding unnecessary or irrelevant information?",
+            "8": "5.9 Does the ESIA report evaluate cumulative, combined, and long term impacts that may arise collectively even where individual impacts appear insignificant?",
+            "9": "5.10 Does the ESIA report assess environmental and social impacts that may result from abnormal operations, equipment failure, accidents, emergency situations, or non routine activities?",
+            "10": "5.11 Where accident risks exist, does the ESIA report evaluate the likelihood, severity, consequences, and significance of potential incidents and clearly communicate the key findings?",
+            "11": "5.12 Does the ESIA report describe anticipated impacts in terms of their nature, extent, scale, duration, intensity, and magnitude of change?",
+            "12": "5.13 Does the ESIA report clearly identify whether predicted impacts are short term, medium term, or long term, as well as temporary or permanent, reversible or irreversible?",
+            "13": "5.14 Are impact predictions quantified wherever possible using measurable indicators, calculations, modeling outputs, or evidence based estimation techniques?",
+            "14": "5.15 Does the ESIA report indicate the probability, likelihood, confidence level, and uncertainty associated with predicted impacts and assessment outcomes?",
+            "15": "5.16 Are the methods, assumptions, models, datasets, and technical approaches used to predict impacts clearly explained, including acknowledgment of any information gaps or limitations?",
+            "16": "5.17 Does the ESIA report evaluate the significance of impacts on local communities, livelihoods, environmental resources, and social wellbeing?",
+            "17": "5.18 Does the ESIA report assess impact significance using relevant national legislation, international standards, environmental criteria, or recognized technical benchmarks?",
+            "18": "5.19 Does the ESIA report clearly distinguish between significant, moderate, minor, and negligible impacts in a transparent and understandable manner?"
+          }
+        },
+        "alternatives": {
+          "label": "Analysis of Alternatives",
+          "desc": "Evaluates the systematic comparison of alternatives, mitigation measure selection, residual impacts, and environmental trade-offs.",
+          "questions": {
+            "0": "6.1 Does the ESIA report present project alternatives in a systematic, transparent, and comparative manner to support informed environmental decision making?",
+            "1": "6.2 Are the alternatives evaluated within the ESIA report technically feasible, realistic, practical, and environmentally credible?",
+            "2": "6.3 Does the ESIA report explain the rationale for selecting the preferred project option and demonstrate the extent to which environmental considerations influenced the decision?",
+            "3": "6.4 Does the ESIA report compare the environmental and social impacts of project alternatives against the proposed development and future conditions without the project?",
+            "4": "6.5 Does the ESIA report explain the basis for selecting specific mitigation measures and identify alternative mitigation approaches that were considered?",
+            "5": "6.6 Does the ESIA report propose mitigation measures for all significant adverse impacts and clearly explain how such impacts will be avoided, minimized, or managed?",
+            "6": "6.7 Does the ESIA report evaluate the expected effectiveness of mitigation measures and provide supporting assumptions, technical evidence, and justification?",
+            "7": "6.8 Does the ESIA report identify any residual impacts remaining after mitigation and explain why additional mitigation measures may not be feasible or appropriate?",
+            "8": "6.9 Does the ESIA report assess any adverse environmental or social impacts that may arise from mitigation measures or selected alternatives themselves?",
+            "9": "6.10 Does the ESIA report evaluate potential conflicts or trade offs between the benefits of mitigation alternatives and their possible environmental or social consequences?"
+          }
+        },
+        "esmp": {
+          "label": "Environmental & Social Management Plan",
+          "desc": "Assesses the comprehensiveness of the ESMP including monitoring arrangements, institutional responsibilities, budgeting, and proportionality to impact significance.",
+          "questions": {
+            "0": "7.1 Does the ESIA report include a comprehensive Environmental and Social Management Plan together with associated resettlement, compensation, and indigenous peoples management plans where applicable?",
+            "1": "7.2 Does the ESIA report clearly explain how mitigation and management measures will be implemented, monitored, maintained, and reviewed throughout the project lifecycle?",
+            "2": "7.3 Does the ESIA report establish monitoring, reporting, and follow up arrangements for all significant impacts, particularly where uncertainty or elevated environmental risk exists?",
+            "3": "7.4 Does the ESIA report identify the institutions, contractors, agencies, personnel, or departments responsible for implementing and supervising the Environmental and Social Management Plan?",
+            "4": "7.5 Are the proposed monitoring and management arrangements proportional to the significance, scale, likelihood, and magnitude of anticipated impacts?",
+            "5": "7.6 Does the ESIA report demonstrate that the Environmental and Social Management Plan has been appropriately budgeted, scheduled, funded, and institutionally assigned for the duration of the project?"
+          }
+        },
+        "consultation": {
+          "label": "Stakeholder Consultation",
+          "desc": "Reviews the quality of stakeholder engagement, statutory consultation, documentation of feedback, and responsiveness to community concerns.",
+          "questions": {
+            "0": "8.1 Has the project undertaken transparent and meaningful engagement with affected communities, regulatory authorities, experts, civil society organizations, and special interest groups, and are the consulted parties clearly identified within the ESIA report?",
+            "1": "8.2 Have all legally required statutory consultees and regulatory stakeholders been formally consulted and appropriately documented within the ESIA report?",
+            "2": "8.3 Does the ESIA report identify valued environmental and social components based on consultation outcomes, stakeholder concerns, and community priorities?",
+            "3": "8.4 Does the ESIA report identify project activities likely to significantly affect valued environmental and social components and prioritize key impacts for detailed assessment?",
+            "4": "8.5 Does the ESIA report include a clear summary, record, or documentation of comments, concerns, recommendations, and feedback received from stakeholders and consultees?",
+            "5": "8.6 Does the ESIA report clearly explain the actions, modifications, mitigation measures, or responses undertaken to address stakeholder comments and consultation feedback?"
+          }
+        }
+      },
+      "title": "Environmental Impact Assessment Score",
+      "subtitle": "Evaluate your EIA report across eight weighted domains aligned to IFC Performance Standards, Equator Principles, and World Bank OP 4.01. Scores update in real-time.",
+      "live_score": "Live Score",
+      "results_title": "Your EIA Assessment Results",
+      "score_label": "EIA Assessment Score",
+      "domain_breakdown": "Domain Breakdown",
+      "questions_answered": "questions answered",
+      "start_new": "Start New Assessment",
+      "weight_of": "Weight: {{pct}} of total score"
     }
   },
   "qnv_tool": {
@@ -852,10 +1297,18 @@
       "tool_subtitle": "Assess your organisation's alignment with Qatar National Vision 2030 across all four development pillars. Results update in real-time.",
       "weight_25": "Weight: 25% of total score",
       "sections": {
-        "human": { "label": "Human Development" },
-        "social": { "label": "Social Development" },
-        "economic": { "label": "Economic Development" },
-        "environmental": { "label": "Environmental Development" }
+        "human": {
+          "label": "Human Development"
+        },
+        "social": {
+          "label": "Social Development"
+        },
+        "economic": {
+          "label": "Economic Development"
+        },
+        "environmental": {
+          "label": "Environmental Development"
+        }
       },
       "dimensions": {
         "human": {
@@ -904,16 +1357,45 @@
         }
       },
       "maturity_levels": {
-        "0": { "range": "0–20%", "level": "Critical Deficiency", "desc": "Sustainability and national alignment systems are largely absent" },
-        "1": { "range": "21–40%", "level": "Early Stage Alignment", "desc": "Initial ESG and sustainability practices exist but remain fragmented" },
-        "2": { "range": "41–60%", "level": "Developing Alignment", "desc": "Moderate sustainability integration with important improvement opportunities" },
-        "3": { "range": "61–80%", "level": "Strong Alignment", "desc": "Sustainability systems are operational, measurable, and strategically integrated" },
-        "4": { "range": "81–100%", "level": "Advanced National Sustainability Maturity", "desc": "Institutionally mature sustainability governance and strong contribution to QNV 2030" }
+        "0": {
+          "range": "0–20%",
+          "level": "Critical Deficiency",
+          "desc": "Sustainability and national alignment systems are largely absent"
+        },
+        "1": {
+          "range": "21–40%",
+          "level": "Early Stage Alignment",
+          "desc": "Initial ESG and sustainability practices exist but remain fragmented"
+        },
+        "2": {
+          "range": "41–60%",
+          "level": "Developing Alignment",
+          "desc": "Moderate sustainability integration with important improvement opportunities"
+        },
+        "3": {
+          "range": "61–80%",
+          "level": "Strong Alignment",
+          "desc": "Sustainability systems are operational, measurable, and strategically integrated"
+        },
+        "4": {
+          "range": "81–100%",
+          "level": "Advanced National Sustainability Maturity",
+          "desc": "Institutionally mature sustainability governance and strong contribution to QNV 2030"
+        }
       },
       "stats": {
-        "0": { "value": "4 Pillars", "label": "Human, Social, Economic, and Environmental Development; the four equally weighted dimensions of Qatar's national vision" },
-        "1": { "value": "2030", "label": "Target year for Qatar's transformation to a knowledge-based, diversified, and sustainable economy" },
-        "2": { "value": "QDB Aligned", "label": "Qatar Development Bank financing increasingly conditions funding on demonstrable QNV 2030 alignment" }
+        "0": {
+          "value": "4 Pillars",
+          "label": "Human, Social, Economic, and Environmental Development; the four equally weighted dimensions of Qatar's national vision"
+        },
+        "1": {
+          "value": "2030",
+          "label": "Target year for Qatar's transformation to a knowledge-based, diversified, and sustainable economy"
+        },
+        "2": {
+          "value": "QDB Aligned",
+          "label": "Qatar Development Bank financing increasingly conditions funding on demonstrable QNV 2030 alignment"
+        }
       },
       "benefits": {
         "0": "Measure contribution to Qatar National Vision 2030",
@@ -934,12 +1416,185 @@
         "5": "Prioritised improvement recommendations and strategic roadmap"
       },
       "audience": {
-        "businesses": { "label": "Qatar-based Businesses", "desc": "Understand how your operations align with national development priorities." },
-        "suppliers": { "label": "Government Suppliers & Contractors", "desc": "Build the QNV alignment evidence increasingly required for public tenders." },
-        "qdb": { "label": "QDB Applicants", "desc": "QDB financing increasingly requires documented alignment with QNV 2030." },
-        "csr": { "label": "CSR & Sustainability Teams", "desc": "Map your sustainability programmes against the four national pillars." },
-        "foreign": { "label": "Foreign Companies Entering Qatar", "desc": "Demonstrate national vision alignment as part of your market-entry strategy." },
-        "soe": { "label": "State-owned Enterprises", "desc": "Measure and communicate your contribution to Qatar's long-term development agenda." }
+        "businesses": {
+          "label": "Qatar-based Businesses",
+          "desc": "Understand how your operations align with national development priorities."
+        },
+        "suppliers": {
+          "label": "Government Suppliers & Contractors",
+          "desc": "Build the QNV alignment evidence increasingly required for public tenders."
+        },
+        "qdb": {
+          "label": "QDB Applicants",
+          "desc": "QDB financing increasingly requires documented alignment with QNV 2030."
+        },
+        "csr": {
+          "label": "CSR & Sustainability Teams",
+          "desc": "Map your sustainability programmes against the four national pillars."
+        },
+        "foreign": {
+          "label": "Foreign Companies Entering Qatar",
+          "desc": "Demonstrate national vision alignment as part of your market-entry strategy."
+        },
+        "soe": {
+          "label": "State-owned Enterprises",
+          "desc": "Measure and communicate your contribution to Qatar's long-term development agenda."
+        }
+      }
+    },
+    "tool": {
+      "maturity": {
+        "advanced": {
+          "label": "Advanced National Sustainability Maturity"
+        },
+        "strong": {
+          "label": "Strong Alignment"
+        },
+        "developing": {
+          "label": "Developing Alignment"
+        },
+        "early": {
+          "label": "Early Stage Alignment"
+        },
+        "critical": {
+          "label": "Critical Deficiency"
+        }
+      },
+      "sections": {
+        "human": {
+          "label": "Human Development",
+          "questions": {
+            "0": "Does your organisation track and report employee training hours per capita annually?",
+            "1": "Does your organisation support employees in obtaining relevant professional certifications?",
+            "2": "Does your organisation maintain active research partnerships with academic or industry institutions?",
+            "3": "Does your organisation operate formal graduate development programmes?",
+            "4": "Does your organisation offer scholarship or educational sponsorship initiatives?",
+            "5": "Does your organisation implement structured workforce capability building programmes?",
+            "6": "Does your organisation have a formal leadership development programme?",
+            "7": "Does your organisation monitor and report employee talent retention rates?",
+            "8": "Does your organisation actively promote and report Qatari workforce participation rates?",
+            "9": "Does your organisation track and promote Qatari representation in leadership roles?",
+            "10": "Does your organisation maintain measurable national workforce development initiatives?",
+            "11": "Does your organisation offer comprehensive employee wellness programmes?",
+            "12": "Does your organisation monitor and report occupational health and safety performance?",
+            "13": "Does your organisation implement mental wellbeing initiatives for employees?",
+            "14": "Does your organisation provide comprehensive health coverage for all employees?",
+            "15": "Does your organisation offer structured internship programmes for students and graduates?",
+            "16": "Does your organisation implement youth innovation or entrepreneurship initiatives?",
+            "17": "Does your organisation create meaningful graduate employment opportunities?",
+            "18": "Does your organisation invest in internal or collaborative research and development?",
+            "19": "Does your organisation support or participate in innovation hubs or incubators?",
+            "20": "Does your organisation engage in academic or research collaboration programmes?",
+            "21": "Does your organisation implement structured digital literacy training for employees?",
+            "22": "Does your organisation develop artificial intelligence capabilities within the workforce?",
+            "23": "Does your organisation invest in future workforce readiness and emerging skills training?",
+            "24": "Does your organisation promote and track female workforce participation?",
+            "25": "Does your organisation promote leadership diversity across gender, background, and nationality?",
+            "26": "Does your organisation maintain formal diversity and inclusion policies?",
+            "27": "Does your organisation ensure fair and equitable wages across the workforce?",
+            "28": "Does your organisation maintain and enforce non-discrimination policies?",
+            "29": "Does your organisation provide accessible grievance mechanisms for employees?",
+            "30": "Does your organisation actively protect and promote labour rights across all operations?",
+            "31": "Does your organisation maintain continuous learning systems and platforms?",
+            "32": "Does your organisation maintain knowledge sharing frameworks and communities of practice?"
+          }
+        },
+        "social": {
+          "label": "Social Development",
+          "questions": {
+            "0": "Does your organisation maintain active community investment programmes?",
+            "1": "Does your organisation implement structured local community engagement initiatives?",
+            "2": "Does your organisation deliver measurable social impact projects?",
+            "3": "Does your organisation maintain formal stakeholder consultation mechanisms?",
+            "4": "Does your organisation maintain accessible and effective grievance procedures for external stakeholders?",
+            "5": "Does your organisation engage stakeholders at a defined and regular frequency?",
+            "6": "Does your organisation maintain comprehensive anti-corruption management systems?",
+            "7": "Does your organisation provide regular ethics training for employees and leadership?",
+            "8": "Does your organisation operate an effective whistleblowing mechanism?",
+            "9": "Does your organisation actively implement its code of conduct across all operations?",
+            "10": "Does your organisation conduct human rights due diligence across its operations?",
+            "11": "Does your organisation maintain systems to prevent forced labour and human trafficking?",
+            "12": "Does your organisation screen supply chain partners for human rights compliance?",
+            "13": "Does your organisation support cultural sponsorships and arts initiatives?",
+            "14": "Does your organisation actively promote national identity and cultural heritage?",
+            "15": "Does your organisation implement accessibility initiatives for people of determination?",
+            "16": "Does your organisation maintain equal opportunity programmes across the workforce?",
+            "17": "Does your organisation promote employee volunteerism and community service programmes?",
+            "18": "Does your organisation engage in charitable initiatives and social giving?",
+            "19": "Does your organisation maintain systematic customer satisfaction measurement systems?",
+            "20": "Does your organisation maintain formal data privacy protection policies and systems?",
+            "21": "Does your organisation implement responsible marketing and consumer protection practices?",
+            "22": "Does your organisation monitor and report workplace safety performance indicators?",
+            "23": "Does your organisation provide regular and comprehensive safety training programmes?",
+            "24": "Does your organisation maintain formal incident management and investigation systems?",
+            "25": "Does your organisation screen key suppliers against ESG or sustainability criteria?",
+            "26": "Does your organisation maintain responsible sourcing and procurement governance?"
+          }
+        },
+        "economic": {
+          "label": "Economic Development",
+          "questions": {
+            "0": "Does your organisation maintain and grow non-hydrocarbon or diversified business activities?",
+            "1": "Does your organisation invest in economic diversification beyond its core sector?",
+            "2": "Does your organisation prioritise and report local supplier spending?",
+            "3": "Does your organisation maintain active SME partnerships and procurement programmes?",
+            "4": "Does your organisation access or promote green financing instruments?",
+            "5": "Does your organisation integrate ESG criteria into investment and financing decisions?",
+            "6": "Does your organisation invest in innovation, R&D, or new technology development?",
+            "7": "Does your organisation support startups, incubators, or entrepreneurship ecosystems?",
+            "8": "Does your organisation implement measurable operational efficiency improvement programmes?",
+            "9": "Does your organisation actively adopt emerging technologies to improve operations?",
+            "10": "Does your organisation measure and report in-country value generation?",
+            "11": "Does your organisation track and improve its local procurement ratio?",
+            "12": "Does your organisation demonstrate revenue sustainability and long-term financial resilience?",
+            "13": "Does your organisation maintain a formal long-term investment strategy?",
+            "14": "Does your organisation implement smart technologies across operations and facilities?",
+            "15": "Does your organisation implement automation systems to improve efficiency and productivity?",
+            "16": "Does your organisation contribute to national infrastructure development?",
+            "17": "Does your organisation participate in industrial ecosystem or cluster development?",
+            "18": "Does your organisation create and report on employment creation outcomes?",
+            "19": "Does your organisation maintain measurable workforce localisation programmes?",
+            "20": "Does your organisation implement supplier continuity and resilience planning?",
+            "21": "Does your organisation maintain rigorous procurement governance frameworks?",
+            "22": "Does your organisation maintain comprehensive crisis preparedness and business continuity plans?",
+            "23": "Does your organisation demonstrate operational resilience and adaptive capacity?",
+            "24": "Does your organisation pursue export growth and international market development?",
+            "25": "Does your organisation maintain strategic international partnerships and alliances?",
+            "26": "Does your organisation demonstrate mature corporate governance aligned with international standards?"
+          }
+        },
+        "environmental": {
+          "label": "Environmental Development",
+          "questions": {
+            "0": "Does your organisation implement measurable greenhouse gas reduction initiatives?",
+            "1": "Does your organisation have a formally approved net zero strategy or roadmap?",
+            "2": "Does your organisation conduct formal climate risk assessments?",
+            "3": "Does your organisation maintain climate adaptation and resilience plans?",
+            "4": "Does your organisation adopt and disclose renewable energy usage?",
+            "5": "Does your organisation implement energy efficiency initiatives across operations?",
+            "6": "Does your organisation implement water efficiency and conservation initiatives?",
+            "7": "Does your organisation maintain formal wastewater management programmes?",
+            "8": "Does your organisation implement recycling and waste diversion programmes?",
+            "9": "Does your organisation apply circular economy principles to resource utilisation?",
+            "10": "Does your organisation implement biodiversity conservation measures?",
+            "11": "Does your organisation monitor and manage air emissions from operations?",
+            "12": "Does your organisation maintain spill prevention and response systems?",
+            "13": "Does your organisation implement raw material efficiency and dematerialisation initiatives?",
+            "14": "Does your organisation practice sustainable sourcing for materials and inputs?",
+            "15": "Does your organisation pursue green building or facility certifications?",
+            "16": "Does your organisation implement sustainable design principles in facility development?",
+            "17": "Does your organisation monitor and reduce fleet and transport emissions?",
+            "18": "Does your organisation implement sustainable logistics and supply chain practices?",
+            "19": "Does your organisation conduct regular environmental audits of operations?",
+            "20": "Does your organisation maintain a certified or formal Environmental Management System (EMS)?",
+            "21": "Does your organisation develop or offer eco-friendly or sustainable products or services?",
+            "22": "Does your organisation implement sustainable packaging practices?",
+            "23": "Does your organisation maintain carbon accounting systems aligned with GHG Protocol?",
+            "24": "Does your organisation publish climate-related financial disclosures (TCFD/IFRS S2)?",
+            "25": "Does your organisation deliver sustainability training programmes to all employees?",
+            "26": "Does your organisation implement employee sustainability engagement and awareness programmes?"
+          }
+        }
       }
     }
   },
@@ -1040,16 +1695,45 @@
         }
       },
       "maturity_levels": {
-        "0": { "range": "0–20", "level": "Critical Governance Risk", "desc": "Governance systems are highly inadequate; significant governance and operational risk exposure" },
-        "1": { "range": "21–40", "level": "Weak Governance Performance", "desc": "Governance practices remain weak and require substantial improvement" },
-        "2": { "range": "41–60", "level": "Emerging Governance Structure", "desc": "Governance systems exist but remain developing and inconsistently implemented" },
-        "3": { "range": "61–80", "level": "Strong Governance Performance", "desc": "Governance structures are well established and generally aligned with recognised governance expectations" },
-        "4": { "range": "81–100", "level": "Leading Governance Practice", "desc": "Advanced maturity, strong oversight, accountability, sustainability integration, and institutional resilience" }
+        "0": {
+          "range": "0–20",
+          "level": "Critical Governance Risk",
+          "desc": "Governance systems are highly inadequate; significant governance and operational risk exposure"
+        },
+        "1": {
+          "range": "21–40",
+          "level": "Weak Governance Performance",
+          "desc": "Governance practices remain weak and require substantial improvement"
+        },
+        "2": {
+          "range": "41–60",
+          "level": "Emerging Governance Structure",
+          "desc": "Governance systems exist but remain developing and inconsistently implemented"
+        },
+        "3": {
+          "range": "61–80",
+          "level": "Strong Governance Performance",
+          "desc": "Governance structures are well established and generally aligned with recognised governance expectations"
+        },
+        "4": {
+          "range": "81–100",
+          "level": "Leading Governance Practice",
+          "desc": "Advanced maturity, strong oversight, accountability, sustainability integration, and institutional resilience"
+        }
       },
       "stats": {
-        "0": { "value": "Qatar CGC Aligned", "label": "Assessment mapped to Qatar Corporate Governance Code requirements for listed and regulated companies" },
-        "1": { "value": "7 Domains", "label": "Board, Shareholder Rights, Stakeholders, Ethics, Risk Management, and Transparency; with weighted scoring" },
-        "2": { "value": "QSE ESG Linked", "label": "Governance scores directly affect QSE ESG ratings and institutional investor capital allocation decisions" }
+        "0": {
+          "value": "Qatar CGC Aligned",
+          "label": "Assessment mapped to Qatar Corporate Governance Code requirements for listed and regulated companies"
+        },
+        "1": {
+          "value": "7 Domains",
+          "label": "Board, Shareholder Rights, Stakeholders, Ethics, Risk Management, and Transparency; with weighted scoring"
+        },
+        "2": {
+          "value": "QSE ESG Linked",
+          "label": "Governance scores directly affect QSE ESG ratings and institutional investor capital allocation decisions"
+        }
       },
       "benefits": {
         "0": "Assess governance maturity against leading standards",
@@ -1070,21 +1754,177 @@
         "5": "Governance improvement roadmap with prioritised actions"
       },
       "audience": {
-        "secretaries": { "label": "Board Members & Company Secretaries", "desc": "Identify board composition gaps and governance code compliance issues." },
-        "audit": { "label": "Audit & Risk Committees", "desc": "Benchmark internal controls and risk oversight against Qatar CGC requirements." },
-        "qse": { "label": "QSE-listed Companies", "desc": "Assess alignment with QSE ESG ratings criteria tied to governance scores." },
-        "ipo": { "label": "Companies Preparing for QSE Listing", "desc": "Establish a governance baseline and close gaps before the IPO process." },
-        "investors": { "label": "Institutional Investors", "desc": "Screen governance maturity before allocating capital to Qatar-listed companies." },
-        "gcc_capital": { "label": "Private Companies Seeking GCC Capital", "desc": "Demonstrate governance maturity as a prerequisite for international institutional investors." }
+        "secretaries": {
+          "label": "Board Members & Company Secretaries",
+          "desc": "Identify board composition gaps and governance code compliance issues."
+        },
+        "audit": {
+          "label": "Audit & Risk Committees",
+          "desc": "Benchmark internal controls and risk oversight against Qatar CGC requirements."
+        },
+        "qse": {
+          "label": "QSE-listed Companies",
+          "desc": "Assess alignment with QSE ESG ratings criteria tied to governance scores."
+        },
+        "ipo": {
+          "label": "Companies Preparing for QSE Listing",
+          "desc": "Establish a governance baseline and close gaps before the IPO process."
+        },
+        "investors": {
+          "label": "Institutional Investors",
+          "desc": "Screen governance maturity before allocating capital to Qatar-listed companies."
+        },
+        "gcc_capital": {
+          "label": "Private Companies Seeking GCC Capital",
+          "desc": "Demonstrate governance maturity as a prerequisite for international institutional investors."
+        }
       },
       "priority_drivers": {
-        "0": { "area": "Board Independence & Oversight", "importance": "Foundation of effective governance" },
-        "1": { "area": "Board Operations & Control", "importance": "Largest governance influence (35% weight)" },
-        "2": { "area": "Risk Governance Integration", "importance": "Critical for organisational resilience" },
-        "3": { "area": "Transparency & Disclosure", "importance": "Builds trust and stakeholder credibility" },
-        "4": { "area": "Ethical Leadership", "importance": "Supports institutional integrity" },
-        "5": { "area": "Accountability Systems", "importance": "Enables effective oversight" },
-        "6": { "area": "Sustainability Governance", "importance": "Increasing investor and regulatory focus" }
+        "0": {
+          "area": "Board Independence & Oversight",
+          "importance": "Foundation of effective governance"
+        },
+        "1": {
+          "area": "Board Operations & Control",
+          "importance": "Largest governance influence (35% weight)"
+        },
+        "2": {
+          "area": "Risk Governance Integration",
+          "importance": "Critical for organisational resilience"
+        },
+        "3": {
+          "area": "Transparency & Disclosure",
+          "importance": "Builds trust and stakeholder credibility"
+        },
+        "4": {
+          "area": "Ethical Leadership",
+          "importance": "Supports institutional integrity"
+        },
+        "5": {
+          "area": "Accountability Systems",
+          "importance": "Enables effective oversight"
+        },
+        "6": {
+          "area": "Sustainability Governance",
+          "importance": "Increasing investor and regulatory focus"
+        }
+      }
+    },
+    "tool": {
+      "maturity": {
+        "leading": {
+          "label": "Leading Governance Practice"
+        },
+        "strong": {
+          "label": "Strong Governance Performance"
+        },
+        "emerging": {
+          "label": "Emerging Governance Structure"
+        },
+        "weak": {
+          "label": "Weak Governance Performance"
+        },
+        "critical": {
+          "label": "Critical Governance Risk"
+        }
+      },
+      "index_score": "GOVERNANCE INDEX SCORE",
+      "sections": {
+        "foundation": {
+          "label": "Introduction & Governance Foundation",
+          "questions": {
+            "0": "Has the company formally established, approved, and publicly disclosed a Board Charter defining Board responsibilities?",
+            "1": "Do governance documents clearly distinguish Board vs executive management responsibilities?",
+            "2": "Are Board member responsibilities regarding governance policies formally documented and communicated?",
+            "3": "What processes ensure directors and senior management understand and comply with the applicable governance code?",
+            "4": "Do governance documents show the Board's role in developing and monitoring the company's strategic direction?",
+            "5": "Does the company's strategic framework actively promote long-term sustainability and responsible growth?",
+            "6": "Are all Board committees governed by formally approved terms of reference defining their mandate and authority?"
+          }
+        },
+        "board": {
+          "label": "Board Operations & Control",
+          "questions": {
+            "0": "Has the Board established a Nomination Committee with appropriate independence (at least one-third independent directors)?",
+            "1": "Are formal Board nomination, selection, and onboarding procedures adopted and publicly communicated?",
+            "2": "Is the Board composition sufficient to effectively oversee operations, strategy, sustainability, and long-term objectives?",
+            "3": "Does the Board have a formal diversity and inclusion policy for gender, background, and independence?",
+            "4": "Do Board members collectively possess sufficient expertise in governance, finance, strategy, and sustainability?",
+            "5": "Do independent directors constitute at least one-third of the total Board membership?",
+            "6": "Are the roles of Chairperson and Chief Executive Officer assigned to separate individuals?",
+            "7": "Has the Board established an effective and independent Audit Committee?",
+            "8": "Has the Board implemented a formal annual evaluation process for the Board, Committees, and CEO?",
+            "9": "Do Board members regularly participate in governance, sustainability, and leadership development training?",
+            "10": "Has the Board established an independent Remuneration Committee?",
+            "11": "Has the company implemented effective compliance oversight mechanisms?"
+          }
+        },
+        "shareholders": {
+          "label": "Rights of Shareholders",
+          "questions": {
+            "0": "Does the governance framework promote equitable treatment of all shareholders including minority and foreign shareholders?",
+            "1": "Beyond the AGM, has the Board established mechanisms for shareholders to exercise rights and access information?",
+            "2": "How does the Board facilitate meaningful shareholder participation in AGMs and other forums?",
+            "3": "Are minority and foreign shareholders treated fairly in corporate decision-making?",
+            "4": "Does the Board proactively provide timely, accurate, and accessible information to shareholders and investors?"
+          }
+        },
+        "stakeholders": {
+          "label": "Stakeholder Relations",
+          "questions": {
+            "0": "Has the Board adopted a stakeholder-inclusive governance approach formally identifying key stakeholder groups?",
+            "1": "Has the company developed formal policies to manage relationships with key stakeholder groups?",
+            "2": "Does the Board systematically consider stakeholder interests when making strategic and governance decisions?",
+            "3": "Does the company's strategy identify and address stakeholder-related risks and opportunities?",
+            "4": "Has the Board established communication and feedback mechanisms for transparent stakeholder interactions?",
+            "5": "Does the Board periodically engage stakeholders to assess concerns and strengthen trust?",
+            "6": "Has the company implemented a formal dispute resolution framework for stakeholder grievances?"
+          }
+        },
+        "ethics": {
+          "label": "Ethics & Social Responsibility",
+          "questions": {
+            "0": "Are corporate decisions guided by principles of accountability, transparency, fairness, integrity, and sustainability?",
+            "1": "Has the company established a comprehensive Code of Ethics incorporating sustainability principles?",
+            "2": "Has the Board integrated ethical conduct and sustainability into governance systems and organisational culture?",
+            "3": "Does the compliance function actively monitor adherence to ethical standards across the organisation?",
+            "4": "Does the Board incorporate ethical risks, sustainability threats, and social impacts into enterprise risk management?",
+            "5": "How does the company evaluate and disclose performance relating to ethics, compliance, and sustainability?",
+            "6": "Has the company established an effective confidential whistleblowing framework protecting whistleblowers?",
+            "7": "Has the Board developed formal policies addressing corporate citizenship and social responsibility?",
+            "8": "Does the Board evaluate broader social, environmental, and stakeholder impacts from operations?",
+            "9": "Does the Board regularly monitor and disclose corporate citizenship and sustainability activities?"
+          }
+        },
+        "risk": {
+          "label": "Accountability, Risk Management & Internal Control",
+          "questions": {
+            "0": "Do the Audit Committee and Board regularly review the integrity and accuracy of financial statements?",
+            "1": "Does the Annual Report include a Board statement acknowledging responsibility for financial statements?",
+            "2": "Has the Board established procedures to monitor the independence and effectiveness of external auditors?",
+            "3": "Has the company adopted integrated reporting practices combining financial and non-financial information?",
+            "4": "Has the Board established a comprehensive enterprise risk management framework?",
+            "5": "Does the Board periodically review the adequacy and effectiveness of internal control systems?",
+            "6": "Does the Board annually evaluate the effectiveness of risk management and communicate results to stakeholders?",
+            "7": "Has the company established an independent internal audit function reporting to the Audit Committee?",
+            "8": "Does the Board provide comprehensive disclosure on Audit Committee activities in the Annual Report?"
+          }
+        },
+        "transparency": {
+          "label": "Transparency & Disclosure",
+          "questions": {
+            "0": "Has the company established policies ensuring timely, accurate, and transparent communication of material information?",
+            "1": "Does the Annual Report provide comprehensive governance disclosures including Board composition and activities?",
+            "2": "Does the Annual Report disclose the company's mission, vision, strategic objectives, and sustainability priorities?",
+            "3": "Does the Annual Report include transparent disclosures on remuneration, whistleblowing, and accountability?",
+            "4": "Does the company website provide current governance information including Board Charter and Code of Ethics?",
+            "5": "Does the Board disclose a detailed management discussion explaining operational performance and strategic risks?",
+            "6": "Has the company disclosed compliance with laws, governance standards, and corporate citizenship initiatives?",
+            "7": "Has the Board made all mandatory governance disclosures including regulatory compliance confirmation?",
+            "8": "Has the company disclosed key governance policies for risk management, IT governance, and cybersecurity?",
+            "9": "Does the company disclose comprehensive shareholder structure and ownership information?"
+          }
+        }
       }
     }
   },
@@ -1120,11 +1960,31 @@
       "tool_title": "ESMS Self-Assessment",
       "tool_subtitle": "Evaluate your Environmental and Social Management System across all nine IFC Performance Standard 1 elements. Results update in real-time.",
       "maturity_levels": {
-        "0": { "range": "0–20", "level": "Critical Deficiency", "desc": "ESMS is largely absent; urgent attention required across all nine elements" },
-        "1": { "range": "21–40", "level": "Early Stage", "desc": "Some ESMS elements exist in isolation; major gaps persist" },
-        "2": { "range": "41–60", "level": "Developing", "desc": "ESMS framework is in place; implementation gaps require attention" },
-        "3": { "range": "61–80", "level": "Operational", "desc": "ESMS is functioning; continuous improvement opportunities identified" },
-        "4": { "range": "81–100", "level": "Advanced", "desc": "ESMS meets or exceeds IFC PS1 requirements across all elements" }
+        "0": {
+          "range": "0–20",
+          "level": "Critical Deficiency",
+          "desc": "ESMS is largely absent; urgent attention required across all nine elements"
+        },
+        "1": {
+          "range": "21–40",
+          "level": "Early Stage",
+          "desc": "Some ESMS elements exist in isolation; major gaps persist"
+        },
+        "2": {
+          "range": "41–60",
+          "level": "Developing",
+          "desc": "ESMS framework is in place; implementation gaps require attention"
+        },
+        "3": {
+          "range": "61–80",
+          "level": "Operational",
+          "desc": "ESMS is functioning; continuous improvement opportunities identified"
+        },
+        "4": {
+          "range": "81–100",
+          "level": "Advanced",
+          "desc": "ESMS meets or exceeds IFC PS1 requirements across all elements"
+        }
       },
       "benefits": {
         "0": "Identify ESMS gaps before lender due diligence",
@@ -1135,11 +1995,151 @@
         "5": "Prioritise ESMS investments efficiently"
       },
       "audience": {
-        "financing": { "label": "Businesses Seeking IFC/QDB Financing", "desc": "Lenders require a structured ESMS before approving financing. Identify your gaps first." },
-        "esg_teams": { "label": "ESG & Sustainability Teams", "desc": "Benchmark ESMS maturity against IFC Performance Standard 1 requirements." },
-        "operations": { "label": "Operations Managers", "desc": "Understand which ESMS elements need strengthening before an audit or due diligence review." },
-        "supply_chain": { "label": "Supply Chain Managers", "desc": "Assess supplier ESMS readiness as part of responsible sourcing programmes." },
-        "developers": { "label": "Project Developers", "desc": "Establish an ESMS baseline for projects financed by development finance institutions." }
+        "financing": {
+          "label": "Businesses Seeking IFC/QDB Financing",
+          "desc": "Lenders require a structured ESMS before approving financing. Identify your gaps first."
+        },
+        "esg_teams": {
+          "label": "ESG & Sustainability Teams",
+          "desc": "Benchmark ESMS maturity against IFC Performance Standard 1 requirements."
+        },
+        "operations": {
+          "label": "Operations Managers",
+          "desc": "Understand which ESMS elements need strengthening before an audit or due diligence review."
+        },
+        "supply_chain": {
+          "label": "Supply Chain Managers",
+          "desc": "Assess supplier ESMS readiness as part of responsible sourcing programmes."
+        },
+        "developers": {
+          "label": "Project Developers",
+          "desc": "Establish an ESMS baseline for projects financed by development finance institutions."
+        }
+      }
+    },
+    "tool": {
+      "maturity": {
+        "advanced": {
+          "label": "Advanced"
+        },
+        "operational": {
+          "label": "Operational"
+        },
+        "developing": {
+          "label": "Developing"
+        },
+        "early": {
+          "label": "Early Stage"
+        },
+        "critical": {
+          "label": "Critical Deficiency"
+        }
+      },
+      "sections": {
+        "policy": {
+          "label": "Policy",
+          "desc": "E&S policy scope, approval, communication, and leadership commitment.",
+          "questions": {
+            "0": "Does your organisation have a formal Environmental & Social policy aligned with IFC Performance Standards?",
+            "1": "Does your E&S policy cover occupational health & safety objectives and principles?",
+            "2": "Does your E&S policy address labour and working conditions requirements?",
+            "3": "Does your E&S policy address community health, safety, and security?",
+            "4": "How regularly do you review and revise your E&S policies?",
+            "5": "How do you communicate your E&S policies to employees and stakeholders?",
+            "6": "What level of commitment do senior management and the board demonstrate to E&S policies?"
+          }
+        },
+        "risks": {
+          "label": "Identification of Risks & Impacts",
+          "desc": "Systematic identification of environmental, OHS, labour, and community risks.",
+          "questions": {
+            "0": "Does your risk assessment cover environmental factors (energy, water, waste, climate change, habitat, wastewater, hazardous materials)?",
+            "1": "Does your risk assessment evaluate occupational health and safety hazards by frequency and severity?",
+            "2": "Does your risk assessment address labour and working conditions factors (age profiles, gender, migrants, temporary workers)?",
+            "3": "Does your risk assessment cover community health, safety, and security impacts?",
+            "4": "How formally do you identify and assess environmental risks across all business processes?",
+            "5": "How formally do you identify and assess occupational health and safety risks?",
+            "6": "How formally do you assess labour and working conditions risks?",
+            "7": "How formally do you assess risks to community health and safety?",
+            "8": "How inclusive is your risk identification process (who participates)?"
+          }
+        },
+        "programs": {
+          "label": "Management Programs",
+          "desc": "Action plans, procedures, and monitoring for identified E&S risks.",
+          "questions": {
+            "0": "How do you respond when environmental and social problems are discovered?",
+            "1": "How well do your procedures address identified E&S risks and impacts?",
+            "2": "How are your E&S action plans developed?",
+            "3": "How structured are your E&S action plans?",
+            "4": "How do you ensure action plans are implemented and monitored?"
+          }
+        },
+        "capacity": {
+          "label": "Organizational Capacity & Competency",
+          "desc": "Staffing, training, resources, and leadership accountability for ESMS.",
+          "questions": {
+            "0": "What functional areas of your company have day-to-day involvement in managing E&S risks?",
+            "1": "What responsibilities and authority do your E&S risk management personnel have?",
+            "2": "What is your current level of expertise in developing and managing your ESMS?",
+            "3": "How comprehensive is your employee training on the ESMS?",
+            "4": "Does senior management or the board accept accountability for implementing all ESMS elements?",
+            "5": "What resource commitments has senior management made to implement the ESMS?",
+            "6": "Does the company have a centralised E&S risk management system with KPI tracking?",
+            "7": "How many KPIs measuring E&S performance are tied to senior management reviews?",
+            "8": "Are regular internal or external reviews/audits of E&S risks conducted and reported to the board?",
+            "9": "How are risks associated with change management addressed in operations?",
+            "10": "Which key E&S commitments does the board discuss regularly?"
+          }
+        },
+        "emergency": {
+          "label": "Emergency Preparedness & Response",
+          "desc": "Plans, training, drills, and equipment for emergency management.",
+          "questions": {
+            "0": "How comprehensive is your emergency preparedness and response plan?",
+            "1": "How do you develop practical skills for emergency response?",
+            "2": "How do you train your workforce on emergency management?",
+            "3": "How well do you manage emergency detection, alarm, and response equipment?"
+          }
+        },
+        "stakeholder": {
+          "label": "Stakeholder Engagement",
+          "desc": "Identifying and involving external stakeholders in E&S management.",
+          "questions": {
+            "0": "How do you identify external groups that could be affected by or influence your company?",
+            "1": "How do you involve external stakeholders in your E&S management programme?",
+            "2": "With which external organisations do you work to improve E&S performance?"
+          }
+        },
+        "grievance": {
+          "label": "External Communications & Grievance Mechanisms",
+          "desc": "Channels for community complaints, inquiries, and formal grievances.",
+          "questions": {
+            "0": "How would you respond if local community representatives complained about negative E&S impacts?",
+            "1": "How comprehensive is your external stakeholder grievance mechanism?",
+            "2": "Who is responsible for handling stakeholder inquiries and formal complaints?"
+          }
+        },
+        "reporting": {
+          "label": "Ongoing Reporting to Affected Communities",
+          "desc": "Information sharing with affected communities and regulatory authorities.",
+          "questions": {
+            "0": "How do you communicate with affected communities about E&S risks and impacts?",
+            "1": "What information do you report to affected communities?",
+            "2": "What channels do you use for reporting to and receiving feedback from affected communities?",
+            "3": "How do you perform and disclose E&S regulatory reporting to relevant authorities?"
+          }
+        },
+        "monitoring": {
+          "label": "Monitoring & Review",
+          "desc": "Measuring E&S performance, using data to improve, and senior management review.",
+          "questions": {
+            "0": "How comprehensive is your E&S monitoring plan?",
+            "1": "How do you use monitoring results to improve performance?",
+            "2": "What resources and methods do you use to monitor E&S performance?",
+            "3": "What is senior management's level of involvement in reviewing the ESMS?"
+          }
+        }
       }
     }
   },
@@ -1189,11 +2189,31 @@
         }
       },
       "maturity_levels": {
-        "0": { "range": "0–20%", "level": "Critical Deficiency", "desc": "Minimal ESG disclosure; non-compliant with QSE mandatory requirements" },
-        "1": { "range": "21–40%", "level": "Early Stage", "desc": "Limited ESG disclosure in place; significant gaps across all pillars" },
-        "2": { "range": "41–60%", "level": "Developing", "desc": "Partial QSE compliance; key metrics missing in one or more pillars" },
-        "3": { "range": "61–80%", "level": "Compliant", "desc": "Meets core QSE ESG disclosure requirements across Environmental, Social, and Governance" },
-        "4": { "range": "81–100%", "level": "Leading Disclosure", "desc": "Exceeds QSE requirements; strong E/S/G integration and investor-grade transparency" }
+        "0": {
+          "range": "0–20%",
+          "level": "Critical Deficiency",
+          "desc": "Minimal ESG disclosure; non-compliant with QSE mandatory requirements"
+        },
+        "1": {
+          "range": "21–40%",
+          "level": "Early Stage",
+          "desc": "Limited ESG disclosure in place; significant gaps across all pillars"
+        },
+        "2": {
+          "range": "41–60%",
+          "level": "Developing",
+          "desc": "Partial QSE compliance; key metrics missing in one or more pillars"
+        },
+        "3": {
+          "range": "61–80%",
+          "level": "Compliant",
+          "desc": "Meets core QSE ESG disclosure requirements across Environmental, Social, and Governance"
+        },
+        "4": {
+          "range": "81–100%",
+          "level": "Leading Disclosure",
+          "desc": "Exceeds QSE requirements; strong E/S/G integration and investor-grade transparency"
+        }
       },
       "outputs": {
         "0": "QSE ESG compliance score with overall readiness rating",
@@ -1203,13 +2223,34 @@
         "4": "Improvement prioritisation roadmap by pillar"
       },
       "audience": {
-        "qse": { "label": "QSE-listed Companies", "desc": "Confirm compliance with QSE mandatory ESG disclosure guidelines." },
-        "ir": { "label": "IR & Governance Teams", "desc": "Identify gaps in ESG data collection before the annual reporting cycle." },
-        "consultants": { "label": "ESG Consultants", "desc": "Provide QSE-listed clients with a scored baseline for disclosure improvement." },
-        "preparing": { "label": "Companies Preparing for QSE Listing", "desc": "Establish an ESG disclosure baseline before IPO readiness reviews." },
-        "sustainability": { "label": "Sustainability Officers", "desc": "Identify specific disclosure gaps and prioritise data collection programmes." },
-        "irteams": { "label": "Investor Relations Teams", "desc": "Understand what institutional investors see when reviewing your QSE ESG score." },
-        "board": { "label": "Board ESG Committees", "desc": "Get a board-level view of ESG compliance status and governance obligations." }
+        "qse": {
+          "label": "QSE-listed Companies",
+          "desc": "Confirm compliance with QSE mandatory ESG disclosure guidelines."
+        },
+        "ir": {
+          "label": "IR & Governance Teams",
+          "desc": "Identify gaps in ESG data collection before the annual reporting cycle."
+        },
+        "consultants": {
+          "label": "ESG Consultants",
+          "desc": "Provide QSE-listed clients with a scored baseline for disclosure improvement."
+        },
+        "preparing": {
+          "label": "Companies Preparing for QSE Listing",
+          "desc": "Establish an ESG disclosure baseline before IPO readiness reviews."
+        },
+        "sustainability": {
+          "label": "Sustainability Officers",
+          "desc": "Identify specific disclosure gaps and prioritise data collection programmes."
+        },
+        "irteams": {
+          "label": "Investor Relations Teams",
+          "desc": "Understand what institutional investors see when reviewing your QSE ESG score."
+        },
+        "board": {
+          "label": "Board ESG Committees",
+          "desc": "Get a board-level view of ESG compliance status and governance obligations."
+        }
       },
       "badge_text": "Free · No sign-up required · Instant results",
       "hero_title_full": "Check your readiness for",
@@ -1233,9 +2274,18 @@
       "tool_title": "QSE ESG Alignment & Readiness",
       "tool_subtitle": "Assess your organisation's compliance and readiness across the three QSE ESG disclosure pillars. Scores update in real-time using QSE-mandated pillar weights: Environmental 35%, Social 35%, Governance 30%.",
       "stats": {
-        "0": { "value": "QSE Mandatory", "label": "QSE ESG Disclosure Guidelines are mandatory for all Qatar Stock Exchange-listed companies" },
-        "1": { "value": "IFRS & GRI Aligned", "label": "Assessment criteria mapped to IFRS Sustainability Standards and GRI framework disclosure requirements" },
-        "2": { "value": "3 Pillars", "label": "Environmental (35%), Social (35%), Governance (30%); the full QSE ESG reporting scope with exact QSE weights" }
+        "0": {
+          "value": "QSE Mandatory",
+          "label": "QSE ESG Disclosure Guidelines are mandatory for all Qatar Stock Exchange-listed companies"
+        },
+        "1": {
+          "value": "IFRS & GRI Aligned",
+          "label": "Assessment criteria mapped to IFRS Sustainability Standards and GRI framework disclosure requirements"
+        },
+        "2": {
+          "value": "3 Pillars",
+          "label": "Environmental (35%), Social (35%), Governance (30%); the full QSE ESG reporting scope with exact QSE weights"
+        }
       },
       "result_labels": {
         "your_qse_score": "Your QSE Score",
@@ -1245,6 +2295,79 @@
         "lead_desc": "Enter your name and email to receive a detailed compliance report with filing checklist and improvement roadmap.",
         "all_set_desc": "Your QSE ESG results are ready. Use the pillar breakdown above to identify priority gaps.",
         "readiness_score": "QSE ESG READINESS SCORE"
+      }
+    },
+    "tool": {
+      "maturity": {
+        "leading": {
+          "label": "Leading Disclosure",
+          "desc": "Exceeds QSE requirements — industry-leading ESG transparency and integration."
+        },
+        "compliant": {
+          "label": "Compliant",
+          "desc": "Meets core QSE ESG disclosure requirements across E, S, and G pillars."
+        },
+        "developing": {
+          "label": "Developing",
+          "desc": "Partial QSE compliance — key metrics missing in one or more pillars."
+        },
+        "early": {
+          "label": "Early Stage",
+          "desc": "Limited ESG disclosure in place — significant gaps across all pillars."
+        },
+        "critical": {
+          "label": "Critical Deficiency",
+          "desc": "Minimal ESG disclosure — non-compliant with QSE mandatory requirements."
+        }
+      },
+      "sections": {
+        "environmental": {
+          "label": "Environmental",
+          "questions": {
+            "0": "Does the organisation maintain a formally approved environmental sustainability or climate policy?",
+            "1": "Does the organisation identify, assess, and manage material environmental impacts arising from its operations and activities?",
+            "2": "Does the organisation monitor and disclose energy consumption across operational activities and facilities?",
+            "3": "Does the organisation implement measurable initiatives to improve energy efficiency and reduce energy intensity?",
+            "4": "Does the organisation measure, monitor, and disclose greenhouse gas emissions across relevant operational scopes?",
+            "5": "Does the organisation utilise cleaner, low-carbon, or sustainable energy sources within its operations?",
+            "6": "Does the organisation implement renewable energy initiatives or increase renewable energy utilisation within operations?",
+            "7": "Does the organisation implement water efficiency, conservation, or water management initiatives?",
+            "8": "Does the organisation implement waste reduction, recycling, or circular economy practices?"
+          }
+        },
+        "social": {
+          "label": "Social",
+          "questions": {
+            "0": "Does the organisation monitor and disclose workforce composition and full-time employee statistics?",
+            "1": "Does the organisation provide employee benefits, welfare support, and workforce wellbeing programs?",
+            "2": "Does the organisation monitor employee turnover, workforce retention, and talent stability indicators?",
+            "3": "Does the organisation provide structured employee training and professional development programs?",
+            "4": "Does the organisation implement employee health and wellbeing initiatives?",
+            "5": "Does the organisation monitor occupational health, workplace safety, and injury performance indicators?",
+            "6": "Does the organisation maintain a formal human rights policy aligned with national or international standards?",
+            "7": "Does the organisation maintain systems to identify, prevent, and address human rights violations across operations and supply chains?",
+            "8": "Does the organisation implement measures to prevent child labour, forced labour, and unethical labour practices?",
+            "9": "Does the organisation promote gender diversity and female workforce participation across operational and leadership levels?",
+            "10": "Does the organisation maintain measurable Qatarisation or national workforce development initiatives?",
+            "11": "Does the organisation invest in community development, social impact, or national contribution initiatives?",
+            "12": "Does the organisation prioritise local procurement and support local suppliers, SMEs, or national value creation initiatives?"
+          }
+        },
+        "governance": {
+          "label": "Governance",
+          "questions": {
+            "0": "Does the organisation maintain Board diversity policies and diversity within governance structures?",
+            "1": "Does the organisation maintain an appropriate proportion of independent Board members?",
+            "2": "Are the roles of Board Chairperson and Chief Executive Officer separated within the organisation?",
+            "3": "Does the organisation disclose shareholder voting outcomes and governance transparency information?",
+            "4": "Does the organisation monitor gender pay equity and workforce compensation fairness?",
+            "5": "Does the organisation disclose executive remuneration and compensation governance practices?",
+            "6": "Is executive compensation linked to ESG, sustainability, or long-term organisational performance objectives?",
+            "7": "Does the organisation maintain and enforce a formal code of ethics and business conduct?",
+            "8": "Does the organisation maintain supplier codes of conduct or responsible procurement governance systems?",
+            "9": "Does the organisation maintain anti-bribery, anti-corruption, and whistleblowing systems and controls?"
+          }
+        }
       }
     }
   },
@@ -1327,5 +2450,45 @@
     "desc": "The page you are looking for does not exist or has been moved.",
     "go_home": "Go Home",
     "free_tools": "Free Tools"
+  },
+  "score_dashboard": {
+    "total_carbon": "Total Carbon Footprint",
+    "domain_breakdown": "Domain Breakdown",
+    "radar_view": "Radar View",
+    "emissions_by_scope": "Emissions by Scope",
+    "improvement_tips": "Improvement Tips",
+    "preview_report": "Preview Report",
+    "excel": "Excel",
+    "pdf_report": "PDF Report",
+    "exporting": "Exporting...",
+    "score": "Score"
+  },
+  "pulse": {
+    "waiting_integration": "Waiting for {{platform}} integration",
+    "start_free_trial": "Start Free Trial",
+    "calculate_score": "Calculate Score →",
+    "back_to_assessment": "← Back to assessment",
+    "progress": "Progress",
+    "complete": "complete",
+    "your_score": "Your Score",
+    "category_scores": "Category Scores",
+    "answered": "answered",
+    "of_total_score": "of total score",
+    "no": "No",
+    "planning": "Planning",
+    "partial": "Partial",
+    "mostly": "Mostly",
+    "yes": "Yes",
+    "leader": "Leader",
+    "advanced": "Advanced",
+    "developing": "Developing",
+    "initial": "Initial",
+    "laggard": "Laggard",
+    "leader_desc": "Exceptional performance — industry benchmark.",
+    "advanced_desc": "Strong foundations with competitive advantage.",
+    "developing_desc": "Programme in progress — key gaps remain.",
+    "initial_desc": "Early-stage awareness — significant opportunity.",
+    "laggard_desc": "Significant improvements needed.",
+    "track_improve": "Track and improve your score with {{platform}} — full reporting, benchmarking, and compliance tools."
   }
 }
