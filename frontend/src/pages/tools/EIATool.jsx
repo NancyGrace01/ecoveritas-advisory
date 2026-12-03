@@ -460,6 +460,7 @@ function EIAToolInteractive() {
 
   const totalScore = Math.round(domainScores.reduce((sum, d) => sum + (d.score * d.weight), 0))
   const maturity = getMaturity(totalScore)
+  const maturityKey = totalScore >= 90 ? 'exceptional' : totalScore >= 80 ? 'high' : totalScore >= 70 ? 'adequate' : totalScore >= 60 ? 'partial' : totalScore >= 50 ? 'poor' : 'inadequate'
 
   const setAnswer = (domKey, qi, value) => {
     setAnswers(prev => ({ ...prev, [domKey + '_' + qi]: value }))
@@ -491,23 +492,23 @@ function EIAToolInteractive() {
           <div style={{ padding: '16px 16px 0' }}>
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: '1px solid ' + BORDER, padding: 16, marginBottom: 8 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <span style={{ fontWeight: 700, color: WHITE, fontSize: 14 }}>Progress</span>
+                <span style={{ fontWeight: 700, color: WHITE, fontSize: 14 }}>{t('common.progress')}</span>
                 <span style={{ color: MUTED, fontSize: 13 }}>{answered}/{TOTAL_Q}</span>
               </div>
               <div style={{ height: 6, backgroundColor: CARD2, borderRadius: 3, marginBottom: 4 }}>
                 <div style={{ height: 6, width: progress + '%', backgroundColor: ACCENT, borderRadius: 3, transition: 'width 0.3s' }} />
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
-                <span style={{ fontSize: 12, color: MUTED }}>{progress}% complete</span>
-                <span style={{ fontSize: 20, fontWeight: 900, color: maturity.color }}>{totalScore} <span style={{ fontSize: 11, fontWeight: 600 }}>{maturity.label}</span></span>
+                <span style={{ fontSize: 12, color: MUTED }}>{progress}% {t('common.complete')}</span>
+                <span style={{ fontSize: 20, fontWeight: 900, color: maturity.color }}>{totalScore} <span style={{ fontSize: 11, fontWeight: 600 }}>{t(`eia_tool.tool.maturity.${maturityKey}.label`)}</span></span>
               </div>
             </div>
           </div>
         )}
         <div style={{ flex: 1, padding: isMobile ? '16px 16px' : '32px 40px', minWidth: 0 }}>
-          <h1 style={{ fontSize: 26, fontWeight: 900, color: WHITE, margin: '0 0 6px' }}>Environmental Impact Assessment Score</h1>
+          <h1 style={{ fontSize: 26, fontWeight: 900, color: WHITE, margin: '0 0 6px' }}>{t('eia_tool.tool.title')}</h1>
           <p style={{ color: MUTED, fontSize: 14, margin: '0 0 28px', lineHeight: 1.6 }}>
-            Evaluate your EIA report across eight weighted domains aligned to IFC Performance Standards, Equator Principles, and World Bank OP 4.01. Scores update in real-time.
+            {t('eia_tool.tool.subtitle')}
           </p>
 
           {DOMAINS.map(dom => {
@@ -521,11 +522,11 @@ function EIAToolInteractive() {
                       <DomIcon style={{ width: 18, height: 18, color: dom.color }} />
                     </div>
                     <div>
-                      <div style={{ fontSize: 16, fontWeight: 800, color: WHITE }}>{dom.label}</div>
-                      <div style={{ fontSize: 12, color: MUTED }}>Weight: {dom.pct} of total score</div>
+                      <div style={{ fontSize: 16, fontWeight: 800, color: WHITE }}>{t(`eia_tool.tool.sections.${dom.key}.label`)}</div>
+                      <div style={{ fontSize: 12, color: MUTED }}>{t('eia_tool.tool.weight_of', { pct: dom.pct })}</div>
                     </div>
                   </div>
-                  <div style={{ fontSize: 13, color: MUTED }}>{domAnswered}/{dom.questions.length} answered</div>
+                  <div style={{ fontSize: 13, color: MUTED }}>{domAnswered}/{dom.questions.length} {t('common.answered')}</div>
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -572,19 +573,19 @@ function EIAToolInteractive() {
           {showResults && (
             <div style={{ marginTop: 32, backgroundColor: CARD, border: '1px solid ' + BORDER, borderRadius: 20, padding: 32 }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28 }}>
-                <h2 style={{ fontSize: 22, fontWeight: 900, color: WHITE, margin: 0 }}>Your EIA Assessment Results</h2>
+                <h2 style={{ fontSize: 22, fontWeight: 900, color: WHITE, margin: 0 }}>{t('eia_tool.tool.results_title')}</h2>
                 <button onClick={() => setShowResults(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: MUTED }}>
                   <X style={{ width: 20, height: 20 }} />
                 </button>
               </div>
               <div style={{ textAlign: 'center', marginBottom: 32 }}>
                 <div style={{ fontSize: 72, fontWeight: 900, color: maturity.color, lineHeight: 1 }}>{totalScore}</div>
-                <div style={{ fontSize: 14, color: MUTED, marginTop: 4 }}>EIA Assessment Score</div>
-                <div style={{ marginTop: 12, display: 'inline-block', backgroundColor: maturity.color + '20', color: maturity.color, fontSize: 15, fontWeight: 700, padding: '6px 20px', borderRadius: 24 }}>{maturity.label}</div>
-                <p style={{ fontSize: 14, color: MUTED, marginTop: 12 }}>{maturity.desc}</p>
+                <div style={{ fontSize: 14, color: MUTED, marginTop: 4 }}>{t('eia_tool.tool.score_label')}</div>
+                <div style={{ marginTop: 12, display: 'inline-block', backgroundColor: maturity.color + '20', color: maturity.color, fontSize: 15, fontWeight: 700, padding: '6px 20px', borderRadius: 24 }}>{t(`eia_tool.tool.maturity.${maturityKey}.label`)}</div>
+                <p style={{ fontSize: 14, color: MUTED, marginTop: 12 }}>{t(`eia_tool.tool.maturity.${maturityKey}.desc`)}</p>
               </div>
               <div style={{ height: 1, backgroundColor: BORDER, margin: '0 0 24px' }} />
-              <h3 style={{ fontSize: 16, fontWeight: 800, color: WHITE, margin: '0 0 16px' }}>Domain Breakdown</h3>
+              <h3 style={{ fontSize: 16, fontWeight: 800, color: WHITE, margin: '0 0 16px' }}>{t('eia_tool.tool.domain_breakdown')}</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {domainScores.map(d => {
                   const DomIcon = d.icon
@@ -593,7 +594,7 @@ function EIAToolInteractive() {
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                           <DomIcon style={{ width: 14, height: 14, color: d.color }} />
-                          <span style={{ fontSize: 13, color: WHITE, fontWeight: 600 }}>{d.label}</span>
+                          <span style={{ fontSize: 13, color: WHITE, fontWeight: 600 }}>{t(`eia_tool.tool.sections.${d.key}.label`)}</span>
                           <span style={{ fontSize: 11, color: MUTED }}>({d.pct})</span>
                         </div>
                         <span style={{ fontSize: 13, fontWeight: 800, color: d.color }}>{d.score}%</span>
@@ -601,14 +602,14 @@ function EIAToolInteractive() {
                       <div style={{ height: 6, backgroundColor: CARD2, borderRadius: 3 }}>
                         <div style={{ height: 6, width: d.score + '%', backgroundColor: d.color, borderRadius: 3, transition: 'width 0.5s' }} />
                       </div>
-                      <div style={{ fontSize: 11, color: MUTED, marginTop: 3 }}>{d.answeredCount}/{d.questions.length} questions answered</div>
+                      <div style={{ fontSize: 11, color: MUTED, marginTop: 3 }}>{d.answeredCount}/{d.questions.length} {t('eia_tool.tool.questions_answered')}</div>
                     </div>
                   )
                 })}
               </div>
               <div style={{ marginTop: 24, textAlign: 'center' }}>
                 <button onClick={reset} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 24px', borderRadius: 10, backgroundColor: CARD2, border: '1px solid ' + BORDER, color: MUTED, fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
-                  <RefreshCw style={{ width: 16, height: 16 }} /> Start New Assessment
+                  <RefreshCw style={{ width: 16, height: 16 }} /> {t('eia_tool.tool.start_new')}
                 </button>
               </div>
             </div>
@@ -621,29 +622,29 @@ function EIAToolInteractive() {
           <div style={{ position: 'sticky', top: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: '1px solid ' + BORDER, padding: 20 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>Progress</span>
+                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>{t('common.progress')}</span>
                 <span style={{ color: MUTED, fontSize: 13 }}>{answered}/{TOTAL_Q}</span>
               </div>
               <div style={{ height: 6, backgroundColor: CARD2, borderRadius: 3, marginBottom: 6 }}>
                 <div style={{ height: 6, width: progress + '%', backgroundColor: ACCENT, borderRadius: 3, transition: 'width 0.3s' }} />
               </div>
-              <div style={{ fontSize: 12, color: MUTED }}>{progress}% complete</div>
+              <div style={{ fontSize: 12, color: MUTED }}>{progress}% {t('common.complete')}</div>
             </div>
 
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: '1px solid ' + BORDER, padding: 20 }}>
-              <div style={{ fontWeight: 700, color: WHITE, fontSize: 15, marginBottom: 14 }}>Live Score</div>
+              <div style={{ fontWeight: 700, color: WHITE, fontSize: 15, marginBottom: 14 }}>{t('eia_tool.tool.live_score')}</div>
               <div style={{ textAlign: 'center', marginBottom: 16 }}>
                 <div style={{ fontSize: 56, fontWeight: 900, color: maturity.color, lineHeight: 1 }}>{totalScore}</div>
-                <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>out of 100</div>
-                <div style={{ marginTop: 10, display: 'inline-block', backgroundColor: maturity.color + '20', color: maturity.color, fontSize: 13, fontWeight: 700, padding: '4px 14px', borderRadius: 20 }}>{maturity.label}</div>
-                <p style={{ fontSize: 12, color: MUTED, marginTop: 8, lineHeight: 1.4 }}>{maturity.desc}</p>
+                <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{t('common.out_of_100')}</div>
+                <div style={{ marginTop: 10, display: 'inline-block', backgroundColor: maturity.color + '20', color: maturity.color, fontSize: 13, fontWeight: 700, padding: '4px 14px', borderRadius: 20 }}>{t(`eia_tool.tool.maturity.${maturityKey}.label`)}</div>
+                <p style={{ fontSize: 12, color: MUTED, marginTop: 8, lineHeight: 1.4 }}>{t(`eia_tool.tool.maturity.${maturityKey}.desc`)}</p>
               </div>
               <div style={{ height: 1, backgroundColor: BORDER, margin: '16px 0' }} />
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {domainScores.map(s => (
                   <div key={s.key}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                      <span style={{ fontSize: 11, color: MUTED, fontWeight: 600 }}>{s.label}</span>
+                      <span style={{ fontSize: 11, color: MUTED, fontWeight: 600 }}>{t(`eia_tool.tool.sections.${s.key}.label`)}</span>
                       <span style={{ fontSize: 11, color: WHITE, fontWeight: 700 }}>{s.score}%</span>
                     </div>
                     <div style={{ height: 4, backgroundColor: CARD2, borderRadius: 2 }}>
