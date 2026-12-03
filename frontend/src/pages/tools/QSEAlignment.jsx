@@ -429,7 +429,7 @@ function QSEAssessmentTool() {
                     return (
                       <div key={qi}>
                         <div style={{ fontSize: 14, color: WHITE, marginBottom: 10, lineHeight: 1.5 }}>
-                          <span style={{ color: MUTED, marginRight: 8 }}>{qi + 1}.</span>{q}
+                          <span style={{ color: MUTED, marginRight: 8 }}>{qi + 1}.</span>{t(`qse_tool.tool.sections.${sec.key}.questions.${qi}`)}
                         </div>
                         <div style={isMobile ? { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 } : { display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                           {SCALE.map(opt => (
@@ -491,7 +491,7 @@ function QSEAssessmentTool() {
               </div>
               <div style={{ backgroundColor: maturity.color + '15', borderRadius: 10, padding: '10px 14px', marginBottom: 16, border: `1px solid ${maturity.color}30` }}>
                 <div style={{ fontSize: 13, fontWeight: 700, color: maturity.color }}>{t(`qse_tool.tool.maturity.${maturityKey}.label`)}</div>
-                <div style={{ fontSize: 12, color: MUTED, marginTop: 4, lineHeight: 1.4 }}>{maturity.desc}</div>
+                <div style={{ fontSize: 12, color: MUTED, marginTop: 4, lineHeight: 1.4 }}>{t(`qse_tool.tool.maturity.${maturityKey}.desc`)}</div>
               </div>
 
               {/* Section bars */}
@@ -536,7 +536,7 @@ function QSEAssessmentTool() {
               <div style={{ display: 'inline-block', backgroundColor: maturity.color + '15', borderRadius: 20, padding: '6px 20px', border: `1px solid ${maturity.color}30` }}>
                 <span style={{ fontSize: 14, fontWeight: 800, color: maturity.color }}>{t(`qse_tool.tool.maturity.${maturityKey}.label`)}</span>
               </div>
-              <p style={{ fontSize: 13, color: MUTED, marginTop: 12, lineHeight: 1.5 }}>{maturity.desc}</p>
+              <p style={{ fontSize: 13, color: MUTED, marginTop: 12, lineHeight: 1.5 }}>{t(`qse_tool.tool.maturity.${maturityKey}.desc`)}</p>
             </div>
 
             {/* Pillar breakdown */}

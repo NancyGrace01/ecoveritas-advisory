@@ -292,8 +292,8 @@ function EIALandingPage({ onStart }) {
             <FileText style={{ width: 18, height: 18, color: '#000' }} />
           </div>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ENVIRONMENTAL IMPACT <span style={{ color: ACCENT }}>ASSESSMENT SCORE</span></div>
-            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>{t('eia_tool.title')} <span style={{ color: ACCENT }}>{t('eia_tool.title_accent')}</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>{t('common.ecoveritas_advisory')}</div>
           </div>
         </div>
         <LanguageToggle />
@@ -303,7 +303,7 @@ function EIALandingPage({ onStart }) {
         <div style={{ textAlign: 'center', marginBottom: 64 }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, backgroundColor: CARD2, border: '1px solid ' + BORDER, borderRadius: 24, padding: '6px 16px', marginBottom: 24 }}>
             <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: ACCENT }} />
-            <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>Free · No sign-up required · Instant results</span>
+            <span style={{ fontSize: 12, color: MUTED, letterSpacing: '0.08em' }}>{t('eia_tool.landing.badge_text')}</span>
           </div>
           <h1 style={{ fontSize: isMobile ? 28 : 42, fontWeight: 900, color: WHITE, margin: '0 0 20px', lineHeight: 1.15 }}>
             {t('eia_tool.landing.hero_title')}
@@ -312,18 +312,18 @@ function EIALandingPage({ onStart }) {
             {t('eia_tool.landing.hero_subtitle')}
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
-            {['~25 min', '81 questions', 'Free', 'Instant score'].map(label => (
+            {[t('eia_tool.landing.badges.time'), t('eia_tool.landing.badges.questions'), t('eia_tool.landing.badges.free'), t('eia_tool.landing.badges.instant')].map(label => (
               <div key={label} style={{ backgroundColor: CARD2, border: '1px solid ' + BORDER, borderRadius: 24, padding: '8px 20px', fontSize: 13, color: WHITE, fontWeight: 600 }}>{label}</div>
             ))}
           </div>
           <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '16px 40px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, ' + ACCENT + ', #0D7A85)', color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer', width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined }}>
-            Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />
+            {t('common.start_free_assessment')} <ArrowRight style={{ width: 16, height: 16 }} />
           </button>
         </div>
 
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>What it covers</h2>
-          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>Eight assessment domains weighted by their contribution to overall EIA quality.</p>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('common.what_it_covers')}</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 32px' }}>{t('eia_tool.landing.covers_subtitle')}</p>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
             {DOMAINS.map((dom) => {
               const DomIcon = dom.icon
@@ -354,8 +354,8 @@ function EIALandingPage({ onStart }) {
         </section>
 
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>EIA Quality Maturity Scale</h2>
-          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>Six quality bands aligned to international EIA review standards.</p>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('eia_tool.landing.maturity_title')}</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>{t('eia_tool.landing.maturity_subtitle')}</p>
           <div style={{ backgroundColor: CARD, border: '1px solid ' + BORDER, borderRadius: 16, overflow: 'hidden' }}>
             {MATURITY_SCALE.map((row, i) => (
               <div key={i} style={{ display: 'grid', gridTemplateColumns: '110px 1fr', borderBottom: i < MATURITY_SCALE.length - 1 ? '1px solid ' + BORDER : 'none', padding: '14px 24px', alignItems: 'center' }}>
@@ -372,29 +372,20 @@ function EIALandingPage({ onStart }) {
         <section style={{ marginBottom: 64 }}>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 24 }}>
             <div>
-              <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 16px' }}>Why it matters</h2>
+              <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 16px' }}>{t('common.why_it_matters')}</h2>
               <p style={{ fontSize: 14, color: MUTED, lineHeight: 1.7, margin: '0 0 16px' }}>
-                ESIA quality directly affects financing decisions. Development Finance Institutions, commercial lenders applying the Equator Principles, and multilateral development banks require ESIA reports to meet international quality standards as a condition of project finance. Poor quality ESIAs delay approvals, trigger re-assessment requests, and increase project risk. Lenders, government reviewers, and procurement teams increasingly assess ESIA quality systematically; not just whether one exists.
+                {t('eia_tool.landing.why_matters_p1')}
               </p>
               <p style={{ fontSize: 14, color: MUTED, lineHeight: 1.7 }}>
-                The EIA Assessment Score tool provides a consistent, evidence-based framework for evaluating report quality across the domains that matter most to international financiers and regulators.
+                {t('eia_tool.landing.why_matters_p2')}
               </p>
             </div>
             <div style={{ backgroundColor: CARD, border: '1px solid ' + BORDER, borderRadius: 16, padding: '28px 24px' }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: WHITE, marginBottom: 16 }}>Assessment benefits:</div>
-              {[
-                'Identify quality gaps before lender review',
-                'Strengthen reports for DFI and bank financing',
-                'Support procurement and consultant evaluation',
-                'Prioritise ESIA revision effort effectively',
-                'Build internal capacity for ESIA review',
-                'Align with IFC, Equator Principles, and World Bank OP 4.01',
-                'Demonstrate due diligence to regulators',
-                'Improve project approvals and reduce delays',
-              ].map((b, i) => (
+              <div style={{ fontSize: 13, fontWeight: 700, color: WHITE, marginBottom: 16 }}>{t('eia_tool.landing.benefits_title')}</div>
+              {[0,1,2,3,4,5,6,7].map((i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 10 }}>
                   <CheckCircle style={{ width: 14, height: 14, color: ACCENT, flexShrink: 0, marginTop: 2 }} />
-                  <span style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.5 }}>{b}</span>
+                  <span style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.5 }}>{t(`eia_tool.landing.benefits.${i}`)}</span>
                 </div>
               ))}
             </div>
@@ -402,18 +393,19 @@ function EIALandingPage({ onStart }) {
         </section>
 
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Who it is for</h2>
-          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>Any professional involved in developing, reviewing, financing, or evaluating ESIA reports.</p>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('common.who_its_for')}</h2>
+          <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>{t('eia_tool.landing.who_subtitle')}</p>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
             {AUDIENCE.map((aud, i) => {
               const AudIcon = aud.icon
+              const audKey = ['developers','consultants','dfis','ngos','procurement','regulators'][i]
               return (
                 <div key={i} style={{ backgroundColor: CARD2, border: '1px solid ' + BORDER, borderRadius: 14, padding: '22px 20px' }}>
                   <div style={{ width: 40, height: 40, borderRadius: 10, backgroundColor: ACCENT + '15', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
                     <AudIcon style={{ width: 20, height: 20, color: ACCENT }} />
                   </div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: WHITE, marginBottom: 8 }}>{aud.label}</div>
-                  <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{aud.desc}</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: WHITE, marginBottom: 8 }}>{t(`eia_tool.landing.audience.${audKey}.label`)}</div>
+                  <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{t(`eia_tool.landing.audience.${audKey}.desc`)}</div>
                 </div>
               )
             })}
@@ -422,13 +414,13 @@ function EIALandingPage({ onStart }) {
 
         <section>
           <div style={{ backgroundColor: CARD, border: '1px solid ' + BORDER, borderRadius: 20, padding: isMobile ? '32px 20px' : '48px 40px', textAlign: 'center' }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>FREE · 81 QUESTIONS · INSTANT SCORE</div>
-            <h2 style={{ fontSize: isMobile ? 22 : 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>Assess your EIA report quality</h2>
+            <div style={{ fontSize: 11, fontWeight: 700, color: ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>{t('eia_tool.landing.cta_badge')}</div>
+            <h2 style={{ fontSize: isMobile ? 22 : 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>{t('eia_tool.landing.cta_title')}</h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 560, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              Answer 81 questions across eight assessment domains and receive a weighted EIA Assessment Score aligned to IFC Performance Standards, Equator Principles, and World Bank OP 4.01; free and instant.
+              {t('eia_tool.landing.cta_subtitle')}
             </p>
             <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '18px 40px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, ' + ACCENT + ', #0D7A85)', color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer', width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined }}>
-              Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />
+              {t('common.start_free_assessment')} <ArrowRight style={{ width: 16, height: 16 }} />
             </button>
           </div>
         </section>
@@ -479,8 +471,8 @@ function EIAToolInteractive() {
             <FileText style={{ width: 18, height: 18, color: '#000' }} />
           </div>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ENVIRONMENTAL IMPACT <span style={{ color: ACCENT }}>ASSESSMENT SCORE</span></div>
-            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>{t('eia_tool.title')} <span style={{ color: ACCENT }}>{t('eia_tool.title_accent')}</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>{t('common.ecoveritas_advisory')}</div>
           </div>
         </div>
         <LanguageToggle />
@@ -535,7 +527,7 @@ function EIAToolInteractive() {
                     const selected = answers[key]
                     return (
                       <div key={qi}>
-                        <div style={{ fontSize: 14, color: WHITE, marginBottom: 10, lineHeight: 1.5 }}>{q}</div>
+                        <div style={{ fontSize: 14, color: WHITE, marginBottom: 10, lineHeight: 1.5 }}>{t(`eia_tool.tool.sections.${dom.key}.questions.${qi}`)}</div>
                         <div style={isMobile ? { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 } : { display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                           {SCALE.map(opt => (
                             <button key={opt.value} onClick={() => setAnswer(dom.key, qi, opt.value)}
@@ -548,7 +540,7 @@ function EIAToolInteractive() {
                                 cursor: 'pointer', transition: 'all 0.15s', textAlign: 'center',
                               }}>
                               <div style={{ fontSize: 11, fontWeight: 800, marginBottom: 2 }}>{opt.value}</div>
-                              <div style={{ fontSize: 10 }}>{opt.label}</div>
+                              <div style={{ fontSize: 10 }}>{t(`eia_tool.landing.scale.${opt.value}`)}</div>
                             </button>
                           ))}
                         </div>
@@ -563,7 +555,7 @@ function EIAToolInteractive() {
           <div style={{ display: 'flex', gap: 12, marginTop: 8 }}>
             <button onClick={() => setShowResults(true)}
               style={{ flex: 1, padding: '16px 24px', borderRadius: 12, background: 'linear-gradient(135deg, ' + ACCENT + ', #0D7A85)', border: 'none', color: '#000', fontSize: 15, fontWeight: 800, cursor: 'pointer' }}>
-              See My Results
+              {t('common.see_my_result')}
             </button>
             <button onClick={reset} style={{ padding: '16px 18px', borderRadius: 12, backgroundColor: CARD2, border: '1px solid ' + BORDER, cursor: 'pointer' }}>
               <RefreshCw style={{ width: 18, height: 18, color: MUTED }} />

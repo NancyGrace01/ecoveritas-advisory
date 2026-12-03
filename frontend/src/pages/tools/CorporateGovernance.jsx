@@ -218,8 +218,8 @@ function CGLandingPage({ onStart }) {
             <Shield style={{ width: 18, height: 18, color: '#000' }} />
           </div>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>SUSTAINABLE CORPORATE GOVERNANCE <span style={{ color: ACCENT }}>INDEX</span></div>
-            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>{t('cg_tool.title')} <span style={{ color: ACCENT }}>{t('cg_tool.title_accent')}</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>{t('common.ecoveritas_advisory')}</div>
           </div>
         </div>
         <LanguageToggle />
@@ -457,7 +457,7 @@ function CGAssessmentTool() {
               </div>
               <div style={{ textAlign: 'center', paddingTop: 16, borderTop: `1px solid ${BORDER}` }}>
                 <div style={{ fontSize: 48, fontWeight: 900, color: totalScore > 0 ? maturity.color : MUTED, lineHeight: 1 }}>{totalScore}</div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: MUTED, marginTop: 6 }}>GOVERNANCE INDEX SCORE</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: MUTED, marginTop: 6 }}>{t('cg_tool.tool.index_score')}</div>
                 {totalScore > 0 && (
                   <div style={{ marginTop: 12, padding: '6px 14px', borderRadius: 20, backgroundColor: maturity.color + '15', display: 'inline-block' }}>
                     <span style={{ fontSize: 12, fontWeight: 700, color: maturity.color }}>{t(`cg_tool.tool.maturity.${maturityKey}.label`)}</span>
@@ -489,7 +489,7 @@ function CGAssessmentTool() {
                     return (
                       <div key={qi}>
                         <div style={{ fontSize: 14, color: WHITE, marginBottom: 10, lineHeight: 1.5 }}>
-                          <span style={{ color: MUTED, marginRight: 8 }}>{qi + 1}.</span>{q}
+                          <span style={{ color: MUTED, marginRight: 8 }}>{qi + 1}.</span>{t(`cg_tool.tool.sections.${sec.key}.questions.${qi}`)}
                         </div>
                         <div style={isMobile ? { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 } : { display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                           {SCALE.map(opt => (

@@ -99,8 +99,8 @@ function CarbonLandingPage({ onStart }) {
             <Leaf style={{ width: 18, height: 18, color: '#000' }} />
           </div>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: CF_WHITE }}>CARBON FOOTPRINT <span style={{ color: CARBON_ACCENT }}>CALCULATOR</span></div>
-            <div style={{ fontSize: 10, color: CF_MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: CF_WHITE }}>{t('carbon_tool.tool.title')} <span style={{ color: CARBON_ACCENT }}>{t('carbon_tool.tool.title_accent')}</span></div>
+            <div style={{ fontSize: 10, color: CF_MUTED, letterSpacing: '0.1em' }}>{t('common.ecoveritas_advisory')}</div>
           </div>
         </div>
         <LanguageToggle />
@@ -936,7 +936,7 @@ function CarbonFootprintTool() {
 
         {sampleMode && !dismissedSampleBanner && (
           <div style={{ marginTop: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, backgroundColor: AMBER + '12', border: `1px solid ${AMBER}35`, borderRadius: 12, padding: '12px 16px', fontSize: 12.5, color: MUTED }}>
-            <span><strong style={{ color: WHITE }}>Sample data preloaded</strong> — explore the numbers freely, then click "Enter my own data" to clear the example and work with your own figures.</span>
+            <span><strong style={{ color: WHITE }}>{t('carbon_tool.tool.sample_data_preloaded')}</strong> — {t('carbon_tool.tool.sample_data_note')}</span>
             <button onClick={() => setDismissedSampleBanner(true)} style={{ background: 'none', border: 'none', cursor: 'pointer', flexShrink: 0 }}>
               <X style={{ width: 15, height: 15, color: MUTED }} />
             </button>
@@ -962,12 +962,13 @@ function CarbonFootprintTool() {
                     backgroundColor: runMode === rm.key ? EMERALD : 'transparent',
                     color: runMode === rm.key ? '#000' : MUTED,
                   }}>
+                  {t(`carbon_tool.tool.run_modes.${rm.key}`)}
                   {rm.label}
                 </button>
               ))}
             </div>
             <span style={{ fontSize: 11.5, color: MUTED, fontStyle: 'italic' }}>
-              {runMode === 'current' ? t('carbon_tool.tool.current_state') : `Showing projected state (−${Math.round(runReduction * 100)}%). Inputs are locked while previewing a scenario.`}
+              {runMode === 'current' ? t('carbon_tool.tool.current_state') : t('carbon_tool.tool.run_as_scenario_note', { pct: Math.round(runReduction * 100) })}
             </span>
           </div>
 
@@ -981,14 +982,14 @@ function CarbonFootprintTool() {
                 <label style={{ fontSize: 11, fontWeight: 700, color: MUTED, display: 'block', marginBottom: 6 }}>{t('carbon_tool.tool.sector')}</label>
                 <select value={sector} onChange={e => setSector(e.target.value)}
                   style={{ width: '100%', padding: '10px 12px', borderRadius: 9, border: `1px solid ${BORDER}`, backgroundColor: '#0A0A0F', color: WHITE, fontSize: 13 }}>
-                  {SECTORS.map(s => <option key={s.key} value={s.key}>{s.label}</option>)}
+                  {SECTORS.map(s => <option key={s.key} value={s.key}>{t(`carbon_tool.tool.sectors.${s.key}`)}</option>)}
                 </select>
               </div>
               <div>
                 <label style={{ fontSize: 11, fontWeight: 700, color: MUTED, display: 'block', marginBottom: 6 }}>{t('carbon_tool.tool.reporting_period')}</label>
                 <select value={period} onChange={e => setPeriod(e.target.value)}
                   style={{ width: '100%', padding: '10px 12px', borderRadius: 9, border: `1px solid ${BORDER}`, backgroundColor: '#0A0A0F', color: WHITE, fontSize: 13 }}>
-                  {REPORTING_PERIODS.map(p => <option key={p} value={p}>{p}</option>)}
+                  {REPORTING_PERIODS.map((p, idx) => <option key={p} value={p}>{t(`carbon_tool.tool.reporting_periods.${idx}`)}</option>)}
                 </select>
               </div>
               <div>
@@ -1026,14 +1027,14 @@ function CarbonFootprintTool() {
           </div>
 
           {/* Scope 1 */}
-          <SectionCard icon={Flame} color={RED} tag="SCOPE 1" title="Direct emissions you own"
-            sub="Things you burn or release on-site or in your own vehicles." total={dScope1}>
+          <SectionCard icon={Flame} color={RED} tag={t('carbon_tool.tool.scope1_tag')} title={t('carbon_tool.tool.scope1_title')}
+            sub={t('carbon_tool.tool.scope1_sub')} total={dScope1}>
             <div style={{ backgroundColor: CARD2, borderRadius: 10, padding: 14, fontSize: 12.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
-              <strong style={{ color: WHITE }}>Your Direct Emissions (Scope 1).</strong> Emissions from fuel combustion on your premises and in your vehicles. Scope 1 captures direct emissions from sources your business owns or controls. This includes natural gas combustion in office boilers, diesel consumption in company vehicles, and refrigerant losses from air conditioning systems. These emissions arise from assets under your operational control.
+              <strong style={{ color: WHITE }}>{t('carbon_tool.tool.scope1_desc_title')}</strong> {t('carbon_tool.tool.scope1_desc')}
             </div>
 
-            <CategoryBlock eyebrow="STATIONARY COMBUSTION">
-              <WarnBanner show={v.natural_gas.qty > 3000000}>That looks unusually high — check the unit (kWh, not therms).</WarnBanner>
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat_stationary')}>
+              <WarnBanner show={v.natural_gas.qty > 3000000}>{t('carbon_tool.tool.warn_gas_high')}</WarnBanner>
               {ITEMS.filter(it => it.group === 's1_stationary').map(it => (
                 <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
                   qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
@@ -1042,7 +1043,7 @@ function CarbonFootprintTool() {
               ))}
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="MOBILE COMBUSTION (YOUR FLEET)">
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat_mobile')}>
               {ITEMS.filter(it => it.group === 's1_mobile').map(it => (
                 <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
                   qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
@@ -1051,29 +1052,29 @@ function CarbonFootprintTool() {
               ))}
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="FUGITIVE EMISSIONS (REFRIGERANTS)">
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat_fugitive')}>
               <div style={{ padding: '10px 0 4px' }}>
                 <select value={v.refrigerant.gas} onChange={e => applyRefrigerantGas(e.target.value)} disabled={disabled}
                   style={{ padding: '8px 10px', borderRadius: 8, border: `1px solid ${BORDER}`, backgroundColor: '#0A0A0F', color: WHITE, fontSize: 12.5, marginBottom: 10 }}>
                   {REFRIGERANTS.map(r => <option key={r.key} value={r.key}>{r.key} — GWP {r.gwp.toLocaleString()} (AR5)</option>)}
                 </select>
               </div>
-              <Row label="Refrigerant top-ups" sub="A/C servicing, leaks" unitLabel="kg topped up" factorUnitLabel="GWP (AR5)"
+              <Row label={t('carbon_tool.tool.refrigerant_label')} sub={t('carbon_tool.tool.refrigerant_sub')} unitLabel={t('carbon_tool.tool.refrigerant_unit')} factorUnitLabel={t('carbon_tool.tool.refrigerant_factor_unit')}
                 qtyNode={<NumInput value={v.refrigerant.qty} onChange={val => setV(p => ({ ...p, refrigerant: { ...p.refrigerant, qty: val } }))} disabled={disabled} />}
                 factorNode={<NumInput value={v.refrigerant.factor} onChange={val => setV(p => ({ ...p, refrigerant: { ...p.refrigerant, factor: val } }))} disabled={disabled} />}
                 tco2e={s1Fugitive * mult} />
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="PROCESS EMISSIONS">
-              <Row label="Process emissions" sub="e.g. clinker, livestock CH₄, chemical reactions" unitLabel="tCO₂e (already in tonnes)" factorUnitLabel=""
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat_process')}>
+              <Row label={t('carbon_tool.tool.process_label')} sub={t('carbon_tool.tool.process_sub')} unitLabel={t('carbon_tool.tool.process_unit')} factorUnitLabel=""
                 qtyNode={<NumInput value={v.process.qty} onChange={val => setV(p => ({ ...p, process: { qty: val } }))} disabled={disabled} />}
-                factorNode={<span style={{ color: MUTED, fontSize: 13 }}>— entered directly</span>}
+                factorNode={<span style={{ color: MUTED, fontSize: 13 }}>{t('carbon_tool.tool.process_factor_placeholder')}</span>}
                 tco2e={s1Process * mult} />
             </CategoryBlock>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, backgroundColor: CARD2, borderRadius: 10, padding: '12px 14px', marginTop: 14 }}>
               <span style={{ fontSize: 12, color: MUTED, flex: 1 }}>
-                <strong style={{ color: WHITE }}>Biogenic CO₂ (memo)</strong> — reported separately, not in the Scope 1 total (GHG Protocol Corp. Std. Ch.9).
+                <strong style={{ color: WHITE }}>{t('carbon_tool.tool.biogenic_title')}</strong> — {t('carbon_tool.tool.biogenic_desc')}
               </span>
               <NumInput value={v.biogenic.qty} onChange={val => setV(p => ({ ...p, biogenic: { qty: val } }))} disabled={disabled} width={90} />
               <span style={{ fontSize: 11, color: MUTED }}>tCO₂e</span>
@@ -1081,39 +1082,39 @@ function CarbonFootprintTool() {
           </SectionCard>
 
           {/* Scope 2 */}
-          <SectionCard icon={Zap} color={AMBER} tag="SCOPE 2" title="Energy you buy"
-            sub="Electricity, steam, heat or cooling delivered to your sites." total={dScope2}>
+          <SectionCard icon={Zap} color={AMBER} tag={t('carbon_tool.tool.scope2_tag')} title={t('carbon_tool.tool.scope2_title')}
+            sub={t('carbon_tool.tool.scope2_sub')} total={dScope2}>
             <div style={{ backgroundColor: CARD2, borderRadius: 10, padding: 14, fontSize: 12.5, color: MUTED, lineHeight: 1.6, marginBottom: 14 }}>
-              <strong style={{ color: WHITE }}>Your Purchased Energy (Scope 2).</strong> Electricity, steam, heating, and cooling supplied to your facilities. Scope 2 represents indirect emissions from the generation of purchased electricity, steam, heating, and cooling. While the fuel combustion occurs at the power plant or generation facility, these emissions are attributed to your organisation because you are the end user of that energy.
+              <strong style={{ color: WHITE }}>{t('carbon_tool.tool.scope2_desc_title')}</strong> {t('carbon_tool.tool.scope2_desc')}
             </div>
 
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 16 }}>
               <div style={{ flex: 1, minWidth: 200 }}>
-                <label style={{ fontSize: 11, fontWeight: 700, color: MUTED, display: 'block', marginBottom: 6 }}>GRID REGION</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: MUTED, display: 'block', marginBottom: 6 }}>{t('carbon_tool.tool.grid_region_label')}</label>
                 <select value={gridRegion} onChange={e => applyGridRegion(e.target.value)} disabled={disabled}
                   style={{ width: '100%', padding: '10px 12px', borderRadius: 9, border: `1px solid ${BORDER}`, backgroundColor: '#0A0A0F', color: WHITE, fontSize: 13 }}>
-                  {GRID_REGIONS.map(r => <option key={r.key} value={r.key}>{r.label} ({r.factor} kg/kWh)</option>)}
+                  {GRID_REGIONS.map(r => <option key={r.key} value={r.key}>{t(`carbon_tool.tool.grid_regions.${r.key}`)} ({r.factor} kg/kWh)</option>)}
                 </select>
               </div>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: MUTED, display: 'block', marginBottom: 6 }}>REPORTING METHOD</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: MUTED, display: 'block', marginBottom: 6 }}>{t('carbon_tool.tool.reporting_method_label')}</label>
                 <div style={{ display: 'flex', borderRadius: 9, border: `1px solid ${BORDER}`, overflow: 'hidden' }}>
                   {['location', 'market'].map(m => (
                     <button key={m} onClick={() => setReportMethod(m)} disabled={disabled}
                       style={{ padding: '10px 16px', border: 'none', fontSize: 12.5, fontWeight: 700, cursor: 'pointer',
                         backgroundColor: reportMethod === m ? EMERALD : 'transparent', color: reportMethod === m ? '#000' : MUTED }}>
-                      {m === 'location' ? 'Location-based' : 'Market-based'}
+                      {m === 'location' ? t('carbon_tool.tool.location_based') : t('carbon_tool.tool.market_based')}
                     </button>
                   ))}
                 </div>
               </div>
             </div>
             <div style={{ fontSize: 11.5, color: MUTED, marginBottom: 4 }}>
-              {reportMethod === 'location' ? 'Location-based uses the grid average above.' : 'Market-based — override the electricity factor with your supplier / REC contractual instrument.'}
+              {reportMethod === 'location' ? t('carbon_tool.tool.location_based_note') : t('carbon_tool.tool.market_based_note')}
             </div>
 
-            <CategoryBlock eyebrow="ENERGY CONSUMED">
-              <WarnBanner show={v.purchased_electricity.qty > 8000000}>That looks unusually high — check the unit (kWh, not MWh).</WarnBanner>
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat_energy')}>
+              <WarnBanner show={v.purchased_electricity.qty > 8000000}>{t('carbon_tool.tool.warn_electricity_high')}</WarnBanner>
               <Row label="Purchased electricity" sub="all sites combined" unitLabel="kWh / year" factorUnitLabel="kg CO₂e / kWh"
                 qtyNode={<NumInput value={v.purchased_electricity.qty} onChange={val => setQty('purchased_electricity', val)} disabled={disabled} />}
                 factorNode={<NumInput value={v.purchased_electricity.factor} onChange={val => setFactor('purchased_electricity', val)} disabled={disabled} />}
@@ -1122,17 +1123,17 @@ function CarbonFootprintTool() {
               {reportMethod === 'market' && (
                 <div style={{ padding: '10px 0', borderBottom: `1px solid ${BORDER}` }}>
                   <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr 1.4fr 0.8fr', gap: 16, alignItems: 'center' }}>
-                    <div style={{ fontSize: 13, color: WHITE, fontWeight: 600 }}>% renewable under contract <span style={{ color: MUTED, fontWeight: 400 }}>tied to evidence type</span></div>
+                    <div style={{ fontSize: 13, color: WHITE, fontWeight: 600 }}>{t('carbon_tool.tool.renewable_pct_label')} <span style={{ color: MUTED, fontWeight: 400 }}>{t('carbon_tool.tool.renewable_pct_sub')}</span></div>
                     <NumInput value={renewablePct} onChange={setRenewablePct} disabled={disabled} />
                     <select value={evidenceType} onChange={e => setEvidenceType(e.target.value)} disabled={disabled}
                       style={{ padding: '8px 10px', borderRadius: 8, border: `1px solid ${BORDER}`, backgroundColor: '#0A0A0F', color: WHITE, fontSize: 12 }}>
-                      {EVIDENCE_TYPES.map(ev => <option key={ev} value={ev}>{ev}</option>)}
+                      {EVIDENCE_TYPES.map((ev, idx) => <option key={ev} value={ev}>{t(`carbon_tool.tool.evidence_types.${idx}`)}</option>)}
                     </select>
-                    <div style={{ textAlign: 'right', fontSize: 13, fontWeight: 800, color: EMERALD }}>−{fmt(marketOffset)} <span style={{ fontSize: 10, color: MUTED, fontWeight: 400 }}>offset</span></div>
+                    <div style={{ textAlign: 'right', fontSize: 13, fontWeight: 800, color: EMERALD }}>−{fmt(marketOffset)} <span style={{ fontSize: 10, color: MUTED, fontWeight: 400 }}>{t('carbon_tool.tool.tco2e_offset')}</span></div>
                   </div>
                   {!hasValidEvidence && (
                     <div style={{ fontSize: 11.5, color: AMBER, marginTop: 8, lineHeight: 1.5 }}>
-                      <strong>No evidence claimed.</strong> Under the GHG Protocol Scope 2 Guidance, market-based reductions require contractual instruments (RECs, REGOs, GoOs, PPAs) that are tracked, retired and not double-counted. Without evidence, your market-based and location-based numbers stay the same.
+                      {t('carbon_tool.tool.no_evidence_note')}
                     </div>
                   )}
                 </div>
@@ -1148,13 +1149,13 @@ function CarbonFootprintTool() {
           </SectionCard>
 
           {/* Scope 3 */}
-          <SectionCard icon={Globe2} color={BLUE} tag="SCOPE 3" title="Your value chain"
-            sub="Everything else — what you buy, how staff travel and commute, where your products end up." total={dScope3}>
+          <SectionCard icon={Globe2} color={BLUE} tag={t('carbon_tool.tool.scope3_tag')} title={t('carbon_tool.tool.scope3_title')}
+            sub={t('carbon_tool.tool.scope3_sub')} total={dScope3}>
             <div style={{ backgroundColor: CARD2, borderRadius: 10, padding: 14, fontSize: 12.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
-              <strong style={{ color: WHITE }}>Your Value Chain Emissions (Scope 3).</strong> Everything beyond your direct operations, including purchased goods and services, workforce mobility, and product end of life. Scope 3 encompasses 15 categories of indirect emissions spanning your entire value chain. These include purchased goods and services, business travel, employee commuting, waste management, and the use and disposal of products you sell. For the majority of organisations, Scope 3 emissions substantially outweigh Scope 1 and Scope 2 combined.
+              <strong style={{ color: WHITE }}>{t('carbon_tool.tool.scope3_desc_title')}</strong> {t('carbon_tool.tool.scope3_desc')}
             </div>
 
-            <CategoryBlock eyebrow="CAT 1 · PURCHASED GOODS & SERVICES">
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat1')}>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '10px 0 4px' }}>
                 {CAT1_INDUSTRIES.map(ind => (
                   <button key={ind.key} onClick={() => applyIndustry(ind.key)} disabled={disabled}
@@ -1164,11 +1165,11 @@ function CarbonFootprintTool() {
                       backgroundColor: industry === ind.key ? EMERALD : 'transparent',
                       color: industry === ind.key ? '#000' : MUTED,
                     }}>
-                    {ind.label} · {ind.factor}
+                    {t(`carbon_tool.tool.cat1_industries.${ind.key}`)} · {ind.factor}
                   </button>
                 ))}
               </div>
-              <WarnBanner show={revenue > 0 && v.purchased_goods.qty > revenue * 1000000 * 0.9}>That looks unusually high relative to your stated revenue — check the figure.</WarnBanner>
+              <WarnBanner show={revenue > 0 && v.purchased_goods.qty > revenue * 1000000 * 0.9}>{t('carbon_tool.tool.warn_goods_high')}</WarnBanner>
               {ITEMS.filter(it => it.group === 's3_cat1').map(it => (
                 <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
                   qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
@@ -1177,7 +1178,7 @@ function CarbonFootprintTool() {
               ))}
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="CAT 2 · CAPITAL GOODS">
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat2')}>
               {ITEMS.filter(it => it.group === 's3_cat2').map(it => (
                 <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
                   qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
@@ -1186,22 +1187,22 @@ function CarbonFootprintTool() {
               ))}
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="CAT 3 · FUEL- & ENERGY-RELATED ACTIVITIES">
-              <Row label="Well-to-tank — fleet fuels" sub="upstream emissions of fuels you burnt in Scope 1 mobile" unitLabel="auto: fleet Scope 1 × factor" factorUnitLabel="multiplier"
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat3')}>
+              <Row label={t('carbon_tool.tool.wtt_fleet_label')} sub={t('carbon_tool.tool.wtt_fleet_sub')} unitLabel={t('carbon_tool.tool.wtt_fleet_unit_auto')} factorUnitLabel={t('carbon_tool.tool.wtt_fleet_factor_unit')}
                 qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>{fmt(s1Mobile)} tCO₂e</span>}
                 factorNode={<NumInput value={v.wtt_fleet.factor} onChange={val => setV(p => ({ ...p, wtt_fleet: { factor: val } }))} disabled={disabled} />}
                 tco2e={wttFleet * mult} />
-              <Row label="Well-to-tank — stationary fuels" sub="upstream emissions of gas/oil/LPG burnt in Scope 1 stationary" unitLabel="auto: stationary Scope 1 × factor" factorUnitLabel="multiplier"
+              <Row label={t('carbon_tool.tool.wtt_stationary_label')} sub={t('carbon_tool.tool.wtt_stationary_sub')} unitLabel={t('carbon_tool.tool.wtt_stationary_unit_auto')} factorUnitLabel={t('carbon_tool.tool.wtt_fleet_factor_unit')}
                 qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>{fmt(s1Stationary)} tCO₂e</span>}
                 factorNode={<NumInput value={v.wtt_stationary.factor} onChange={val => setV(p => ({ ...p, wtt_stationary: { factor: val } }))} disabled={disabled} />}
                 tco2e={wttStationary * mult} />
-              <Row label="T&D losses — electricity" sub="grid losses on the kWh you bought" unitLabel={`auto: ${fmt0(v.purchased_electricity.qty)} kWh`} factorUnitLabel="kg CO₂e / kWh"
+              <Row label={t('carbon_tool.tool.td_losses_label')} sub={t('carbon_tool.tool.td_losses_sub')} unitLabel={`auto: ${fmt0(v.purchased_electricity.qty)} kWh`} factorUnitLabel={t('carbon_tool.tool.td_losses_factor_unit')}
                 qtyNode={<span style={{ color: MUTED, fontSize: 12.5 }}>{fmt0(v.purchased_electricity.qty)} kWh</span>}
                 factorNode={<NumInput value={v.td_losses.factor} onChange={val => setV(p => ({ ...p, td_losses: { factor: val } }))} disabled={disabled} />}
                 tco2e={tdLosses * mult} />
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="CAT 4 · UPSTREAM FREIGHT & LOGISTICS">
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat4')}>
               {ITEMS.filter(it => it.group === 's3_cat4').map(it => (
                 <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
                   qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
@@ -1210,7 +1211,7 @@ function CarbonFootprintTool() {
               ))}
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="CAT 5 · WASTE & WATER">
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat5')}>
               {ITEMS.filter(it => it.group === 's3_cat5').map(it => (
                 <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
                   qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
@@ -1219,7 +1220,7 @@ function CarbonFootprintTool() {
               ))}
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="CAT 6 · BUSINESS TRAVEL">
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat6')}>
               {ITEMS.filter(it => it.group === 's3_cat6').map(it => (
                 <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
                   qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
@@ -1228,7 +1229,7 @@ function CarbonFootprintTool() {
               ))}
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="CAT 7 · EMPLOYEE COMMUTING">
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat7')}>
               {ITEMS.filter(it => it.group === 's3_cat7').map(it => (
                 <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
                   qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
@@ -1237,17 +1238,17 @@ function CarbonFootprintTool() {
               ))}
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="CAT 8 · UPSTREAM LEASED ASSETS">
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat8')}>
               <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
-                If you control a leased asset, its emissions belong in Scope 1 & 2 (skip this category). If your lessor controls it — e.g. your landlord buys the fuel or power — use the same factors to calculate emissions and report them here to avoid double-counting with their Scope 1 & 2.
+                {t('carbon_tool.tool.cat8_desc')}
               </div>
-              <Row label="Upstream leased assets" sub="lessor-controlled assets only" unitLabel="your unit" factorUnitLabel="kg CO₂e / unit"
+              <Row label={t('carbon_tool.tool.cat8_label')} sub={t('carbon_tool.tool.cat8_sub')} unitLabel={t('carbon_tool.tool.cat8_unit')} factorUnitLabel={t('carbon_tool.tool.cat8_factor_unit')}
                 qtyNode={<NumInput value={v.cat8.qty} onChange={val => setV(p => ({ ...p, cat8: { ...p.cat8, qty: val } }))} disabled={disabled} />}
                 factorNode={<NumInput value={v.cat8.factor} onChange={val => setV(p => ({ ...p, cat8: { ...p.cat8, factor: val } }))} disabled={disabled} />}
                 tco2e={cat8 * mult} />
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="CAT 9 · DOWNSTREAM FREIGHT & LOGISTICS">
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat9')}>
               {ITEMS.filter(it => it.group === 's3_cat9').map(it => (
                 <Row key={it.id} label={it.label} sub={it.sub} unitLabel={it.unit} factorUnitLabel={it.factorUnit}
                   qtyNode={<NumInput value={v[it.id].qty} onChange={val => setQty(it.id, val)} disabled={disabled} />}
@@ -1256,83 +1257,83 @@ function CarbonFootprintTool() {
               ))}
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="CAT 10 · PROCESSING OF SOLD (INTERMEDIATE) PRODUCTS">
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat10')}>
               <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
-                Accounts for the downstream Scope 1 and Scope 2 emissions generated when your customers further process the intermediate goods you sold them. Once you obtain their annual processing activity data, apply the same verified Scope 1 and Scope 2 emission factors to calculate these emissions.
+                {t('carbon_tool.tool.cat10_desc')}
               </div>
-              <div style={{ fontSize: 11, fontWeight: 800, color: MUTED, letterSpacing: '0.06em', margin: '10px 0 4px' }}>SITE SPECIFIC METHOD</div>
-              <Row label="Site-specific processing" sub="" unitLabel="quantity processed" factorUnitLabel="kg CO₂e / unit"
+              <div style={{ fontSize: 11, fontWeight: 800, color: MUTED, letterSpacing: '0.06em', margin: '10px 0 4px' }}>{t('carbon_tool.tool.cat10_site_method')}</div>
+              <Row label={t('carbon_tool.tool.cat10_site_label')} sub="" unitLabel={t('carbon_tool.tool.cat10_site_unit')} factorUnitLabel={t('carbon_tool.tool.cat10_site_factor_unit')}
                 qtyNode={<NumInput value={v.cat10_site.qty} onChange={val => setV(p => ({ ...p, cat10_site: { ...p.cat10_site, qty: val } }))} disabled={disabled} />}
                 factorNode={<NumInput value={v.cat10_site.factor} onChange={val => setV(p => ({ ...p, cat10_site: { ...p.cat10_site, factor: val } }))} disabled={disabled} />}
                 tco2e={cat10SiteTco2e * mult} />
-              <div style={{ fontSize: 11, fontWeight: 800, color: MUTED, letterSpacing: '0.06em', margin: '14px 0 4px' }}>AVERAGE DATA METHOD</div>
-              <MultiFieldRow label="Average data method" sub="Result = quantity × SUM(emission factors)"
+              <div style={{ fontSize: 11, fontWeight: 800, color: MUTED, letterSpacing: '0.06em', margin: '14px 0 4px' }}>{t('carbon_tool.tool.cat10_avg_method')}</div>
+              <MultiFieldRow label={t('carbon_tool.tool.cat10_avg_label')} sub={t('carbon_tool.tool.cat10_avg_sub')}
                 fields={[
-                  { label: 'QUANTITY', unitLabel: 'unit', node: <NumInput value={v.cat10_avg.qty} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, qty: val } }))} disabled={disabled} /> },
-                  { label: 'FACTOR 1', unitLabel: 'kg CO₂e / unit', node: <NumInput value={v.cat10_avg.factor1} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, factor1: val } }))} disabled={disabled} /> },
-                  { label: 'FACTOR 2', unitLabel: 'kg CO₂e / unit', node: <NumInput value={v.cat10_avg.factor2} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, factor2: val } }))} disabled={disabled} /> },
-                  { label: 'FACTOR 3', unitLabel: 'kg CO₂e / unit', node: <NumInput value={v.cat10_avg.factor3} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, factor3: val } }))} disabled={disabled} /> },
+                  { label: t('carbon_tool.tool.cat10_qty_label'), unitLabel: t('carbon_tool.tool.cat10_qty_unit'), node: <NumInput value={v.cat10_avg.qty} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, qty: val } }))} disabled={disabled} /> },
+                  { label: 'FACTOR 1', unitLabel: t('carbon_tool.tool.cat10_factor1_unit'), node: <NumInput value={v.cat10_avg.factor1} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, factor1: val } }))} disabled={disabled} /> },
+                  { label: 'FACTOR 2', unitLabel: t('carbon_tool.tool.cat10_factor1_unit'), node: <NumInput value={v.cat10_avg.factor2} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, factor2: val } }))} disabled={disabled} /> },
+                  { label: 'FACTOR 3', unitLabel: t('carbon_tool.tool.cat10_factor1_unit'), node: <NumInput value={v.cat10_avg.factor3} onChange={val => setV(p => ({ ...p, cat10_avg: { ...p.cat10_avg, factor3: val } }))} disabled={disabled} /> },
                 ]}
                 tco2e={cat10AvgTco2e * mult} />
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="CAT 11 · USE OF SOLD PRODUCTS">
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat11')}>
               <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
-                Accounts for the downstream Scope 1 and Scope 2 emissions generated by the end-user's consumption of electricity, fuel, or refrigerants during the use phase of the products you have sold. Result = quantity × lifetime energy use × emission factor.
+                {t('carbon_tool.tool.cat11_desc')}
               </div>
-              <MultiFieldRow label="Use of sold products" sub="Result = quantity × lifetime energy use × emission factor"
+              <MultiFieldRow label={t('carbon_tool.tool.cat11_label')} sub={t('carbon_tool.tool.cat11_sub')}
                 fields={[
-                  { label: 'UNITS SOLD', unitLabel: 'units / year', node: <NumInput value={v.cat11.qty} onChange={val => setV(p => ({ ...p, cat11: { ...p.cat11, qty: val } }))} disabled={disabled} /> },
-                  { label: 'LIFETIME ENERGY USE / UNIT', unitLabel: 'kWh / unit', node: <NumInput value={v.cat11.lifetime} onChange={val => setV(p => ({ ...p, cat11: { ...p.cat11, lifetime: val } }))} disabled={disabled} /> },
-                  { label: 'EMISSION FACTOR', unitLabel: 'kg CO₂e / kWh', node: <NumInput value={v.cat11.factor} onChange={val => setV(p => ({ ...p, cat11: { ...p.cat11, factor: val } }))} disabled={disabled} /> },
+                  { label: t('carbon_tool.tool.cat11_units_label'), unitLabel: t('carbon_tool.tool.cat11_units_unit'), node: <NumInput value={v.cat11.qty} onChange={val => setV(p => ({ ...p, cat11: { ...p.cat11, qty: val } }))} disabled={disabled} /> },
+                  { label: t('carbon_tool.tool.cat11_lifetime_label'), unitLabel: t('carbon_tool.tool.cat11_lifetime_unit'), node: <NumInput value={v.cat11.lifetime} onChange={val => setV(p => ({ ...p, cat11: { ...p.cat11, lifetime: val } }))} disabled={disabled} /> },
+                  { label: t('carbon_tool.tool.cat11_factor_label'), unitLabel: t('carbon_tool.tool.cat11_factor_unit'), node: <NumInput value={v.cat11.factor} onChange={val => setV(p => ({ ...p, cat11: { ...p.cat11, factor: val } }))} disabled={disabled} /> },
                 ]}
                 tco2e={cat11 * mult} />
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="CAT 12 · END-OF-LIFE TREATMENT OF SOLD PRODUCTS">
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat12')}>
               <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
-                Waste disposal & treatment of sold products at end-of-life (landfill, incineration, recycling, composting). Result = quantity × proportion of waste treated × emission factor.
+                {t('carbon_tool.tool.cat12_desc')}
               </div>
-              <MultiFieldRow label="End-of-life treatment" sub="Result = quantity × proportion treated × emission factor"
+              <MultiFieldRow label={t('carbon_tool.tool.cat12_label')} sub={t('carbon_tool.tool.cat12_sub')}
                 fields={[
-                  { label: 'QUANTITY', unitLabel: 'tonnes', node: <NumInput value={v.cat12.qty} onChange={val => setV(p => ({ ...p, cat12: { ...p.cat12, qty: val } }))} disabled={disabled} /> },
-                  { label: 'PROPORTION TREATED', unitLabel: '%', node: <NumInput value={v.cat12.proportion} onChange={val => setV(p => ({ ...p, cat12: { ...p.cat12, proportion: val } }))} disabled={disabled} /> },
-                  { label: 'EMISSION FACTOR', unitLabel: 'kg CO₂e / tonne', node: <NumInput value={v.cat12.factor} onChange={val => setV(p => ({ ...p, cat12: { ...p.cat12, factor: val } }))} disabled={disabled} /> },
+                  { label: t('carbon_tool.tool.cat10_qty_label'), unitLabel: t('carbon_tool.tool.cat12_qty_unit'), node: <NumInput value={v.cat12.qty} onChange={val => setV(p => ({ ...p, cat12: { ...p.cat12, qty: val } }))} disabled={disabled} /> },
+                  { label: t('carbon_tool.tool.cat12_proportion_label'), unitLabel: t('carbon_tool.tool.cat12_proportion_unit'), node: <NumInput value={v.cat12.proportion} onChange={val => setV(p => ({ ...p, cat12: { ...p.cat12, proportion: val } }))} disabled={disabled} /> },
+                  { label: t('carbon_tool.tool.cat11_factor_label'), unitLabel: 'kg CO₂e / tonne', node: <NumInput value={v.cat12.factor} onChange={val => setV(p => ({ ...p, cat12: { ...p.cat12, factor: val } }))} disabled={disabled} /> },
                 ]}
                 tco2e={cat12 * mult} />
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="CAT 13 · DOWNSTREAM LEASED ASSETS">
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat13')}>
               <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
-                Assets you own (as lessor) and lease to others, where the lessee controls their operation.
+                {t('carbon_tool.tool.cat13_desc')}
               </div>
-              <Row label="Downstream leased assets" sub="" unitLabel="your unit" factorUnitLabel="kg CO₂e / unit"
+              <Row label={t('carbon_tool.tool.cat13_label')} sub="" unitLabel={t('carbon_tool.tool.cat13_unit')} factorUnitLabel={t('carbon_tool.tool.cat13_factor_unit')}
                 qtyNode={<NumInput value={v.cat13.qty} onChange={val => setV(p => ({ ...p, cat13: { ...p.cat13, qty: val } }))} disabled={disabled} />}
                 factorNode={<NumInput value={v.cat13.factor} onChange={val => setV(p => ({ ...p, cat13: { ...p.cat13, factor: val } }))} disabled={disabled} />}
                 tco2e={cat13 * mult} />
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="CAT 14 · FRANCHISES">
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat14')}>
               <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
-                Emissions from franchise operations not already in your Scope 1/2 (energy use, refrigerants, fuel in franchisee vehicles). Enter your franchisees' Scope 1 and Scope 2 emissions directly.
+                {t('carbon_tool.tool.cat14_desc')}
               </div>
-              <MultiFieldRow label="Franchisee emissions" sub="entered directly"
+              <MultiFieldRow label={t('carbon_tool.tool.cat14_label')} sub={t('carbon_tool.tool.cat14_sub')}
                 fields={[
-                  { label: 'SCOPE 1', unitLabel: 'tCO₂e', node: <NumInput value={v.cat14.scope1} onChange={val => setV(p => ({ ...p, cat14: { ...p.cat14, scope1: val } }))} disabled={disabled} /> },
-                  { label: 'SCOPE 2', unitLabel: 'tCO₂e', node: <NumInput value={v.cat14.scope2} onChange={val => setV(p => ({ ...p, cat14: { ...p.cat14, scope2: val } }))} disabled={disabled} /> },
+                  { label: t('carbon_tool.tool.cat14_scope1_label'), unitLabel: t('carbon_tool.tool.cat14_scope1_unit'), node: <NumInput value={v.cat14.scope1} onChange={val => setV(p => ({ ...p, cat14: { ...p.cat14, scope1: val } }))} disabled={disabled} /> },
+                  { label: t('carbon_tool.tool.cat14_scope2_label'), unitLabel: t('carbon_tool.tool.cat14_scope2_unit'), node: <NumInput value={v.cat14.scope2} onChange={val => setV(p => ({ ...p, cat14: { ...p.cat14, scope2: val } }))} disabled={disabled} /> },
                 ]}
                 tco2e={cat14 * mult} />
             </CategoryBlock>
 
-            <CategoryBlock eyebrow="CAT 15 · INVESTMENTS">
+            <CategoryBlock eyebrow={t('carbon_tool.tool.cat15')}>
               <div style={{ fontSize: 11.5, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
-                Accounts for the downstream Scope 1 and Scope 2 emissions associated with your company's investments during the reporting year that are not already included in your own Scope 1 or Scope 2 inventories. Result = (Scope 1 + Scope 2 emissions) × ownership/debt share.
+                {t('carbon_tool.tool.cat15_desc')}
               </div>
-              <MultiFieldRow label="Investee emissions" sub="entered directly"
+              <MultiFieldRow label={t('carbon_tool.tool.cat15_label')} sub={t('carbon_tool.tool.cat15_sub')}
                 fields={[
-                  { label: 'SCOPE 1', unitLabel: 'tCO₂e', node: <NumInput value={v.cat15.scope1} onChange={val => setV(p => ({ ...p, cat15: { ...p.cat15, scope1: val } }))} disabled={disabled} /> },
-                  { label: 'SCOPE 2', unitLabel: 'tCO₂e', node: <NumInput value={v.cat15.scope2} onChange={val => setV(p => ({ ...p, cat15: { ...p.cat15, scope2: val } }))} disabled={disabled} /> },
-                  { label: 'OWNERSHIP / DEBT SHARE', unitLabel: '%', node: <NumInput value={v.cat15.share} onChange={val => setV(p => ({ ...p, cat15: { ...p.cat15, share: val } }))} disabled={disabled} /> },
+                  { label: t('carbon_tool.tool.cat15_scope1_label'), unitLabel: t('carbon_tool.tool.cat15_scope1_unit'), node: <NumInput value={v.cat15.scope1} onChange={val => setV(p => ({ ...p, cat15: { ...p.cat15, scope1: val } }))} disabled={disabled} /> },
+                  { label: t('carbon_tool.tool.cat15_scope2_label'), unitLabel: t('carbon_tool.tool.cat15_scope2_unit'), node: <NumInput value={v.cat15.scope2} onChange={val => setV(p => ({ ...p, cat15: { ...p.cat15, scope2: val } }))} disabled={disabled} /> },
+                  { label: t('carbon_tool.tool.cat15_share_label'), unitLabel: t('carbon_tool.tool.cat15_share_unit'), node: <NumInput value={v.cat15.share} onChange={val => setV(p => ({ ...p, cat15: { ...p.cat15, share: val } }))} disabled={disabled} /> },
                 ]}
                 tco2e={cat15 * mult} />
             </CategoryBlock>
@@ -1340,8 +1341,8 @@ function CarbonFootprintTool() {
 
           {/* Method, sources & limitations */}
           <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 24, fontSize: 12.5, color: MUTED, lineHeight: 1.75 }}>
-            <div style={{ fontSize: 13, fontWeight: 800, color: WHITE, marginBottom: 12, letterSpacing: '0.04em' }}>METHOD, SOURCES & LIMITATIONS</div>
-            <div style={{ fontSize: 12, fontWeight: 800, color: EMERALD, marginBottom: 8, letterSpacing: '0.04em' }}>OUR CARBON INTELLIGENCE ENGINE</div>
+            <div style={{ fontSize: 13, fontWeight: 800, color: WHITE, marginBottom: 12, letterSpacing: '0.04em' }}>{t('carbon_tool.tool.method_title')}</div>
+            <div style={{ fontSize: 12, fontWeight: 800, color: EMERALD, marginBottom: 8, letterSpacing: '0.04em' }}>{t('carbon_tool.tool.engine_title')}</div>
             <p><strong style={{ color: WHITE }}>The Calculation Core.</strong> Every metric generated by this tool follows a consistent mathematical logic: activity data multiplied by certified emission coefficients, standardised to tonnes of carbon dioxide equivalent. Refrigerant losses are converted using global warming potential values, process emissions are entered directly, and biogenic carbon is treated as a distinct category.</p>
             <p><strong style={{ color: WHITE }}>Standards Compliance.</strong> Our framework operates within the boundaries of the GHG Protocol Corporate Standard, the Scope 2 Guidance with dual reporting pathways, and the full Scope 3 framework across all fifteen categories, ensuring alignment with regulators, investors, and assurance providers.</p>
             <p><strong style={{ color: WHITE }}>Factor Selection and Sourcing.</strong> We draw emission coefficients from authoritative sources. Combustion factors for stationary and mobile sources are derived from the United Kingdom Government's GHG Conversion Factors. Refrigerant global warming potentials follow IPCC AR5 by default. Grid emission factors represent regional averages from the European Environment Agency, United States Environmental Protection Agency, International Energy Agency, and Environment and Climate Change Canada. Our estimates for Qatar, United Arab Emirates, Saudi Arabia, and the GCC region are clearly flagged as internal estimates.</p>
@@ -1359,8 +1360,8 @@ function CarbonFootprintTool() {
 
             <div style={{ backgroundColor: '#0D1B12', border: `1px solid ${EMERALD}40`, borderRadius: 16, padding: 22 }}>
               <div style={{ fontSize: 11, fontWeight: 800, color: MUTED, letterSpacing: '0.08em', marginBottom: 8 }}>{t('carbon_tool.tool.total_footprint').toUpperCase()}</div>
-              <div style={{ fontSize: 40, fontWeight: 900, color: WHITE, lineHeight: 1 }}>{fmt(total, 1)} <span style={{ fontSize: 16, color: MUTED, fontWeight: 700 }}>tCO₂e / year</span></div>
-              <div style={{ fontSize: 11.5, color: MUTED, marginTop: 8, lineHeight: 1.5 }}>Across Scope 1, 2 (location-based) and 3 (directional), GHG-Protocol-aligned.</div>
+              <div style={{ fontSize: 40, fontWeight: 900, color: WHITE, lineHeight: 1 }}>{fmt(total, 1)} <span style={{ fontSize: 16, color: MUTED, fontWeight: 700 }}>{t('carbon_tool.tool.tco2e_year')}</span></div>
+              <div style={{ fontSize: 11.5, color: MUTED, marginTop: 8, lineHeight: 1.5 }}>{t('carbon_tool.tool.scope1_desc_title').replace('.', '')} + {t('carbon_tool.tool.scope2_tag')} + {t('carbon_tool.tool.scope3_tag')}, GHG-Protocol-aligned.</div>
 
               <div style={{ height: 8, borderRadius: 4, backgroundColor: CARD2, marginTop: 16, display: 'flex', overflow: 'hidden' }}>
                 {scopeBlocks.map(s => (
@@ -1381,7 +1382,7 @@ function CarbonFootprintTool() {
             </div>
 
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
-              <div style={{ fontSize: 13, fontWeight: 800, color: WHITE, marginBottom: 12 }}>Carbon intensity</div>
+              <div style={{ fontSize: 13, fontWeight: 800, color: WHITE, marginBottom: 12 }}>{t('carbon_tool.tool.intensity_section_title')}</div>
               <div style={{ display: 'flex', borderRadius: 9, border: `1px solid ${BORDER}`, overflow: 'hidden', marginBottom: 14 }}>
                 {DENOM_KEYS.map(d => (
                   <button key={d.key} onClick={() => setIntensityDenom(d.key)}
@@ -1398,7 +1399,7 @@ function CarbonFootprintTool() {
                 </div>
                 <div style={{ backgroundColor: CARD2, borderRadius: 10, padding: 12 }}>
                   <div style={{ fontSize: 18, fontWeight: 800, color: WHITE }}>{headcount > 0 ? fmt(total / headcount) : '—'}</div>
-                  <div style={{ fontSize: 10.5, color: MUTED, marginTop: 2 }}>tCO₂e / employee</div>
+                  <div style={{ fontSize: 10.5, color: MUTED, marginTop: 2 }}>tCO₂e / {t('carbon_tool.tool.per_employee')}</div>
                 </div>
               </div>
 
@@ -1410,7 +1411,7 @@ function CarbonFootprintTool() {
 
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-                <div style={{ fontSize: 13, fontWeight: 800, color: WHITE }}>Sector benchmark</div>
+                <div style={{ fontSize: 13, fontWeight: 800, color: WHITE }}>{t('carbon_tool.tool.sector_benchmark_title')}</div>
                 <span style={{
                   fontSize: 9.5, fontWeight: 700, letterSpacing: '0.04em', padding: '3px 8px', borderRadius: 999,
                   color: sectorInfo?.sourced ? EMERALD : MUTED,
@@ -1420,16 +1421,16 @@ function CarbonFootprintTool() {
                 </span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-                <span style={{ fontSize: 12.5, color: MUTED }}>Peer average</span>
+                <span style={{ fontSize: 12.5, color: MUTED }}>{t('carbon_tool.tool.benchmark_waci')}</span>
                 <span style={{ fontSize: 12.5, fontWeight: 700, color: WHITE }}>{fmt(sectorInfo?.benchmark ?? 0, 1)}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ fontSize: 12.5, color: MUTED }}>Your intensity</span>
+                <span style={{ fontSize: 12.5, color: MUTED }}>{t('carbon_tool.tool.intensity_section_title')}</span>
                 <span style={{ fontSize: 12.5, fontWeight: 700, color: WHITE }}>{revenue > 0 ? fmt(total / revenue, 1) : '—'}</span>
               </div>
               {aboveBenchmark && (
                 <div style={{ marginTop: 10, display: 'inline-block', fontSize: 11, fontWeight: 700, color: RED, backgroundColor: RED + '15', padding: '4px 10px', borderRadius: 999 }}>
-                  above peer average
+                  {t('carbon_tool.tool.above_benchmark_msg')}
                 </div>
               )}
               <div style={{ fontSize: 10.5, color: MUTED, marginTop: 12, lineHeight: 1.5 }}>
@@ -1444,13 +1445,13 @@ function CarbonFootprintTool() {
 
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: MUTED }}><Check style={{ width: 13, height: 13, color: EMERALD }} /> GHG Protocol aligned</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: MUTED }}><Check style={{ width: 13, height: 13, color: EMERALD }} /> ~5 minutes</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: MUTED }}><Lock style={{ width: 13, height: 13, color: EMERALD }} /> Inputs stay in your browser</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: MUTED }}><Check style={{ width: 13, height: 13, color: EMERALD }} /> ~5 {t('tools_page.min')}</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: MUTED }}><Lock style={{ width: 13, height: 13, color: EMERALD }} /> {t('carbon_tool.tool.autosave')}</div>
             </div>
 
             <button onClick={resetSample}
               style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '10px 0', borderRadius: 10, border: `1px solid ${BORDER}`, backgroundColor: 'transparent', color: MUTED, fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>
-              <RotateCcw style={{ width: 13, height: 13 }} /> Reset to sample data
+              <RotateCcw style={{ width: 13, height: 13 }} /> {t('common.reset')}
             </button>
           </div>
         </div>
@@ -1472,17 +1473,17 @@ function CarbonFootprintTool() {
               {t('carbon_tool.tool.unlock_desc')}
             </p>
 
-            <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.06em', display: 'block', marginBottom: 6 }}>NAME</label>
+            <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.06em', display: 'block', marginBottom: 6 }}>{t('carbon_tool.tool.unlock_name_label')}</label>
             <input value={lead.name} onChange={e => setLead(p => ({ ...p, name: e.target.value }))}
               placeholder="Jane Smith"
               style={{ width: '100%', padding: '12px 14px', borderRadius: 10, border: '2px solid #D1D5DB', fontSize: 14, outline: 'none', marginBottom: 14, boxSizing: 'border-box' }} />
 
-            <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.06em', display: 'block', marginBottom: 6 }}>WORK EMAIL</label>
+            <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.06em', display: 'block', marginBottom: 6 }}>{t('carbon_tool.tool.unlock_email_label')}</label>
             <input type="email" value={lead.email} onChange={e => setLead(p => ({ ...p, email: e.target.value }))}
               placeholder="you@company.com"
               style={{ width: '100%', padding: '12px 14px', borderRadius: 10, border: '2px solid #D1D5DB', fontSize: 14, outline: 'none', marginBottom: 14, boxSizing: 'border-box' }} />
 
-            <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.06em', display: 'block', marginBottom: 6 }}>ROLE (OPTIONAL)</label>
+            <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.06em', display: 'block', marginBottom: 6 }}>{t('carbon_tool.tool.unlock_role_label')}</label>
             <input value={lead.role} onChange={e => setLead(p => ({ ...p, role: e.target.value }))}
               placeholder="Sustainability Manager"
               style={{ width: '100%', padding: '12px 14px', borderRadius: 10, border: '2px solid #D1D5DB', fontSize: 14, outline: 'none', marginBottom: 22, boxSizing: 'border-box' }} />
@@ -1493,7 +1494,7 @@ function CarbonFootprintTool() {
                 backgroundColor: (!lead.name || !lead.email) ? '#9CA3AF' : '#1F2937',
                 color: '#fff', fontSize: 14.5, fontWeight: 800, cursor: (!lead.name || !lead.email) ? 'not-allowed' : 'pointer',
               }}>
-              {unlockSending ? 'Unlocking…' : `Unlock ${pendingAction === 'csv' ? 'CSV' : 'PDF'} export →`}
+              {unlockSending ? t('carbon_tool.tool.unlock_sending') : `${t('carbon_tool.tool.unlock_btn')} (${pendingAction === 'csv' ? 'CSV' : 'PDF'}) →`}
             </button>
           </div>
         </div>

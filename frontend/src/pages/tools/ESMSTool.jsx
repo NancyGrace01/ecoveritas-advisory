@@ -174,8 +174,8 @@ function ESMSLandingPage({ onStart }) {
             <Shield style={{ width: 18, height: 18, color: '#000' }} />
           </div>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ESMS <span style={{ color: ACCENT }}>SELF-ASSESSMENT</span></div>
-            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>{t('esms_tool.title')} <span style={{ color: ACCENT }}>{t('esms_tool.title_accent')}</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>{t('common.ecoveritas_advisory')}</div>
           </div>
         </div>
         <LanguageToggle />
@@ -220,10 +220,10 @@ function ESMSLandingPage({ onStart }) {
                   <div style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: ACCENT + '20', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <span style={{ fontSize: 11, fontWeight: 800, color: ACCENT }}>{i + 1}</span>
                   </div>
-                  <span style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>{sec.label}</span>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>{t(`esms_tool.tool.sections.${sec.key}.label`)}</span>
                 </div>
-                <p style={{ fontSize: 12, color: MUTED, margin: '0 0 8px', lineHeight: 1.6 }}>{sec.desc}</p>
-                <span style={{ fontSize: 11, color: MUTED }}>{sec.questions.length} questions</span>
+                <p style={{ fontSize: 12, color: MUTED, margin: '0 0 8px', lineHeight: 1.6 }}>{t(`esms_tool.tool.sections.${sec.key}.desc`)}</p>
+                <span style={{ fontSize: 11, color: MUTED }}>{sec.questions.length} {t('esms_tool.questions_word')}</span>
               </div>
             ))}
           </div>
@@ -406,7 +406,7 @@ function ESMSAssessmentTool() {
                     return (
                       <div key={qi}>
                         <div style={{ fontSize: 14, color: WHITE, marginBottom: 10, lineHeight: 1.5 }}>
-                          <span style={{ color: MUTED, marginRight: 8 }}>{qi + 1}.</span>{q}
+                          <span style={{ color: MUTED, marginRight: 8 }}>{qi + 1}.</span>{t(`esms_tool.tool.sections.${sec.key}.questions.${qi}`)}
                         </div>
                         <div style={isMobile ? { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 } : { display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                           {SCALE.map(opt => (

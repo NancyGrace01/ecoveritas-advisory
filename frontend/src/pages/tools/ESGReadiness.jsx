@@ -191,8 +191,8 @@ function ESGLandingPage({ onStart }) {
             <Leaf style={{ width: 18, height: 18, color: '#000' }} />
           </div>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ESG READINESS <span style={{ color: ESG_ACCENT }}>SCORE</span></div>
-            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>{t('esg_tool.title')} <span style={{ color: ESG_ACCENT }}>{t('esg_tool.title_accent')}</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>{t('common.ecoveritas_advisory')}</div>
           </div>
         </div>
         <LanguageToggle />
@@ -250,14 +250,14 @@ function ESGLandingPage({ onStart }) {
                     <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: pillar.color + '25', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                       <Icon style={{ width: 18, height: 18, color: pillar.color }} />
                     </div>
-                    <span style={{ fontSize: 14, fontWeight: 700, color: pillar.color }}>{pillar.label}</span>
+                    <span style={{ fontSize: 14, fontWeight: 700, color: pillar.color }}>{t(`esg_tool.landing.pillars.${pillar.key}.label`)}</span>
                   </div>
                   <div style={{ padding: '16px 24px' }}>
-                    <p style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.6, margin: '0 0 14px' }}>{pillar.desc}</p>
+                    <p style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.6, margin: '0 0 14px' }}>{t(`esg_tool.landing.pillars.${pillar.key}.desc`)}</p>
                     {pillar.bullets.map((b, i) => (
                       <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: i < pillar.bullets.length - 1 ? 10 : 0 }}>
                         <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: pillar.color, marginTop: 6, flexShrink: 0 }} />
-                        <span style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.6 }}>{b}</span>
+                        <span style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.6 }}>{t(`esg_tool.landing.pillars.${pillar.key}.bullets.${i}`)}</span>
                       </div>
                     ))}
                   </div>
@@ -269,25 +269,25 @@ function ESGLandingPage({ onStart }) {
 
         {/* Maturity scale */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>ESG Readiness Maturity Scale</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('esg_tool.landing.maturity_title')}</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>
-            The scoring model communicates organisational reality and strategic direction; not just a number.
+            {t('esg_tool.landing.maturity_subtitle')}
           </p>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, overflow: 'hidden' }}>
             {ESG_MATURITY.map((row, i) => (
               <div key={i} style={{ display: 'grid', gridTemplateColumns: '110px 1fr', gap: 0, borderBottom: i < ESG_MATURITY.length - 1 ? `1px solid ${BORDER}` : 'none', padding: '14px 24px', alignItems: 'center' }}>
                 <div>
-                  <span style={{ fontSize: 12, fontWeight: 800, color: row.color, backgroundColor: row.color + '15', padding: '3px 10px', borderRadius: 20 }}>{row.range}</span>
+                  <span style={{ fontSize: 12, fontWeight: 800, color: row.color, backgroundColor: row.color + '15', padding: '3px 10px', borderRadius: 20 }}>{t(`esg_tool.landing.maturity_levels.${i}.range`)}</span>
                 </div>
                 <div style={{ paddingLeft: 16 }}>
-                  <div style={{ fontSize: 13.5, fontWeight: 700, color: row.color, marginBottom: 2 }}>{row.level}</div>
-                  <div style={{ fontSize: 12, color: MUTED }}>{row.meaning}</div>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, color: row.color, marginBottom: 2 }}>{t(`esg_tool.landing.maturity_levels.${i}.level`)}</div>
+                  <div style={{ fontSize: 12, color: MUTED }}>{t(`esg_tool.landing.maturity_levels.${i}.meaning`)}</div>
                 </div>
               </div>
             ))}
           </div>
           <p style={{ fontSize: 12.5, color: MUTED, marginTop: 14, lineHeight: 1.6 }}>
-            Organisations seeking sustainable finance, ESG-linked financing, international partnerships, or advanced ESG reporting should generally target scores above 75.
+            {t('esg_tool.landing.maturity_note')}
           </p>
         </section>
 
@@ -295,21 +295,21 @@ function ESGLandingPage({ onStart }) {
         <section style={{ marginBottom: 64 }}>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 24 }}>
             <div>
-              <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 16px' }}>Why ESG Readiness matters</h2>
+              <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 16px' }}>{t('esg_tool.landing.why_matters_title')}</h2>
               <p style={{ fontSize: 14, color: MUTED, lineHeight: 1.7, margin: '0 0 20px' }}>
-                ESG has evolved from a compliance exercise into a strategic business imperative. Investors, regulators, customers, lenders, insurers, employees, and supply chain partners increasingly expect organisations to demonstrate ESG capability, transparency, resilience, and accountability.
+                {t('esg_tool.landing.why_matters_p1')}
               </p>
               <p style={{ fontSize: 14, color: MUTED, lineHeight: 1.7, margin: 0 }}>
-                Unlike traditional ESG performance assessments that focus on outcomes, the ESG Readiness Score evaluates your organisation's ability to consistently achieve ESG outcomes in the future.
+                {t('esg_tool.landing.why_matters_p2')}
               </p>
             </div>
             <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 16, padding: '28px 24px' }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: WHITE, marginBottom: 16 }}>Strong ESG readiness enables organisations to:</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: WHITE, marginBottom: 16 }}>{t('esg_tool.landing.benefits_title')}</div>
               <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 10 }}>
-                {ESG_BENEFITS.map((b, i) => (
+              {ESG_BENEFITS.map((b, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
                     <CheckCircle style={{ width: 14, height: 14, color: ESG_ACCENT, flexShrink: 0, marginTop: 2 }} />
-                    <span style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.5 }}>{b}</span>
+                    <span style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.5 }}>{t(`esg_tool.landing.benefits.${i}`)}</span>
                   </div>
                 ))}
               </div>
@@ -319,20 +319,21 @@ function ESGLandingPage({ onStart }) {
 
         {/* Who it's for */}
         <section style={{ marginBottom: 64 }}>
-          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>Who it's for</h2>
+          <h2 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: WHITE, margin: '0 0 8px' }}>{t('common.who_its_for')}</h2>
           <p style={{ fontSize: 14, color: MUTED, margin: '0 0 28px' }}>
-            Any organisation that needs to understand, benchmark, or improve its ESG capability; from startups to large enterprises.
+            {t('esg_tool.landing.who_subtitle')}
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
             {ESG_AUDIENCE.map((aud, i) => {
               const Icon = aud.icon
+              const audKey = ['corporations','financial','government','esg_teams','investors','consultants'][i]
               return (
                 <div key={i} style={{ backgroundColor: CARD2, border: `1px solid ${BORDER}`, borderRadius: 14, padding: '22px 20px' }}>
                   <div style={{ width: 40, height: 40, borderRadius: 10, backgroundColor: ESG_ACCENT + '15', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
                     <Icon style={{ width: 20, height: 20, color: ESG_ACCENT }} />
                   </div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: WHITE, marginBottom: 8 }}>{aud.label}</div>
-                  <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{aud.desc}</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: WHITE, marginBottom: 8 }}>{t(`esg_tool.landing.audience.${audKey}.label`)}</div>
+                  <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>{t(`esg_tool.landing.audience.${audKey}.desc`)}</div>
                 </div>
               )
             })}
@@ -343,13 +344,13 @@ function ESGLandingPage({ onStart }) {
         <section>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 20, padding: isMobile ? '32px 20px' : '48px 40px', textAlign: 'center' }}>
             <div style={{ fontSize: 11, fontWeight: 700, color: ESG_ACCENT, letterSpacing: '0.12em', marginBottom: 16 }}>
-              FREE · 21 QUESTIONS · INSTANT SCORE
+              {t('esg_tool.landing.cta_badge')}
             </div>
             <h2 style={{ fontSize: isMobile ? 22 : 32, fontWeight: 900, color: WHITE, margin: '0 0 16px', lineHeight: 1.2 }}>
-              Know your ESG Readiness Score
+              {t('esg_tool.landing.cta_title')}
             </h2>
             <p style={{ fontSize: 15, color: MUTED, maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              Answer 21 questions across five domains and get your weighted ESG Readiness Score with maturity level, domain breakdown, and recommended next steps; entirely free.
+              {t('esg_tool.landing.cta_subtitle')}
             </p>
             <button
               onClick={onStart}
@@ -360,7 +361,7 @@ function ESGLandingPage({ onStart }) {
                 color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer',
                 width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined,
               }}>
-              Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />
+              {t('common.start_free_assessment')} <ArrowRight style={{ width: 16, height: 16 }} />
             </button>
           </div>
         </section>
@@ -602,7 +603,7 @@ function ESGReadinessTool() {
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, fontSize: 11, color: '#6B7280' }}>
                     <span>0</span>
-                    <span>Industry: {industryAvg}</span>
+                    <span>{t('esg_tool.tool.industry')}: {industryAvg}</span>
                     <span>100</span>
                   </div>
                 </div>
