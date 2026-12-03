@@ -330,6 +330,7 @@ function ESMSAssessmentTool() {
 
   const totalScore = Math.round(sectionScores.reduce((sum, s) => sum + s.score * s.weight, 0))
   const maturity = getMaturity(totalScore)
+  const maturityKey = totalScore >= 81 ? 'advanced' : totalScore >= 61 ? 'operational' : totalScore >= 41 ? 'developing' : totalScore >= 21 ? 'early' : 'critical'
 
   const setAnswer = (secKey, qi, value) => {
     setAnswers(prev => ({ ...prev, [`${secKey}_${qi}`]: value }))
@@ -368,7 +369,7 @@ function ESMSAssessmentTool() {
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
                 <span style={{ fontSize: 12, color: MUTED }}>{progress}% {t('common.complete')}</span>
-                <span style={{ fontSize: 20, fontWeight: 900, color: maturity.color }}>{totalScore} <span style={{ fontSize: 11, fontWeight: 600 }}>{maturity.label}</span></span>
+                <span style={{ fontSize: 20, fontWeight: 900, color: maturity.color }}>{totalScore} <span style={{ fontSize: 11, fontWeight: 600 }}>{t(`esms_tool.tool.maturity.${maturityKey}.label`)}</span></span>
               </div>
             </div>
           </div>
@@ -391,7 +392,7 @@ function ESMSAssessmentTool() {
                       <Shield style={{ width: 18, height: 18, color: ACCENT }} />
                     </div>
                     <div>
-                      <div style={{ fontSize: 16, fontWeight: 800, color: WHITE }}>{sec.label}</div>
+                      <div style={{ fontSize: 16, fontWeight: 800, color: WHITE }}>{t(`esms_tool.tool.sections.${sec.key}.label`)}</div>
                       <div style={{ fontSize: 12, color: MUTED }}>{t('common.weight_label')} {Math.round(sec.weight * 100)}% {t('common.of_total_score')}</div>
                     </div>
                   </div>
@@ -461,14 +462,14 @@ function ESMSAssessmentTool() {
               <div style={{ textAlign: 'center', marginBottom: 16 }}>
                 <div style={{ fontSize: 56, fontWeight: 900, color: maturity.color, lineHeight: 1 }}>{totalScore}</div>
                 <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{t('common.out_of_100')}</div>
-                <div style={{ marginTop: 10, display: 'inline-block', backgroundColor: maturity.color + '20', color: maturity.color, fontSize: 13, fontWeight: 700, padding: '4px 14px', borderRadius: 20 }}>{maturity.label}</div>
+                <div style={{ marginTop: 10, display: 'inline-block', backgroundColor: maturity.color + '20', color: maturity.color, fontSize: 13, fontWeight: 700, padding: '4px 14px', borderRadius: 20 }}>{t(`esms_tool.tool.maturity.${maturityKey}.label`)}</div>
               </div>
               <div style={{ height: 1, backgroundColor: BORDER, margin: '16px 0' }} />
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {sectionScores.map(s => (
                   <div key={s.key}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                      <span style={{ fontSize: 11, color: MUTED, fontWeight: 600 }}>{s.label}</span>
+                      <span style={{ fontSize: 11, color: MUTED, fontWeight: 600 }}>{t(`esms_tool.tool.sections.${s.key}.label`)}</span>
                       <span style={{ fontSize: 11, color: WHITE, fontWeight: 700 }}>{s.score}%</span>
                     </div>
                     <div style={{ height: 4, backgroundColor: CARD2, borderRadius: 2 }}>
@@ -499,14 +500,14 @@ function ESMSAssessmentTool() {
                 <div style={{ textAlign: 'center', marginBottom: 28 }}>
                   <div style={{ fontSize: 48, fontWeight: 900, color: maturity.color }}>{totalScore}</div>
                   <div style={{ fontSize: 14, color: MUTED, marginTop: 4 }}>{t('esms_tool.landing.tool_title')}</div>
-                  <div style={{ marginTop: 10, display: 'inline-block', backgroundColor: maturity.color + '20', color: maturity.color, fontSize: 14, fontWeight: 700, padding: '5px 18px', borderRadius: 20 }}>{maturity.label}</div>
+                  <div style={{ marginTop: 10, display: 'inline-block', backgroundColor: maturity.color + '20', color: maturity.color, fontSize: 14, fontWeight: 700, padding: '5px 18px', borderRadius: 20 }}>{t(`esms_tool.tool.maturity.${maturityKey}.label`)}</div>
                 </div>
 
                 <div style={{ marginBottom: 24 }}>
                   {sectionScores.map(s => (
                     <div key={s.key} style={{ marginBottom: 10 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                        <span style={{ fontSize: 12, color: MUTED, fontWeight: 600 }}>{s.label}</span>
+                        <span style={{ fontSize: 12, color: MUTED, fontWeight: 600 }}>{t(`esms_tool.tool.sections.${s.key}.label`)}</span>
                         <span style={{ fontSize: 12, color: WHITE, fontWeight: 700 }}>{s.score}%</span>
                       </div>
                       <div style={{ height: 5, backgroundColor: CARD2, borderRadius: 3 }}>
@@ -542,7 +543,7 @@ function ESMSAssessmentTool() {
                 </div>
                 <h3 style={{ fontSize: 20, fontWeight: 800, color: WHITE, margin: '0 0 12px' }}>{t('common.your_score')}: {totalScore}/100</h3>
                 <p style={{ fontSize: 14, color: MUTED, margin: '0 0 20px', lineHeight: 1.7 }}>
-                  {t('common.maturity_level')}: <span style={{ color: maturity.color, fontWeight: 700 }}>{maturity.label}</span>
+                  {t('common.maturity_level')}: <span style={{ color: maturity.color, fontWeight: 700 }}>{t(`esms_tool.tool.maturity.${maturityKey}.label`)}</span>
                 </p>
                 <button onClick={() => setShowModal(false)} style={{ padding: '12px 28px', borderRadius: 10, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>
                   {t('common.close')}

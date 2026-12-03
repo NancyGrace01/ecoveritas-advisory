@@ -231,7 +231,7 @@ function ESGLandingPage({ onStart }) {
               color: '#000', fontSize: 16, fontWeight: 800, cursor: 'pointer',
               width: isMobile ? '100%' : undefined, justifyContent: isMobile ? 'center' : undefined,
             }}>
-            Start Free Assessment <ArrowRight style={{ width: 16, height: 16 }} />
+            {t('common.start_free_assessment')} <ArrowRight style={{ width: 16, height: 16 }} />
           </button>
         </div>
 
@@ -392,6 +392,7 @@ function ESGReadinessTool() {
   const [leadSent,     setLeadSent]     = useState(false)
   const [lead, setLead] = useState({ firstName: '', lastName: '', email: '', role: '', consent: false })
   const isMobile = useIsMobile()
+  const { t } = useTranslation()
 
   const answered = Object.keys(answers).length
   const progress = Math.round((answered / TOTAL_Q) * 100)
@@ -411,6 +412,7 @@ function ESGReadinessTool() {
   const industryAvg = industry ? (INDUSTRIES.find(i => i.key === industry)?.avg || 50) : 50
   const vsAvg = totalScore - industryAvg
   const maturity = getMaturity(totalScore)
+  const maturityKey = totalScore >= 80 ? 'leader' : totalScore >= 60 ? 'advanced' : totalScore >= 40 ? 'developing' : totalScore >= 20 ? 'initial' : 'laggard'
 
   const setAnswer = (secKey, qi, value) => {
     setAnswers(prev => ({ ...prev, [`${secKey}_${qi}`]: value }))
@@ -427,8 +429,8 @@ function ESGReadinessTool() {
             <Leaf style={{ width: 18, height: 18, color: '#000' }} />
           </div>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>ESG READINESS <span style={{ color: EMERALD }}>SCORE</span></div>
-            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>ECOVERITAS ADVISORY</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: WHITE }}>{t('esg_tool.title')} <span style={{ color: EMERALD }}>{t('esg_tool.title_accent')}</span></div>
+            <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.1em' }}>{t('common.ecoveritas_advisory')}</div>
           </div>
         </div>
         <LanguageToggle />
@@ -443,15 +445,15 @@ function ESGReadinessTool() {
             {/* Mobile score summary */}
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 16, marginBottom: 8 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <span style={{ fontWeight: 700, color: WHITE, fontSize: 14 }}>Progress</span>
+                <span style={{ fontWeight: 700, color: WHITE, fontSize: 14 }}>{t('common.progress')}</span>
                 <span style={{ color: MUTED, fontSize: 13 }}>{answered}/{TOTAL_Q}</span>
               </div>
               <div style={{ height: 6, backgroundColor: CARD2, borderRadius: 3, marginBottom: 4 }}>
                 <div style={{ height: 6, width: `${progress}%`, backgroundColor: EMERALD, borderRadius: 3, transition: 'width 0.3s ease' }} />
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
-                <span style={{ fontSize: 12, color: MUTED }}>{progress}% complete</span>
-                <span style={{ fontSize: 20, fontWeight: 900, color: maturity.color }}>{totalScore} <span style={{ fontSize: 11, fontWeight: 600, color: maturity.color }}>{maturity.label}</span></span>
+                <span style={{ fontSize: 12, color: MUTED }}>{progress}% {t('common.complete')}</span>
+                <span style={{ fontSize: 20, fontWeight: 900, color: maturity.color }}>{totalScore} <span style={{ fontSize: 11, fontWeight: 600, color: maturity.color }}>{t(`esg_tool.tool.maturity.${maturityKey}.label`)}</span></span>
               </div>
             </div>
           </div>
@@ -459,14 +461,14 @@ function ESGReadinessTool() {
 
         {/* Left: questions */}
         <div style={{ flex: 1, padding: isMobile ? '16px 16px' : '32px 40px', minWidth: 0 }}>
-          <h1 style={{ fontSize: 26, fontWeight: 900, color: WHITE, margin: '0 0 6px' }}>ESG Readiness Score</h1>
+          <h1 style={{ fontSize: 26, fontWeight: 900, color: WHITE, margin: '0 0 6px' }}>{t('esg_tool.tool.title')}</h1>
           <p style={{ color: MUTED, fontSize: 14, margin: '0 0 28px', lineHeight: 1.6 }}>
-            Assess your organisation's ESG maturity across Environmental, Social, and Governance dimensions. Results update in real-time as you answer.
+            {t('esg_tool.tool.subtitle')}
           </p>
 
           {/* Industry selector */}
           <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 24, marginBottom: 24 }}>
-            <h3 style={{ color: WHITE, fontWeight: 700, fontSize: 16, margin: '0 0 16px' }}>Select Your Industry</h3>
+            <h3 style={{ color: WHITE, fontWeight: 700, fontSize: 16, margin: '0 0 16px' }}>{t('esg_tool.tool.select_industry')}</h3>
             <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)', gap: 10 }}>
               {INDUSTRIES.map(ind => (
                 <button key={ind.key}
@@ -476,8 +478,8 @@ function ESGReadinessTool() {
                     backgroundColor: industry === ind.key ? EMERALD + '15' : CARD2,
                     cursor: 'pointer', textAlign: 'center',
                   }}>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: industry === ind.key ? EMERALD : WHITE }}>{ind.label}</div>
-                  <div style={{ fontSize: 11, color: MUTED, marginTop: 2 }}>Avg: {ind.avg}</div>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: industry === ind.key ? EMERALD : WHITE }}>{t(`esg_tool.tool.industries.${ind.key}`)}</div>
+                  <div style={{ fontSize: 11, color: MUTED, marginTop: 2 }}>{t('esg_tool.tool.avg')}: {ind.avg}</div>
                 </button>
               ))}
             </div>
@@ -496,11 +498,11 @@ function ESGReadinessTool() {
                       <Icon style={{ width: 18, height: 18, color: sec.color }} />
                     </div>
                     <div>
-                      <div style={{ fontSize: 18, fontWeight: 800, color: WHITE }}>{sec.label}</div>
-                      <div style={{ fontSize: 12, color: MUTED }}>{Math.round(sec.weight * 100)}% of total score</div>
+                      <div style={{ fontSize: 18, fontWeight: 800, color: WHITE }}>{t(`esg_tool.tool.sections.${sec.key}.label`)}</div>
+                      <div style={{ fontSize: 12, color: MUTED }}>{Math.round(sec.weight * 100)}% {t('common.of_total_score')}</div>
                     </div>
                   </div>
-                  <div style={{ fontSize: 13, color: MUTED }}>{secAnswered}/{sec.questions.length} answered</div>
+                  <div style={{ fontSize: 13, color: MUTED }}>{secAnswered}/{sec.questions.length} {t('common.answered')}</div>
                 </div>
 
                 {/* Questions */}
@@ -511,7 +513,7 @@ function ESGReadinessTool() {
                     return (
                       <div key={qi}>
                         <div style={{ fontSize: 14, color: WHITE, marginBottom: 10, lineHeight: 1.5 }}>
-                          <span style={{ color: MUTED, marginRight: 8 }}>{qi + 1}.</span>{q}
+                          <span style={{ color: MUTED, marginRight: 8 }}>{qi + 1}.</span>{t(`esg_tool.tool.sections.${sec.key}.questions.${qi}`)}
                         </div>
                         <div style={isMobile ? { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 } : { display: 'flex', gap: 8 }}>
                           {SCALE.map(opt => (
@@ -526,7 +528,7 @@ function ESGReadinessTool() {
                                 fontWeight: selected === opt.value ? 700 : 400,
                                 cursor: 'pointer', transition: 'all 0.15s',
                               }}>
-                              {opt.label}
+                              {t(`esg_tool.tool.scale.${opt.label.toLowerCase()}`)}
                             </button>
                           ))}
                         </div>
@@ -548,7 +550,7 @@ function ESGReadinessTool() {
                 border: 'none', color: '#000', fontSize: 15, fontWeight: 800,
                 cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
               }}>
-              See My Result →
+              {t('common.see_my_result')}
             </button>
             <button onClick={reset}
               style={{ padding: '16px 18px', borderRadius: 12, backgroundColor: CARD2, border: `1px solid ${BORDER}`, cursor: 'pointer' }}>
@@ -565,32 +567,32 @@ function ESGReadinessTool() {
             {/* Progress */}
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>Progress</span>
+                <span style={{ fontWeight: 700, color: WHITE, fontSize: 15 }}>{t('common.progress')}</span>
                 <span style={{ color: MUTED, fontSize: 13 }}>{answered}/{TOTAL_Q}</span>
               </div>
               <div style={{ height: 6, backgroundColor: CARD2, borderRadius: 3, marginBottom: 6 }}>
                 <div style={{ height: 6, width: `${progress}%`, backgroundColor: EMERALD, borderRadius: 3, transition: 'width 0.3s ease' }} />
               </div>
-              <div style={{ fontSize: 12, color: MUTED }}>{progress}% complete</div>
+              <div style={{ fontSize: 12, color: MUTED }}>{progress}% {t('common.complete')}</div>
             </div>
 
             {/* Live score */}
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
-              <div style={{ fontWeight: 700, color: WHITE, fontSize: 15, marginBottom: 14 }}>Your ESG Score</div>
+              <div style={{ fontWeight: 700, color: WHITE, fontSize: 15, marginBottom: 14 }}>{t('esg_tool.tool.your_esg_score')}</div>
               {/* Score ring */}
               <div style={{ background: `linear-gradient(135deg, #1a0a2e, #0a1a2e)`, borderRadius: 14, padding: '24px 20px', textAlign: 'center', marginBottom: 16 }}>
                 <div style={{ fontSize: 56, fontWeight: 900, color: WHITE, lineHeight: 1 }}>{totalScore}</div>
-                <div style={{ fontSize: 18, fontWeight: 700, color: maturity.color, margin: '8px 0 6px' }}>{maturity.label}</div>
-                <div style={{ fontSize: 12, color: MUTED, lineHeight: 1.5 }}>{maturity.desc}</div>
+                <div style={{ fontSize: 18, fontWeight: 700, color: maturity.color, margin: '8px 0 6px' }}>{t(`esg_tool.tool.maturity.${maturityKey}.label`)}</div>
+                <div style={{ fontSize: 12, color: MUTED, lineHeight: 1.5 }}>{t(`esg_tool.tool.maturity.${maturityKey}.desc`)}</div>
               </div>
 
               {/* vs industry */}
               {industry && (
                 <div style={{ backgroundColor: CARD2, borderRadius: 10, padding: 14, marginBottom: 16 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                    <span style={{ fontSize: 13, color: MUTED }}>vs other average</span>
+                    <span style={{ fontSize: 13, color: MUTED }}>{t('esg_tool.tool.vs_other_average')}</span>
                     <span style={{ fontSize: 13, fontWeight: 700, color: vsAvg >= 0 ? EMERALD : '#EF4444' }}>
-                      {vsAvg >= 0 ? '+' : ''}{vsAvg} points
+                      {vsAvg >= 0 ? '+' : ''}{vsAvg} {t('esg_tool.tool.points')}
                     </span>
                   </div>
                   <div style={{ position: 'relative', height: 6, backgroundColor: '#374151', borderRadius: 3 }}>
@@ -608,12 +610,12 @@ function ESGReadinessTool() {
 
               {/* Category scores */}
               <div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: WHITE, marginBottom: 12 }}>Category Scores</div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: WHITE, marginBottom: 12 }}>{t('esg_tool.tool.category_scores')}</div>
                 {sectionScores.map(s => (
                   <div key={s.key} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: s.color }} />
-                      <span style={{ fontSize: 13, color: WHITE }}>{s.label}</span>
+                      <span style={{ fontSize: 13, color: WHITE }}>{t(`esg_tool.tool.sections.${s.key}.label`)}</span>
                     </div>
                     <span style={{ fontSize: 13, fontWeight: 700, color: s.answered > 0 ? s.color : MUTED }}>{s.score}</span>
                   </div>
@@ -624,7 +626,7 @@ function ESGReadinessTool() {
             {/* CTA */}
             <div style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 20 }}>
               <div style={{ fontSize: 13, color: MUTED, marginBottom: 14, lineHeight: 1.6 }}>
-                Answer all questions and click See My Result to get your personalised ESG readiness report sent to your inbox.
+                {t('esg_tool.tool.cta_note')}
               </div>
               <button
                 onClick={() => setShowLeadForm(true)}
@@ -634,7 +636,7 @@ function ESGReadinessTool() {
                   background: `linear-gradient(135deg, ${EMERALD}, #1ABC9C)`,
                   color: '#000', fontWeight: 800, fontSize: 14, cursor: 'pointer',
                 }}>
-                See My Result →
+                {t('common.see_my_result')}
               </button>
             </div>
 
@@ -652,15 +654,15 @@ function ESGReadinessTool() {
               <X style={{ width: 14, height: 14, color: '#374151' }} />
             </button>
 
-            <div style={{ fontSize: 11, fontWeight: 700, color: EMERALD, letterSpacing: '0.12em', marginBottom: 12 }}>YOUR RESULT IS READY</div>
-            <h2 style={{ fontSize: 26, fontWeight: 900, color: '#1F2937', margin: '0 0 12px', lineHeight: 1.2 }}>See which rules apply to you</h2>
+            <div style={{ fontSize: 11, fontWeight: 700, color: EMERALD, letterSpacing: '0.12em', marginBottom: 12 }}>{t('esg_tool.tool.result_badge')}</div>
+            <h2 style={{ fontSize: 26, fontWeight: 900, color: '#1F2937', margin: '0 0 12px', lineHeight: 1.2 }}>{t('esg_tool.tool.result_title')}</h2>
             <p style={{ fontSize: 14, color: '#6B7280', margin: '0 0 28px', lineHeight: 1.6 }}>
-              Tell us where to send your personalised ESG readiness report. We will show your result on the next screen and email you the full write-up, with your score, domain breakdown, and recommended next steps. No spam, unsubscribe any time.
+              {t('esg_tool.tool.result_body')}
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.08em', display: 'block', marginBottom: 8 }}>FIRST NAME</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.08em', display: 'block', marginBottom: 8 }}>{t('esg_tool.tool.first_name')}</label>
                 <input value={lead.firstName} onChange={e => setLead(p => ({...p, firstName: e.target.value}))}
                   placeholder="Jane"
                   style={{ width: '100%', padding: '12px 16px', borderRadius: 10, border: `2px solid ${lead.firstName ? EMERALD : '#D1D5DB'}`, backgroundColor: '#fff', fontSize: 14, outline: 'none', boxSizing: 'border-box' }}
@@ -668,7 +670,7 @@ function ESGReadinessTool() {
                   onBlur={e => e.target.style.borderColor = lead.firstName ? EMERALD : '#D1D5DB'} />
               </div>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.08em', display: 'block', marginBottom: 8 }}>LAST NAME</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.08em', display: 'block', marginBottom: 8 }}>{t('esg_tool.tool.last_name')}</label>
                 <input value={lead.lastName} onChange={e => setLead(p => ({...p, lastName: e.target.value}))}
                   placeholder="Smith"
                   style={{ width: '100%', padding: '12px 16px', borderRadius: 10, border: '2px solid #D1D5DB', backgroundColor: '#fff', fontSize: 14, outline: 'none', boxSizing: 'border-box' }}
@@ -678,7 +680,7 @@ function ESGReadinessTool() {
             </div>
 
             <div style={{ marginBottom: 16 }}>
-              <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.08em', display: 'block', marginBottom: 8 }}>WORK EMAIL</label>
+              <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.08em', display: 'block', marginBottom: 8 }}>{t('esg_tool.tool.work_email')}</label>
               <input type="email" value={lead.email} onChange={e => setLead(p => ({...p, email: e.target.value}))}
                 placeholder="you@company.com"
                 style={{ width: '100%', padding: '12px 16px', borderRadius: 10, border: '2px solid #D1D5DB', backgroundColor: '#fff', fontSize: 14, outline: 'none', boxSizing: 'border-box' }}
@@ -687,18 +689,18 @@ function ESGReadinessTool() {
             </div>
 
             <div style={{ marginBottom: 24 }}>
-              <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.08em', display: 'block', marginBottom: 8 }}>YOUR ROLE</label>
+              <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', letterSpacing: '0.08em', display: 'block', marginBottom: 8 }}>{t('esg_tool.tool.your_role')}</label>
               <select value={lead.role} onChange={e => setLead(p => ({...p, role: e.target.value}))}
                 style={{ width: '100%', padding: '12px 16px', borderRadius: 10, border: '2px solid #D1D5DB', backgroundColor: '#fff', fontSize: 14, outline: 'none', appearance: 'none', cursor: 'pointer', boxSizing: 'border-box' }}>
-                <option value="">Select...</option>
-                <option value="CEO/MD">CEO / Managing Director</option>
-                <option value="CFO">CFO / Finance Director</option>
-                <option value="CSO">Chief Sustainability Officer</option>
-                <option value="ESG Manager">ESG / Sustainability Manager</option>
-                <option value="Compliance">Compliance / Risk Officer</option>
-                <option value="Consultant">Sustainability Consultant</option>
-                <option value="Investor">Investor / Analyst</option>
-                <option value="Other">Other</option>
+                <option value="">{t('esg_tool.tool.select')}</option>
+                <option value="CEO/MD">{t('esg_tool.tool.roles.ceo')}</option>
+                <option value="CFO">{t('esg_tool.tool.roles.cfo')}</option>
+                <option value="CSO">{t('esg_tool.tool.roles.cso')}</option>
+                <option value="ESG Manager">{t('esg_tool.tool.roles.esg_manager')}</option>
+                <option value="Compliance">{t('esg_tool.tool.roles.compliance')}</option>
+                <option value="Consultant">{t('esg_tool.tool.roles.consultant')}</option>
+                <option value="Investor">{t('esg_tool.tool.roles.investor')}</option>
+                <option value="Other">{t('esg_tool.tool.roles.other')}</option>
               </select>
             </div>
 
@@ -753,7 +755,7 @@ function ESGReadinessTool() {
                 color: '#fff', fontSize: 15, fontWeight: 800, cursor: (!lead.firstName || !lead.email) ? 'not-allowed' : 'pointer',
                 marginBottom: 16,
               }}>
-              {leadSending ? 'Sending...' : 'See my result →'}
+              {leadSending ? t('esg_tool.tool.sending') : t('esg_tool.tool.see_result_btn')}
             </button>
 
             <label style={{ display: 'flex', alignItems: 'flex-start', gap: 12, cursor: 'pointer' }}>
@@ -763,7 +765,7 @@ function ESGReadinessTool() {
                 {lead.consent && <Check style={{ width: 11, height: 11, color: '#000' }} />}
               </div>
               <span style={{ fontSize: 13, color: '#6B7280', lineHeight: 1.5 }}>
-                Yes, Ecoveritas Advisory can email me about my result and related ESG reporting updates. We never share your details and you can unsubscribe any time.
+                {t('esg_tool.tool.consent')}
               </span>
             </label>
           </div>
@@ -774,16 +776,16 @@ function ESGReadinessTool() {
       {submitted && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 50, backgroundColor: 'rgba(0,0,0,0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
           <div style={{ backgroundColor: CARD, border: `1px solid ${BORDER}`, borderRadius: 24, padding: 40, maxWidth: 520, width: '100%', textAlign: 'center' }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: EMERALD, letterSpacing: '0.12em', marginBottom: 16 }}>// YOUR ESG READINESS SCORE</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: EMERALD, letterSpacing: '0.12em', marginBottom: 16 }}>{t('esg_tool.tool.your_esg_readiness_score')}</div>
             <div style={{ fontSize: 64, fontWeight: 900, color: maturity.color, marginBottom: 4 }}>{totalScore}</div>
-            <div style={{ fontSize: 22, fontWeight: 800, color: maturity.color, marginBottom: 8 }}>{maturity.label}</div>
-            <div style={{ fontSize: 14, color: MUTED, marginBottom: 24, lineHeight: 1.6 }}>{maturity.desc}</div>
+            <div style={{ fontSize: 22, fontWeight: 800, color: maturity.color, marginBottom: 8 }}>{t(`esg_tool.tool.maturity.${maturityKey}.label`)}</div>
+            <div style={{ fontSize: 14, color: MUTED, marginBottom: 24, lineHeight: 1.6 }}>{t(`esg_tool.tool.maturity.${maturityKey}.desc`)}</div>
 
             <div style={{ backgroundColor: CARD2, borderRadius: 14, padding: 20, marginBottom: 20 }}>
               {sectionScores.map(s => (
                 <div key={s.key} style={{ marginBottom: 14 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-                    <span style={{ fontSize: 13, color: WHITE, fontWeight: 600 }}>{s.label}</span>
+                    <span style={{ fontSize: 13, color: WHITE, fontWeight: 600 }}>{t(`esg_tool.tool.sections.${s.key}.label`)}</span>
                     <span style={{ fontSize: 13, fontWeight: 700, color: s.color }}>{s.score}%</span>
                   </div>
                   <div style={{ height: 6, backgroundColor: '#374151', borderRadius: 3 }}>
@@ -794,12 +796,12 @@ function ESGReadinessTool() {
             </div>
 
             <div style={{ backgroundColor: EMERALD + '10', border: `1px solid ${EMERALD}30`, borderRadius: 12, padding: 14, marginBottom: 20, fontSize: 13, color: MUTED }}>
-              ✓ Your full report has been sent to <strong style={{ color: WHITE }}>{lead.email}</strong>
+              {t('esg_tool.tool.score_sent')} <strong style={{ color: WHITE }}>{lead.email}</strong>
             </div>
 
             <button onClick={() => { setSubmitted(false); reset() }}
               style={{ fontSize: 13, color: MUTED, background: 'none', border: 'none', cursor: 'pointer' }}>
-              ← Take assessment again
+              {t('esg_tool.tool.take_again')}
             </button>
           </div>
         </div>

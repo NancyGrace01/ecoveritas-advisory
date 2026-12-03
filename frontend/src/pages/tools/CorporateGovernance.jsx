@@ -424,6 +424,7 @@ function CGAssessmentTool() {
 
   const totalScore = Math.round(sectionScores.reduce((sum, s) => sum + s.score * s.weight, 0))
   const maturity = getMaturity(totalScore)
+  const maturityKey = totalScore >= 81 ? 'leading' : totalScore >= 61 ? 'strong' : totalScore >= 41 ? 'emerging' : totalScore >= 21 ? 'weak' : 'critical'
 
   const setAnswer = (secKey, qi, value) => setAnswers(prev => ({ ...prev, [`${secKey}_${qi}`]: value }))
   const reset = () => setAnswers({})
@@ -459,7 +460,7 @@ function CGAssessmentTool() {
                 <div style={{ fontSize: 12, fontWeight: 700, color: MUTED, marginTop: 6 }}>GOVERNANCE INDEX SCORE</div>
                 {totalScore > 0 && (
                   <div style={{ marginTop: 12, padding: '6px 14px', borderRadius: 20, backgroundColor: maturity.color + '15', display: 'inline-block' }}>
-                    <span style={{ fontSize: 12, fontWeight: 700, color: maturity.color }}>{maturity.label}</span>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: maturity.color }}>{t(`cg_tool.tool.maturity.${maturityKey}.label`)}</span>
                   </div>
                 )}
               </div>
@@ -476,7 +477,7 @@ function CGAssessmentTool() {
               <div key={sec.key} style={{ backgroundColor: CARD, borderRadius: 16, border: `1px solid ${BORDER}`, padding: 24, marginBottom: 20 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
                   <div>
-                    <div style={{ fontSize: 16, fontWeight: 800, color: sec.color }}>{sec.label}</div>
+                    <div style={{ fontSize: 16, fontWeight: 800, color: sec.color }}>{t(`cg_tool.tool.sections.${sec.key}.label`)}</div>
                     <div style={{ fontSize: 12, color: MUTED }}>{t('common.weight_label')} {Math.round(sec.weight * 100 * 100) / 100}% {t('common.of_total_score')}</div>
                   </div>
                   <div style={{ fontSize: 13, color: MUTED }}>{secAnswered}/{sec.questions.length}</div>
@@ -540,13 +541,13 @@ function CGAssessmentTool() {
               <div style={{ textAlign: 'center', marginBottom: 16 }}>
                 <div style={{ fontSize: 56, fontWeight: 900, color: maturity.color, lineHeight: 1 }}>{totalScore}</div>
                 <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{t('common.out_of_100')}</div>
-                <div style={{ marginTop: 10, display: 'inline-block', backgroundColor: maturity.color + '20', color: maturity.color, fontSize: 12, fontWeight: 700, padding: '4px 14px', borderRadius: 20 }}>{maturity.label}</div>
+                <div style={{ marginTop: 10, display: 'inline-block', backgroundColor: maturity.color + '20', color: maturity.color, fontSize: 12, fontWeight: 700, padding: '4px 14px', borderRadius: 20 }}>{t(`cg_tool.tool.maturity.${maturityKey}.label`)}</div>
               </div>
               <div style={{ height: 1, backgroundColor: BORDER, margin: '16px 0' }} />
               {sectionScores.map(s => (
                 <div key={s.key} style={{ marginBottom: 10 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                    <span style={{ fontSize: 11, color: MUTED, fontWeight: 600 }}>{s.label}</span>
+                    <span style={{ fontSize: 11, color: MUTED, fontWeight: 600 }}>{t(`cg_tool.tool.sections.${s.key}.label`)}</span>
                     <span style={{ fontSize: 11, color: WHITE, fontWeight: 700 }}>{s.score}%</span>
                   </div>
                   <div style={{ height: 4, backgroundColor: CARD2, borderRadius: 2 }}>
@@ -573,12 +574,12 @@ function CGAssessmentTool() {
                 <div style={{ textAlign: 'center', marginBottom: 28 }}>
                   <div style={{ fontSize: 48, fontWeight: 900, color: maturity.color }}>{totalScore}</div>
                   <div style={{ fontSize: 14, color: MUTED, marginTop: 4 }}>{t('cg_tool.landing.tool_title')}</div>
-                  <div style={{ marginTop: 10, display: 'inline-block', backgroundColor: maturity.color + '20', color: maturity.color, fontSize: 13, fontWeight: 700, padding: '5px 18px', borderRadius: 20 }}>{maturity.label}</div>
+                  <div style={{ marginTop: 10, display: 'inline-block', backgroundColor: maturity.color + '20', color: maturity.color, fontSize: 13, fontWeight: 700, padding: '5px 18px', borderRadius: 20 }}>{t(`cg_tool.tool.maturity.${maturityKey}.label`)}</div>
                 </div>
                 {sectionScores.map(s => (
                   <div key={s.key} style={{ marginBottom: 10 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                      <span style={{ fontSize: 12, color: MUTED, fontWeight: 600 }}>{s.label}</span>
+                      <span style={{ fontSize: 12, color: MUTED, fontWeight: 600 }}>{t(`cg_tool.tool.sections.${s.key}.label`)}</span>
                       <span style={{ fontSize: 12, color: WHITE, fontWeight: 700 }}>{s.score}%</span>
                     </div>
                     <div style={{ height: 5, backgroundColor: CARD2, borderRadius: 3 }}>
@@ -603,7 +604,7 @@ function CGAssessmentTool() {
                   <CheckCircle style={{ width: 28, height: 28, color: ACCENT }} />
                 </div>
                 <h3 style={{ fontSize: 20, fontWeight: 800, color: WHITE, margin: '0 0 12px' }}>{t('common.your_score')}: {totalScore}/100</h3>
-                <p style={{ fontSize: 14, color: MUTED, margin: '0 0 20px' }}>{t('common.maturity')}: <span style={{ color: maturity.color, fontWeight: 700 }}>{maturity.label}</span></p>
+                <p style={{ fontSize: 14, color: MUTED, margin: '0 0 20px' }}>{t('common.maturity')}: <span style={{ color: maturity.color, fontWeight: 700 }}>{t(`cg_tool.tool.maturity.${maturityKey}.label`)}</span></p>
                 <button onClick={() => setShowModal(false)} style={{ padding: '12px 28px', borderRadius: 10, background: `linear-gradient(135deg, ${ACCENT}, #0D8A95)`, border: 'none', color: '#000', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>{t('common.close')}</button>
               </div>
             )}

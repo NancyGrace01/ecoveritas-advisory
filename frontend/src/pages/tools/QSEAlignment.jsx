@@ -348,6 +348,7 @@ function QSEAssessmentTool() {
 
   const totalScore = Math.round(sectionScores.reduce((sum, s) => sum + s.score * s.weight, 0))
   const maturity = getMaturity(totalScore)
+  const maturityKey = totalScore >= 81 ? 'leading' : totalScore >= 61 ? 'compliant' : totalScore >= 41 ? 'developing' : totalScore >= 21 ? 'early' : 'critical'
 
   const setAnswer = (secKey, qi, value) =>
     setAnswers(prev => ({ ...prev, [`${secKey}_${qi}`]: value }))
@@ -388,7 +389,7 @@ function QSEAssessmentTool() {
                 <div style={{ fontSize: 12, fontWeight: 700, color: MUTED, marginTop: 6 }}>{t('qse_tool.landing.result_labels.readiness_score')}</div>
                 {totalScore > 0 && (
                   <div style={{ marginTop: 12, padding: '6px 14px', borderRadius: 20, backgroundColor: maturity.color + '15', display: 'inline-block' }}>
-                    <span style={{ fontSize: 12, fontWeight: 700, color: maturity.color }}>{maturity.label}</span>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: maturity.color }}>{t(`qse_tool.tool.maturity.${maturityKey}.label`)}</span>
                   </div>
                 )}
               </div>
@@ -414,7 +415,7 @@ function QSEAssessmentTool() {
                       <Icon style={{ width: 18, height: 18, color: sec.color }} />
                     </div>
                     <div>
-                      <div style={{ fontSize: 18, fontWeight: 800, color: WHITE }}>{sec.label}</div>
+                      <div style={{ fontSize: 18, fontWeight: 800, color: WHITE }}>{t(`qse_tool.tool.sections.${sec.key}.label`)}</div>
                       <div style={{ fontSize: 12, color: MUTED }}>{Math.round(sec.weight * 100)}% {t('common.of_total_score')}</div>
                     </div>
                   </div>
@@ -489,7 +490,7 @@ function QSEAssessmentTool() {
                 <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{t('common.out_of_100')}</div>
               </div>
               <div style={{ backgroundColor: maturity.color + '15', borderRadius: 10, padding: '10px 14px', marginBottom: 16, border: `1px solid ${maturity.color}30` }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: maturity.color }}>{maturity.label}</div>
+                <div style={{ fontSize: 13, fontWeight: 700, color: maturity.color }}>{t(`qse_tool.tool.maturity.${maturityKey}.label`)}</div>
                 <div style={{ fontSize: 12, color: MUTED, marginTop: 4, lineHeight: 1.4 }}>{maturity.desc}</div>
               </div>
 
@@ -498,7 +499,7 @@ function QSEAssessmentTool() {
                 {sectionScores.map(s => (
                   <div key={s.key}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                      <span style={{ fontSize: 12, color: MUTED }}>{s.label}</span>
+                      <span style={{ fontSize: 12, color: MUTED }}>{t(`qse_tool.tool.sections.${s.key}.label`)}</span>
                       <span style={{ fontSize: 12, fontWeight: 700, color: s.color }}>{s.score}</span>
                     </div>
                     <div style={{ height: 4, backgroundColor: CARD2, borderRadius: 2 }}>
@@ -533,7 +534,7 @@ function QSEAssessmentTool() {
               <div style={{ fontSize: 72, fontWeight: 900, color: maturity.color, lineHeight: 1 }}>{totalScore}</div>
               <div style={{ fontSize: 14, color: MUTED, margin: '8px 0 12px' }}>{t('common.out_of_100')}</div>
               <div style={{ display: 'inline-block', backgroundColor: maturity.color + '15', borderRadius: 20, padding: '6px 20px', border: `1px solid ${maturity.color}30` }}>
-                <span style={{ fontSize: 14, fontWeight: 800, color: maturity.color }}>{maturity.label}</span>
+                <span style={{ fontSize: 14, fontWeight: 800, color: maturity.color }}>{t(`qse_tool.tool.maturity.${maturityKey}.label`)}</span>
               </div>
               <p style={{ fontSize: 13, color: MUTED, marginTop: 12, lineHeight: 1.5 }}>{maturity.desc}</p>
             </div>
@@ -544,7 +545,7 @@ function QSEAssessmentTool() {
               {sectionScores.map(s => (
                 <div key={s.key} style={{ marginBottom: 14 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-                    <span style={{ fontSize: 13, fontWeight: 600, color: WHITE }}>{s.label}</span>
+                    <span style={{ fontSize: 13, fontWeight: 600, color: WHITE }}>{t(`qse_tool.tool.sections.${s.key}.label`)}</span>
                     <span style={{ fontSize: 13, fontWeight: 700, color: s.color }}>{s.score}/100</span>
                   </div>
                   <div style={{ height: 8, backgroundColor: CARD2, borderRadius: 4 }}>
